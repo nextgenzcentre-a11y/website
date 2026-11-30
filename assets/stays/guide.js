@@ -1,5 +1,27 @@
 (function guide(){
   'use strict';
+  // Match natural search phrases and common typing errors without publishing typo text.
+  const normalize=value=>String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const ignored=new Set(['in','at','the','near','for','of','to','a','and']);
+  function distance(a,b){
+    let prev=Array.from({length:b.length+1},(_,i)=>i),older;
+    for(let i=1;i<=a.length;i++){
+      const row=[i];
+      for(let j=1;j<=b.length;j++){
+        row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+        if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],older[j-2]+1);
+      }
+      older=prev;prev=row;
+    }
+    return prev[b.length];
+  }
+  function matches(search,value){
+    const term=normalize(value),haystack=normalize(search);
+    if(!term||haystack.includes(term))return true;
+    const words=haystack.split(' '),query=term.split(' ').filter(t=>!ignored.has(t));
+    if(!query.length)return true;
+    return query.every(t=>words.some(w=>w.startsWith(t)||(t.length>=5&&Math.abs(w.length-t.length)<=(t.length>=8?2:1)&&distance(t,w)<=(t.length>=8?2:1))));
+  }
   for(const controls of document.querySelectorAll('[data-filter-for]')){
     const box=document.getElementById(controls.dataset.filterFor);
     const cards=[...box.querySelectorAll('[data-stay-card]')];
@@ -8,7 +30,7 @@
       const term=input.value.trim().toLowerCase();
       let visible=0;
       for(const card of cards){
-        card.hidden=!(card.dataset.search.includes(term)&&(!select.value||select.value===card.dataset.region));
+        card.hidden=!(matches(card.dataset.search,term)&&(!select.value||select.value===card.dataset.region));
         if(!card.hidden)visible++;
       }
       count.textContent=visible?`${visible} ${visible===1?'match':'matches'}`:'No matches. Try another name or destination.';
