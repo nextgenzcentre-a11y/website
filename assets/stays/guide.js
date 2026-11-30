@@ -1,7 +1,7 @@
 (function guide(){
   'use strict';
   // Match natural search phrases and common typing errors without publishing typo text.
-  const normalize=value=>String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const normalize=value=>String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const ignored=new Set(['in','at','the','near','for','of','to','a','and']);
   function distance(a,b){
     let prev=Array.from({length:b.length+1},(_,i)=>i),older;
