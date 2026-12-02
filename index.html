@@ -3010,7 +3010,7 @@ const NGUniversityVisual: React.FC<{uni:any; compact?:boolean}> = ({uni,compact=
  return <div className={'ng-v7-uni-visual '+(compact?'ng-v7-uni-compact':'')}>
    <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={fallback} alt={isReal ? uni.university+' campus image' : 'Illustrative Malaysian university campus atmosphere for '+uni.university} />
    <div className="ng-v7-uni-visual-shade" aria-hidden="true"></div>
-   <div className="ng-v7-uni-visual-top"><span className="ng-v7-uni-art-label">{isReal?'Campus image':'Campus-inspired illustration'}</span><i className="fa-solid fa-arrow-up-right-from-square"></i></div>
+   <div className="ng-v7-uni-visual-top">{isReal && <span className="ng-v7-uni-art-label">Campus image</span>}<i className="fa-solid fa-arrow-up-right-from-square" style={{marginInlineStart:'auto'}}></i></div>
    <div className="ng-v7-uni-overlay"><NGInstitutionMark uni={uni} large/><div><strong>{uni.university}</strong><span><i className="fa-solid fa-location-dot"></i> {uni.location}, Malaysia</span></div></div>
  </div>;
 };
