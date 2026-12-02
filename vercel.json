@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/accommodation",
-      "destination": "/services/student-accommodation-malaysia.html",
-      "permanent": true
-    },
-    {
       "source": "/services",
       "destination": "/#services",
       "permanent": true
@@ -52,6 +47,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/accommodation",
+      "destination": "/services/student-accommodation-malaysia.html"
+    },
     {
       "source": "/accommodation-images/:id.jpg",
       "destination": "https://nextgenz-accommodation-portal.vercel.app/api/accommodation?part=published-image&id=:id"

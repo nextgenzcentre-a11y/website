@@ -1,11 +1,12 @@
 {
   "dependencies": {
+    "cheerio": "1.0.0",
     "esbuild": "^0.25.12",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tailwindcss": "^3.4.17"
   },
   "scripts": {
-    "build": "node build.cjs && node search-intent.cjs && node ../stays/build.cjs && node prepare-ads.cjs && node public-course-quality.cjs"
+    "build": "node build.cjs && node search-intent.cjs && node ../stays/build.cjs && node prepare-ads.cjs && node public-course-quality.cjs && node public-pages.cjs"
   }
 }
