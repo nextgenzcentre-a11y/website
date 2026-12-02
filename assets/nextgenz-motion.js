@@ -116,7 +116,7 @@
     js.onload=()=>{
       if(!window.L)return;
       const L=window.L;fallback.remove();
-      const map=L.map(mapEl,{scrollWheelZoom:false,maxZoom:19}).setView(origin,13);
+      const map=L.map(mapEl,{scrollWheelZoom:true,maxZoom:19}).setView(origin,13);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
       const points=[];
       const popup=(name,desc,links)=>{const box=document.createElement('div');const title=document.createElement('strong');title.textContent=name;box.append(title);const p=document.createElement('p');p.textContent=desc;box.append(p);for(const [href,label] of links){const a=document.createElement('a');a.href=href;a.textContent=label;a.style.display='block';box.append(a);}return box;};
