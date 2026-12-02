@@ -100,9 +100,13 @@
   document.head.append(style);
   const legend=document.createElement('div');
   legend.style.cssText='position:relative;display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center;padding:9px 14px;color:#0f1f38;background:#f2e8dc;font:600 11px/1.5 Arial,sans-serif;border-top:1px solid #c5a059';
-  for(const [icon,label] of [['●',t[1]],['◉',t[2]],['▣',t[3]]]){
+  for(const [icon,label] of [['●',t[1]],['▣',t[3]]]){
     const span=document.createElement('span');span.textContent=icon+' '+label;legend.append(span);
   }
+  const nearbyToggle=document.createElement('label');
+  nearbyToggle.style.cssText='display:inline-flex;align-items:center;gap:6px;cursor:pointer';
+  const nearbyCheckbox=document.createElement('input');nearbyCheckbox.type='checkbox';nearbyCheckbox.checked=false;nearbyCheckbox.style.accentColor='#0f1f38';
+  nearbyToggle.append(nearbyCheckbox,document.createTextNode(t[2]));legend.append(nearbyToggle);
   const note=document.createElement('span');note.style.cssText='font-weight:400;flex-basis:100%';note.textContent=t[6];legend.append(note);frame.append(legend);wrap.append(frame);hero.after(wrap);
   const distance=(a,b)=>{const rad=Math.PI/180,dlat=(b[0]-a[0])*rad,dlon=(b[1]-a[1])*rad,h=Math.sin(dlat/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dlon/2)**2;return 6371*2*Math.asin(Math.sqrt(h));};
   const origin=current.slice(3);
@@ -118,25 +122,25 @@
       const L=window.L;fallback.remove();
       const map=L.map(mapEl,{scrollWheelZoom:true,maxZoom:19}).setView(origin,13);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-      const points=[];
+      const nearbyLayer=L.layerGroup();
+      nearbyCheckbox.addEventListener('change',()=>{if(nearbyCheckbox.checked)nearbyLayer.addTo(map);else map.removeLayer(nearbyLayer);});
+      if(nearbyCheckbox.checked)nearbyLayer.addTo(map);
       const popup=(name,desc,links)=>{const box=document.createElement('div');const title=document.createElement('strong');title.textContent=name;box.append(title);const p=document.createElement('p');p.textContent=desc;box.append(p);for(const [href,label] of links){const a=document.createElement('a');a.href=href;a.textContent=label;a.style.display='block';box.append(a);}return box;};
       const langPrefix=location.pathname.split('/')[2]==='universities'?'':location.pathname.split('/')[2]+'/';
       for(const u of nearby){
         const active=u[0]===current[0],size=active?44:32;
         const icon=L.divIcon({className:'ng-map-pin'+(active?' current':''),html:'<img src="/assets/institution-marks/'+u[1]+'.webp" alt="'+u[1]+'">',iconSize:[size,size],iconAnchor:[size/2,size/2]});
-        const marker=L.marker(u.slice(3),{icon,title:u[2],zIndexOffset:active?1000:100}).addTo(map);
+        const marker=L.marker(u.slice(3),{icon,title:u[2],zIndexOffset:active?1000:100}).addTo(active?map:nearbyLayer);
         marker.bindPopup(popup(u[2],active?t[1]:t[2],[['/programmes/'+langPrefix+'universities/'+u[0]+'.html',t[5]],['https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(u[2]+' Malaysia'),t[7]]]));
         marker.bindTooltip(u[1],{permanent:active,direction:'bottom',offset:[0,size/2],className:'ng-map-label'});
-        points.push(u.slice(3));
       }
       for(const s of localStays){
         const icon=L.divIcon({className:'ng-map-pin',html:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V3h12v18M16 9h4v12M2 21h20M8 7h4M8 11h4M8 15h4M8 21v-2h4v2"/></svg>',iconSize:[30,30],iconAnchor:[15,15]});
         const marker=L.marker(s.slice(2),{icon,title:s[1]}).addTo(map);
         marker.bindTooltip(s[1],{direction:'bottom',offset:[0,15],className:'ng-map-label'});
         marker.bindPopup(popup(s[1],t[6],[['/services/stays/'+s[0]+'.html',t[3]],['https://stay.naibnb.com/book/nextgenz-centr-bh3jec',t[4]]]));
-        points.push(s.slice(2));
       }
-      if(points.length>1)map.fitBounds(points,{padding:[34,34],maxZoom:13});
+      // Keep the selected campus centered; surrounding pins are opt-in and never change the initial zoom.
       if('ResizeObserver' in window)new ResizeObserver(()=>map.invalidateSize()).observe(mapEl);
     };
     document.head.append(js);
