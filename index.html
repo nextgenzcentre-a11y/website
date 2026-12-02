@@ -1796,9 +1796,10 @@ setImageFailed(false);
 alert('Image reset to original.');
 }
 };
+const responsive = NG_LOCAL_ART.responsive?.["/"+String(currentSrc || "").replace(/^\/+/, "").split("?")[0]];
 return (
 <div className={`relative group/editableimg ${wrapperClassName || ''} ${adminMode ? 'z-40 ring-2 ring-[#C5A059] ring-offset-1 rounded' : ''}`}>
-{imageFailed && fallbackText ? <span className="w-full h-full flex items-center justify-center text-xs font-extrabold text-[#0A1633]">{fallbackText}</span> : <img src={currentSrc} alt={alt} onLoad={() => setImageFailed(false)} onError={() => {
+{imageFailed && fallbackText ? <span className="w-full h-full flex items-center justify-center text-xs font-extrabold text-[#0A1633]">{fallbackText}</span> : <img src={currentSrc} srcSet={responsive?.srcset} sizes={responsive ? (id.startsWith("uni-campus-") ? "(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px" : "(max-width: 760px) 100vw, 900px") : undefined} loading={responsive && !adminMode ? "lazy" : undefined} decoding={responsive ? "async" : undefined} alt={alt} onLoad={() => setImageFailed(false)} onError={() => {
   // Logo lock: if the original external crest host fails, use the exact
   // higher-resolution crest recovered from NextGenz Centre's Drive Logo.png.
   // This changes only the displayed image, never Firebase or saved overrides.
@@ -3008,7 +3009,7 @@ const NGUniversityVisual: React.FC<{uni:any; compact?:boolean}> = ({uni,compact=
  const fallback=uni.type==='Language Centre' ? NG_VISUALS.serviceEnglish : (NG_VISUALS.uniCovers[uni.shortName] || NG_VISUALS.universities);
  const isReal = Boolean(readImageOverrides()['uni-campus-'+uni.shortName]);
  return <div className={'ng-v7-uni-visual '+(compact?'ng-v7-uni-compact':'')}>
-   <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={fallback} alt={isReal ? uni.university+' campus image' : 'Illustrative Malaysian university campus atmosphere for '+uni.university} />
+   <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={fallback} alt={isReal ? uni.university+' campus image' : (NG_LOCAL_ART.universityMedia?.[String(uni.shortName).toUpperCase()]?.alt?.en || 'Students in a Malaysian university learning setting')} />
    <div className="ng-v7-uni-visual-shade" aria-hidden="true"></div>
    <div className="ng-v7-uni-visual-top">{isReal && <span className="ng-v7-uni-art-label">Campus image</span>}<i className="fa-solid fa-arrow-up-right-from-square" style={{marginInlineStart:'auto'}}></i></div>
    <div className="ng-v7-uni-overlay"><NGInstitutionMark uni={uni} large/><div><strong>{uni.university}</strong><span><i className="fa-solid fa-location-dot"></i> {uni.location}, Malaysia</span></div></div>

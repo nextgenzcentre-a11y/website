@@ -1,0 +1,8 @@
+{
+  "name": "nextgenz-public-image-build",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "sharp": "0.34.5"
+  }
+}
