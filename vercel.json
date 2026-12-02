@@ -1,8 +1,18 @@
 {
   "redirects": [
     {
+      "source": "/services/student-accommodation-malaysia.html",
+      "destination": "/services/student-accommodation-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/services/student-accommodation-malaysia",
+      "destination": "/services/student-accommodation-malaysia/",
+      "permanent": true
+    },
+    {
       "source": "/accommodation",
-      "destination": "/services/student-accommodation-malaysia.html",
+      "destination": "/services/student-accommodation-malaysia/",
       "permanent": true
     },
     {
