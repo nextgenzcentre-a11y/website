@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit static NextGenz links and sitemap targets without modifying the website."""
 from collections import defaultdict
+import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -12,6 +13,14 @@ DOMAINS = {"nextgenzcentre.space", "www.nextgenzcentre.space"}
 VIRTUAL_ROUTES = {
     "student", "studentportal", "agent", "agentportal",
     "registerasstudent", "registerasagent",
+}
+
+# Public bookmarks may use Vercel's previous address. Audit the real destination
+# on disk so a broken redirect still fails the source audit.
+LOCAL_REDIRECTS = {
+    rule["source"]: urlsplit(rule["destination"]).path
+    for rule in json.loads((ROOT / "vercel.json").read_text())["redirects"]
+    if ":" not in rule["source"] and rule["destination"].startswith("/")
 }
 
 def local_target(source: Path, ref: str) -> Path | None:
@@ -26,6 +35,12 @@ def local_target(source: Path, ref: str) -> Path | None:
     if not parsed.path:
         return None
     url_path = unquote(parsed.path)
+    seen = set()
+    while url_path in LOCAL_REDIRECTS:
+        if url_path in seen:
+            raise ValueError(f"Redirect loop for {ref}")
+        seen.add(url_path)
+        url_path = LOCAL_REDIRECTS[url_path]
     if url_path.startswith("/"):
         relative = url_path.lstrip("/")
     else:
