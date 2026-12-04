@@ -15,7 +15,6 @@ function coursePage($, pathname, lang, entry, record) {
   const title=translateText(record.title,lang), institution=translateText(names[record.code],lang);
   const fee=main.find('.catalog-fact').eq(4).children('span').first();
   const tuition=fee.html();
-  const feeText=translateText(fee.clone().find('a').remove().end().text().replace(/[·\s]+$/u,''),lang);
   const oldIntake=main.find('.catalog-fact').eq(5).children('span').first().text();
   const join=$('main a[data-ng-action="apply"]').first().attr('href');
   const consult=$('main a[data-ng-action="consult"]').first().attr('href');
@@ -49,7 +48,9 @@ ${question.length?`<details id="course-application-questions"><summary>${l[11]}<
     const headline=title+' | '+institution;
     $('head title').text(headline);$('meta[property="og:title"]').attr('content',headline);
     const intake=e.intake||translateText(oldIntake,lang);
-    const desc=lang==='zh' ? title+'（'+record.code+'）。'+l[0]+'：'+feeText+'。'+l[3]+'：'+intake+'。' : title+' ('+record.code+'). '+l[0]+': '+feeText+'، '+l[3]+': '+intake+'.';
+    const desc=lang==='zh'
+      ? institution+'的'+title+'。了解参考学费、入学要求与申请流程。'+l[3]+'：'+intake+'。'
+      : title+' في '+institution+'. تعرّف على الرسوم الدراسية وشروط القبول وخطوات التقديم. '+l[3]+': '+intake+'.';
     // The legacy translated editions omit the WebPage graph entirely.
     if(!$('script[type="application/ld+json"]').length){
       const graph={'@context':'https://schema.org','@type':'WebPage',url:origin+pathname,name:headline,description:desc,
