@@ -31,7 +31,13 @@ def sync_public_shell():
         lang = 'ar' if '<html lang="ar"' in raw else 'zh' if '<html lang="zh' in raw else 'en'
         path = '/'+p.relative_to(ROOT).as_posix().removesuffix('index.html')
         catalogue_path = path.replace('/programmes/'+lang+'/', '/programmes/',1) if path.startswith('/programmes/') else ''
-        raw = re.sub(r'<header class="nav ng-brand-header".*?</header>', lambda _:header_html(lang,catalogue_path,page_path=path), raw, count=1, flags=re.S)
+        # Checked-in accommodation fallbacks also use the site navigation before
+        # the hosting build generates their full galleries and booking controls.
+        is_stay = path == '/services/student-accommodation-malaysia/' or path.startswith('/services/stays/')
+        header_pattern = r'<header\b[^>]*>.*?</header>' if is_stay else r'<header class="nav ng-brand-header".*?</header>'
+        raw = re.sub(header_pattern, lambda _:header_html(lang,catalogue_path,page_path=path), raw, count=1, flags=re.S)
+        if is_stay and '/guides/style.css?v=20261119-landing' not in raw:
+            raw = raw.replace('</head>', '<link rel="stylesheet" href="/guides/style.css?v=20261119-landing"></head>')
         localized = footer
         if lang != 'en':
             for en, ar, zh in [
