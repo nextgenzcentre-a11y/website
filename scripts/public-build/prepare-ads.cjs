@@ -14,7 +14,8 @@ if (!bundle.includes('Reconnecting automatically') || /Could not (?:establish|ve
 if (!index.includes(meta) || /<script[^>]+src=["'][^"']*adsbygoogle\.js/i.test(index)) throw Error('Expected clean source document');
 const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '');
 if (documentHtml.length >= index.length || documentHtml.includes('id="app-source"')) throw Error('Could not strip duplicate app source from deployed HTML');
-const privateDoc = documentHtml.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');
+const publicSections = '<script>(function(){if(location.search)return;var key=location.hash.slice(1).toLowerCase();if(["services","universities","process","accommodation","contact","student-life"].includes(key))location.replace("/#"+key);})();</script>';
+const privateDoc = documentHtml.replace(meta,'').replace('<head>','<head>'+publicSections).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');
 if (!privateDoc.includes('content="noindex,nofollow"')) throw Error('Missing portal robots directive');
 fs.writeFileSync(path.join(root,'portal-app.html'),privateDoc);
 // Old links from the static catalogue and Google results remain functional.
