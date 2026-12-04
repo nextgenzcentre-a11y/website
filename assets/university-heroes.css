@@ -1,0 +1,16 @@
+/* Full-bleed university heroes: preserve text contrast and reveal the artwork. */
+body main .hero.ng-university-hd .ng-hero-media::before {
+  background:linear-gradient(90deg,#0A1633 0%,rgba(10,22,51,.95) 19%,rgba(10,22,51,.80) 35%,rgba(10,22,51,.28) 61%,rgba(10,22,51,.06) 100%),linear-gradient(0deg,rgba(10,22,51,.46),transparent 48%)!important;
+}
+body main .hero.ng-university-hd .ng-hero-media img {
+  filter:saturate(1.06) contrast(1.025)!important;
+  image-rendering:auto;
+}
+[dir=rtl] body main .hero.ng-university-hd .ng-hero-media::before,html[dir=rtl] body main .hero.ng-university-hd .ng-hero-media::before {
+  background:linear-gradient(270deg,#0A1633 0%,rgba(10,22,51,.95) 19%,rgba(10,22,51,.80) 35%,rgba(10,22,51,.28) 61%,rgba(10,22,51,.06) 100%),linear-gradient(0deg,rgba(10,22,51,.46),transparent 48%)!important;
+}
+@media(max-width:760px){
+  body main .hero.ng-university-hd .ng-hero-media::before,html[dir=rtl] body main .hero.ng-university-hd .ng-hero-media::before {
+    background:linear-gradient(180deg,rgba(10,22,51,.91) 0%,rgba(10,22,51,.86) 38%,rgba(10,22,51,.63) 76%,rgba(10,22,51,.42) 100%)!important;
+  }
+}

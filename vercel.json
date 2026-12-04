@@ -1,6 +1,21 @@
 {
   "redirects": [
     {
+      "source": "/services/student-accommodation-malaysia.html",
+      "destination": "/services/student-accommodation-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/services/student-accommodation-malaysia",
+      "destination": "/services/student-accommodation-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/accommodation",
+      "destination": "/services/student-accommodation-malaysia/",
+      "permanent": true
+    },
+    {
       "source": "/services",
       "destination": "/#services",
       "permanent": true
@@ -47,10 +62,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/accommodation",
-      "destination": "/services/student-accommodation-malaysia.html"
-    },
     {
       "source": "/accommodation-images/:id.jpg",
       "destination": "https://nextgenz-accommodation-portal.vercel.app/api/accommodation?part=published-image&id=:id"
@@ -100,6 +111,6 @@
       "destination": "/portal-app.html"
     }
   ],
-  "buildCommand": "npm ci --prefix scripts/public-build --no-audit --no-fund && npm run --prefix scripts/public-build build && rm -rf scripts/public-build/node_modules",
+  "buildCommand": "bash scripts/public-build/vercel-build.sh",
   "outputDirectory": "."
 }

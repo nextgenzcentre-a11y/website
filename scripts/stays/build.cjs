@@ -9,7 +9,9 @@ const landmarks = data('landmarks.json');
 const catalogue = JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname, 'rooms.json.gz')))).properties;
 const buildings = new Map(catalogue.map(p => [p.slug, p]));
 const origin = 'https://www.nextgenzcentre.space';
-const hub = '/services/student-accommodation-malaysia.html';
+const legacyHub = '/services/student-accommodation-malaysia.html';
+const hub = '/services/student-accommodation-malaysia/';
+const pageFile = url => path.join(root, url.slice(1) + (url.endsWith('/') ? 'index.html' : ''));
 const assets = '/assets/stays/';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = value => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -96,7 +98,7 @@ function frame({url, title, description, crumbs, photo, body, credits=[], map=fa
 <link rel="icon" href="/assets/brand/nextgenz-official-crest-fallback.png"><link rel="stylesheet" href="${assets}guide.css"><script defer src="${assets}guide.js"></script><script type="application/ld+json">${structured}</script></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="sitebar"><div class="wrap bar"><a class="brand" href="/"><img src="/assets/brand/nextgenz-official-crest-fallback.png" alt="" width="38" height="42"><span>NextGenz Centre<small>STAYS IN MALAYSIA</small></span></a><nav aria-label="Accommodation navigation"><a href="${hub}#destinations">Destinations</a><a href="${hub}#apartments">Apartments</a><a class="nav-contact" href="${contact('Hi NextGenz Centre, I would like help finding accommodation in Malaysia.')}" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav></div></header>
 <main id="main">${body}</main><footer class="wrap"><div class="foot"><strong>NextGenz Centre</strong><nav aria-label="Footer"><a href="${hub}">Malaysia stays</a><a href="/#services">All services</a><a href="/programmes/">Study programmes</a><a href="/privacy-policy.html">Privacy</a></nav></div>${photographCredits(credits,map)}</footer></body></html>`;
-  const target = path.join(root,url.slice(1));
+  const target = pageFile(url);
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.writeFileSync(target,page);
 }
@@ -263,13 +265,13 @@ for(const [file,items] of Object.entries(guideLinks)){
 }
 // Check all generated canonicals, crawl directives and intended public navigation.
 for(const url of urls.keys()){
- const html=fs.readFileSync(path.join(root,url.slice(1)),'utf8');
+ const html=fs.readFileSync(pageFile(url),'utf8');
  if(!html.includes('<link rel="canonical" href="'+origin+url+'">')||!html.includes('name="robots" content="index,follow,max-image-preview:large"')||html.includes('href="/portal-app.html#services"'))throw Error('Accommodation SEO check failed '+url);
 }
 const sitemapFile=path.join(root,'sitemap.xml');
 let sitemap=fs.readFileSync(sitemapFile,'utf8').replace(/<url>([\s\S]*?)<\/url>/g,(match,inside)=>{
   const loc=inside.match(/<loc>([^<]*)<\/loc>/)?.[1];
-  return loc&&(loc===origin+hub||loc.startsWith(origin+'/services/stays/'))?'':match;
+  return loc&&(loc===origin+hub||loc===origin+legacyHub||loc.startsWith(origin+'/services/stays/'))?'':match;
 });
 if(!sitemap.includes('xmlns:image='))sitemap=sitemap.replace('<urlset ','<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');
 const entries=[...urls].map(([url,img])=>`<url><loc>${origin+url}</loc><image:image><image:loc>${origin+img}</image:loc></image:image></url>`).join('\n');

@@ -1,4 +1,4 @@
-const {esc,media,cataloguePath} = require('./public-theme.cjs');
+const {esc,media,cataloguePath,origin} = require('./public-theme.cjs');
 const {courseEvidence} = require('./course-evidence.cjs');
 const {translateText} = require('./catalog-locales.cjs');
 const names = require('../../programmes/catalogue-search-details.json').universities;
@@ -13,7 +13,9 @@ function coursePage($, pathname, lang, entry, record) {
   const main=$('main'), oldLinks=new Map();
   main.find('a[href]').each((_,n)=>{const a=$(n), href=a.attr('href');if(!oldLinks.has(href))oldLinks.set(href,{name:a.text().trim(),cls:a.attr('class')});});
   const title=translateText(record.title,lang), institution=translateText(names[record.code],lang);
-  const tuition=main.find('.catalog-fact').eq(4).children('span').first().html();
+  const fee=main.find('.catalog-fact').eq(4).children('span').first();
+  const tuition=fee.html();
+  const feeText=translateText(fee.clone().find('a').remove().end().text().replace(/[·\s]+$/u,''),lang);
   const oldIntake=main.find('.catalog-fact').eq(5).children('span').first().text();
   const join=$('main a[data-ng-action="apply"]').first().attr('href');
   const consult=$('main a[data-ng-action="consult"]').first().attr('href');
@@ -46,7 +48,15 @@ ${question.length?`<details id="course-application-questions"><summary>${l[11]}<
     // The award name is in the selected language in the visible H1 and all social/search metadata.
     const headline=title+' | '+institution;
     $('head title').text(headline);$('meta[property="og:title"]').attr('content',headline);
-    const desc=e.overview+' '+l[0]+' · '+(e.intake||translateText(oldIntake,lang))+'.';
+    const intake=e.intake||translateText(oldIntake,lang);
+    const desc=lang==='zh' ? title+'（'+record.code+'）。'+l[0]+'：'+feeText+'。'+l[3]+'：'+intake+'。' : title+' ('+record.code+'). '+l[0]+': '+feeText+'، '+l[3]+': '+intake+'.';
+    // The legacy translated editions omit the WebPage graph entirely.
+    if(!$('script[type="application/ld+json"]').length){
+      const graph={'@context':'https://schema.org','@type':'WebPage',url:origin+pathname,name:headline,description:desc,
+        inLanguage:lang==='zh'?'zh-Hans':lang,image:origin+entry.src,
+        breadcrumb:{'@type':'BreadcrumbList',itemListElement:[[l[24],home],[l[17],cataloguePath('/programmes/',lang)],[institution,uni],[title,pathname]].map(([name,url],index)=>({'@type':'ListItem',position:index+1,name,item:origin+url}))}};
+      $('head').append('<script type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script>');
+    }
     $('meta[name="description"],meta[property="og:description"]').attr('content',desc);
   }
   $('meta[property="og:image"]').remove();$('head').append(' <meta property="og:image" content="https://www.nextgenzcentre.space'+esc(entry.src)+'">');

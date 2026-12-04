@@ -1,12 +1,24 @@
 // Apply the shared public components after the catalogue, stays and portal/public split are built.
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
-const {root,origin,esc,header,footerStyles,publicStyles,samePageLanguages,media,homePath} = require('./public-theme.cjs');
+const {root,origin,esc,header,footerStyles,publicStyles,samePageLanguages,media,homePath,stays:stayHub} = require('./public-theme.cjs');
 const {homepage} = require('./public-home.cjs');
 const {coursePage} = require('./public-course.cjs');
 const {localizeHtml,writeSearchIndexes} = require('./catalog-locales.cjs');
 const {localize,label} = require('./site-locales.cjs');
 const assets = require('../../assets/nextgenz-v8/media.json');
 const listings = require('../../programmes/finder-links.json');
+
+function catalogueHero(route) {
+  if (/mechanical|robotics|mechatronic|foundation-engineering/.test(route)) return assets.universities.UTEM;
+  if (/electrical|renewable|energy/.test(route)) return assets.universities.UNITEN;
+  if (/civil-|architecture|infrastructure/.test(route)) return assets.universities.IUKL;
+  if (/nursing|medicine|dentistry|pharmacy|health-science/.test(route)) return assets.universities.IMU;
+  if (/software|computer|information-technology|data-science/.test(route)) return assets.universities.APU;
+  if (/accounting|business|finance|mba-/.test(route)) return assets.universities.UNIRAZAK;
+  if (/science/.test(route)) return assets.universities.USIM;
+  return route === '/programmes/' ? assets.editorial.life : assets.editorial.library;
+}
+
 writeSearchIndexes(root);
 const records = new Map();
 for(const [code,titles] of Object.entries(listings)){
@@ -62,7 +74,7 @@ for(const url of pages){
   const catalogue=url.startsWith('/programmes/'), english=url.replace(/^\/programmes\/(?:ar|zh)\//,'/programmes/');
   const course=records.get(english);
   const uni=english.match(/^\/programmes\/universities\/([\w-]+)\.html$/);
-  const stays=url==='/services/student-accommodation-malaysia.html'||url.startsWith('/services/stays/');
+  const stays=url===stayHub||url.startsWith('/services/stays/');
   const alternatives=samePageLanguages($);
   const foot=$('#ng-site-footer').first(), main=$('main').first();
   if(!main.length)throw Error('Missing public main '+url);
@@ -86,6 +98,14 @@ for(const url of pages){
     panel.html(media(entry,lang,'(max-width: 710px) 94vw, (max-width: 1200px) 45vw, 525px',true));
     stats.universities++;
   }else if(stays){stats.stays++;}else{stats.other++;}
+  const splitHero=main.children('.hero').filter((_,n)=>$(n).children('.ng-hero-media').length).first();
+  if(!course && !stays && splitHero.length){
+    $('body').addClass('nz-split');
+    splitHero.removeClass('ng-public-image-hd ng-university-hd');
+    const panel=splitHero.children('.ng-hero-media').first();
+    if(catalogue && !uni) panel.html(media(catalogueHero(english),lang,'(max-width: 710px) calc(100vw - 2rem), (max-width: 1200px) 47vw, 554px',true));
+    else panel.find('img[srcset]').attr('sizes','(max-width: 710px) calc(100vw - 2rem), (max-width: 1200px) 47vw, 554px');
+  }
   if(catalogue && !course){
     const directory=main.find('a.tile[href*="/universities/"]');
     directory.each((_,a)=>{
