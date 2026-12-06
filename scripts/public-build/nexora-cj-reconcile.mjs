@@ -1,0 +1,85 @@
+// One-time, production-build-only CJ reconciliation. No purchase or order endpoints.
+// Credential stays in Vercel; never print the raw API response or auth token.
+const guard='NEXORA_CJ_CONNECT_EXISTING_20261206';
+const items=[
+ ['10618682442023','52903238533415','CJNS110086905EV'],
+ ['10618682638631','52903238959399','CJNS117106801AZ'],
+ ['10618682802471','52903239713063','CJNS140418401AZ'],
+ ['10622425137447','52924858990887','CJBHNSNS10068-Black'],
+ ['10622425170215','52924859023655','CJYD228090802BY'],
+ ['10622425202983','52924861088039','CJQC206507501AZ'],
+ ['10622425235751','52924861120807','CJBJ215408601AZ']
+];
+const base='https://developers.cjdropshipping.com/api2.0/v1';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const report=(data)=>console.log('[NEXORA-CJ] '+JSON.stringify(data));
+let token;
+async function cj(path,body){
+ await sleep(1100);
+ const headers={'Content-Type':'application/json'};
+ if(token)headers['CJ-Access-Token']=token;
+ let r;
+ try{r=await fetch(base+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000),redirect:'error'})}catch{throw Error('CJ transport failure')}
+ if(!r.ok)throw Error('CJ HTTP '+r.status);
+ const j=await r.json();
+ if(Number(j.code)!==200||j.result!==true)throw Error('CJ API code '+String(Number(j.code)||0));
+ return j.data;
+}
+const str=v=>String(v??'');
+function publicPhoto(value){
+ try{const u=new URL(value);if(u.protocol==='https:'&&(/(^|\.)cjdropshipping\.com$/.test(u.hostname)||/^(cc-west-usa|cc-west)\.[a-z0-9.-]+\.aliyuncs\.com$/.test(u.hostname)))return u.origin+u.pathname}catch{}
+ return null;
+}
+async function main(){
+ if(process.env.VERCEL_ENV!=='production'||process.env.VERCEL_GIT_COMMIT_REF!=='mai'||!str(process.env.VERCEL_GIT_COMMIT_MESSAGE).startsWith(guard)){report({status:'skipped: not authorized one-time production commit'});return;}
+ if(!process.env.CJ_API_KEY){report({status:'blocked: missing CJ credential'});return;}
+ const auth=await cj('/authentication/getAccessToken',{apiKey:process.env.CJ_API_KEY});
+ token=auth?.accessToken;if(!token)throw Error('CJ access token absent');
+ const shops=await cj('/shop/getShops');
+ const matching=(Array.isArray(shops)?shops:[]).filter(s=>str(s.type).toLowerCase()==='shopify'&&Number(s.status)===1&&[s.name,s.aliasName].some(n=>['nexora','i8vb-nt4gax-a9','i8vb-nt4gax-a9.myshopify.com'].includes(str(n).trim().toLowerCase())));
+ if(matching.length!==1)throw Error('Expected one authorized Nexora Shopify store');
+ const shopId=str(matching[0].id);if(!shopId)throw Error('Shop id missing');
+ const qp=new URLSearchParams({shopId});for(const [id] of items)qp.append('platformProductIds',id);
+ const detail=await cj('/shop/product/queryDetail?'+qp);
+ if(!Array.isArray(detail))throw Error('Unexpected CJ shop details');
+ const connectionPath='/product/conn/connection';
+ const getConnections=async()=>{const out=await cj(connectionPath+'?'+new URLSearchParams({shopId,page:'1',pageSize:'100'}));if(!Array.isArray(out?.list)||Number(out.total)>100)throw Error('Incomplete connection list');return out.list};
+ const existing=await getConnections();
+ report({status:'authenticated',shop:'Nexora',knownProducts:detail.length,existingConnections:existing.length});
+ let connected=0;let skipped=0;
+ for(const [pid,vid,sku] of items){
+   const result={sku,platformProductId:pid,platformVariantId:vid};
+   try{
+     const sp=detail.find(p=>str(p.platformProductId)===pid);
+     const sv=sp?.variants?.find(v=>str(v.platformVariantId)===vid&&str(v.platformVariantSku)===sku);
+     if(!sv||str(sp.shopId)!==shopId)throw Error('Shop product or exact variant not verified');
+     const product=await cj('/product/query?'+new URLSearchParams({variantSku:sku,features:'enable_video'}));
+     const variants=(product?.variants||[]).filter(v=>v.variantSku===sku&&str(v.pid)===str(product.pid));
+     if(variants.length!==1||!variants[0].vid||!product.pid)throw Error('Exact CJ SKU not found');
+     const v=variants[0];result.cjVariantId=str(v.vid);result.cjProductId=str(product.pid);
+     result.variantName=str(v.variantNameEn||v.variantKey).slice(0,120);
+     result.image=publicPhoto(v.variantImage);
+     result.gallery=(Array.isArray(product.productImageSet)?product.productImageSet:[]).map(publicPhoto).filter(Boolean).slice(0,4);
+     result.costUSD=Number(v.variantSellPrice);
+     const old=existing.filter(x=>str(x.platformProductId)===pid&&str(x.platformVariantId)===vid);
+     if(old.length){
+       if(old.length!==1||str(old[0].cjVariantId)!==str(v.vid)||str(old[0].cjProductId)!==str(product.pid))throw Error('Existing mapping differs; preserved');
+       result.status='already connected';result.logistics=old[0].logistics;connected++;report(result);continue;
+     }
+     const rates=await cj('/logistic/freightCalculate',{startCountryCode:'CN',endCountryCode:'MY',products:[{vid:str(v.vid),quantity:1}]});
+     const rate=(Array.isArray(rates)?rates:[]).find(x=>str(x.logisticName).trim().toLowerCase()==='cjpacket asia ordinary'&&Number.isFinite(Number(x.logisticPrice))&&Number(x.logisticPrice)>=0);
+     if(!rate)throw Error('Selected Malaysia shipping method unavailable');
+     result.shippingUSD=Number(rate.totalPostageFee??rate.logisticPrice);
+     result.delivery=str(rate.logisticAging).slice(0,50);
+     result.logistics=rate.logisticName;
+     await cj(connectionPath,{shopId,defaultArea:1,logistics:rate.logisticName,cjProductId:str(product.pid),platformProductId:pid,sourceCountryCode:'CN',sourceCountry:'China',targetCountryCode:'MY',targetCountry:'Malaysia',variantList:[{cjVariantId:str(v.vid),platformVariantId:vid}]});
+     const check=await cj(connectionPath+'?'+new URLSearchParams({shopId,platformProductId:pid,platformVariantId:vid,page:'1',pageSize:'10'}));
+     const verified=check?.list?.some(x=>str(x.shopId)===shopId&&str(x.platformProductId)===pid&&str(x.platformVariantId)===vid&&str(x.cjVariantId)===str(v.vid)&&str(x.cjProductId)===str(product.pid));
+     if(!verified)throw Error('Connection write not confirmed by readback');
+     result.status='connected and verified';connected++;
+   }catch(e){result.status='blocked';result.reason=String(e.message).slice(0,100);skipped++}
+   report(result);
+ }
+ report({status:'finished',connected,blocked:skipped,total:items.length});
+}
+main().catch(e=>report({status:'blocked',reason:String(e.message).slice(0,100)}));

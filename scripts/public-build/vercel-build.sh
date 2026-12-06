@@ -5,3 +5,8 @@ npm ci --prefix scripts/public-build --no-audit --no-fund
 npm install --prefix scripts/public-image-build --no-package-lock --no-audit --no-fund
 npm run --prefix scripts/public-build build
 rm -rf scripts/public-build/node_modules scripts/public-image-build/node_modules
+
+# Explicit one-time operator action only; normal production and preview builds skip it.
+if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_CONNECT_EXISTING_20261206* ]]; then
+  node scripts/public-build/nexora-cj-reconcile.mjs || echo '[NEXORA-CJ] reconciliation did not complete'
+fi
