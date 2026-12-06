@@ -35,7 +35,7 @@ function publicPhoto(value){
 
 
 const existingSkus=new Set(['CJNS110086905EV','CJNS117106801AZ','CJNS140418401AZ','CJBHNSNS10068-Black','CJYD228090802BY','CJQC206507501AZ','CJBJ215408601AZ']);
-const keywords=['luggage tag','pencil case','phone stand','passport holder','travel pouch','packing cube','desk organizer'];
+const keywords=['phone stand','travel pouch','pencil case','luggage tag','phone case','packing cube','desk organizer'];
 const safeRoute=new Set(['cjpacket asia ordinary','cjpacket ordinary','cjpacket air ordinary','cjpacket fast ordinary','yunexpress ordinary','cjpacket ordinary e']);
 async function run(){
  if(process.env.VERCEL_ENV!=='production'||process.env.VERCEL_GIT_COMMIT_REF!=='mai'||!str(process.env.VERCEL_GIT_COMMIT_MESSAGE).startsWith(guard))return;
@@ -45,9 +45,9 @@ async function run(){
  if(matches.length!==1)throw Error('Nexora not uniquely verified');const shopId=str(matches[0].id);
  const old=await cj('/product/conn/connection?'+new URLSearchParams({shopId,page:'1',pageSize:'100'}));if(!Array.isArray(old?.list)||Number(old.total)>100)throw Error('Duplicate audit incomplete');
  const existingPids=new Set(old.list.map(x=>str(x.cjProductId)));for(const x of old.list)if(x.platformVariantSku)existingSkus.add(str(x.platformVariantSku));
- const locationId='gid://shopify/Location/116955152679';const profileId='gid://shopify/DeliveryProfile/136027767079';
- const profile=await cj('/listed/queryShopAvailableProfiles',{shopId,shopLocationIds:[locationId],sources:'PUBLISH'});
- if(!JSON.stringify(profile).includes('136027767079'))throw Error('Malaysia CJ shipping profile not verified');
+ const locationId='gid://shopify/Location/116955152679';
+ const profile=await cj('/listed/queryShopAvailableProfiles',{shopId,shopLocationIds:[locationId],sources:'PUBLISH',forceRefresh:true});const eligible=(profile.profiles||[]).filter(p=>(p.locations||[]).some(l=>str(l.id)===locationId&&l.fromCj===true));report({replacement:true,profiles:(profile.profiles||[]).map(p=>({id:p.id,name:p.name,locations:(p.locations||[]).map(l=>({id:l.id,fromCj:l.fromCj}))}))});const selected=eligible.find(p=>str(p.id).endsWith('/136027767079'))||eligible[0];if(!selected?.id)throw Error('No eligible CJ shipping profile returned after refresh');const profileId=selected.id;
+ 
  const used=new Set();let submitted=0,checked=0;
  for(const keyword of keywords){if(submitted>=3||checked>=12)break;
   try{
@@ -64,9 +64,9 @@ async function run(){
       const cost=Number(v.variantSellPrice),freight=Number(rate.totalPostageFee??rate.logisticPrice);if(cost+freight>12)continue;
       const gallery=Array.isArray(p.productImageSet)?p.productImageSet:[];const photos=[...new Set([publicPhoto(v.variantImage),...gallery.map(publicPhoto)].filter(Boolean))].slice(0,6);if(!photos.length)continue;
       const price=Math.ceil(((cost+freight)*4.8+2)/.69/5)*5-.1;const variant=str(v.variantKey||v.variantNameEn).slice(0,100)||str(v.variantSku);
-      const title=str(p.productNameEn||name).slice(0,130);
+      const title=str(p.productNameEn||name).slice(0,130);if(!/stand|organizer|organiser|pouch|bag|case|tag|packing|stationery|holder/i.test(title))continue;if(/phone case/i.test(title)&&!/iphone|samsung|pixel|huawei|xiaomi|oppo|vivo|honor/i.test(variant))continue;
       report({replacement:true,status:'qualified',title,sku:v.variantSku,cjWarehouseQty:qty,costUSD:cost,shippingUSD:freight,route:rate.logisticName,days:rate.logisticAging,priceMYR:price,image:photos[0]});
-      const payload={shopId,productId:pid,productTitle:title,bigImg:photos[0],images:photos.map(url=>({url})),defaultAreaId:'1',sourceCountry:'China',sourceCountryCode:'CN',targetCountry:'Malaysia',targetCountryCode:'MY',logisticsWay:rate.logisticName,publishPriceCurrency:'MYR',platformBrandId:'Nexora',tags:'NEXORA,student essentials Malaysia,supplier-cj',locationIds:[locationId],deliveryProfileId:profileId,enableLogisticsFee:true,productOptionNameList:['Style'],variants:[{variantId:str(v.vid),sku:str(v.variantSku),price,image:photos[0],shippingCost:freight,weight:Math.round(Number(v.variantWeight)),options:[{optionName:'Style',optionValue:variant}]}]};
+      const payload={shopId,productId:pid,productTitle:title,bigImg:photos[0],images:photos.map(url=>({url})),defaultAreaId:'1',sourceCountry:'China',sourceCountryCode:'CN',targetCountry:'Malaysia',targetCountryCode:'MY',logisticsWay:rate.logisticName,publishPriceCurrency:'MYR',platformBrandId:'Nexora',tags:'NEXORA,student essentials Malaysia,supplier-cj',locationIds:[locationId],deliveryProfileId:profileId,deliveryProfileName:selected.name,categoryId:/phone case/i.test(title)?'Phone cases':/stand/i.test(title)?'Device stands':'Travel and study accessories',enableLogisticsFee:true,productOptionNameList:['Style'],variants:[{variantId:str(v.vid),sku:str(v.variantSku),price,image:photos[0],shippingCost:freight,weight:Math.round(Number(v.variantWeight)),options:[{optionName:'Style',optionValue:variant}]}]};
       const receipt=await cj('/listed/publishAsync',payload);const listedId=typeof receipt==='string'||typeof receipt==='number'?str(receipt):str(receipt?.listedId||receipt?.id);if(!listedId)throw Error('Ambiguous listing receipt; no retry');submitted++;existingSkus.add(str(v.variantSku));existingPids.add(pid);report({replacement:true,status:'submitted',sku:v.variantSku,listedId});
       for(let i=0;i<3;i++){await sleep(5500);const state=await cj('/listed/queryPublishStatus',{listedId});report({replacement:true,sku:v.variantSku,status:state?.listedStatus,reason:state?.listedStatus==='PRODUCT_FAIL'?str(state.listedFailMessage).slice(0,180):undefined});if(['PRODUCT_SUCCESS','PRODUCT_FAIL','PRODUCT_CANCEL'].includes(state?.listedStatus))break}break;
      }
