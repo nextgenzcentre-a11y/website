@@ -22,8 +22,20 @@ async function cj(path,body){
  try{r=await fetch(base+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000),redirect:'error'})}catch{throw Error('CJ transport failure')}
  if(!r.ok)throw Error('CJ HTTP '+r.status);
  const j=await r.json();
- if(Number(j.code)!==200||j.result!==true)throw Error('CJ API code '+String(Number(j.code)||0));
- return j.data;
+ const stage=path.split('?')[0];
+ const candidates=[j,j?.data,j?.result].filter(x=>x&&typeof x==='object'&&!Array.isArray(x));
+ const envelope=candidates.find(x=>x.code!==undefined&&(x.data!==undefined||x.result===false||x.success===false))||j;
+ const code=envelope.code;
+ const explicitSuccess=envelope.result===true||envelope.success===true;
+ const explicitFailure=envelope.result===false||envelope.success===false;
+ const validCode=code===undefined||code===null||[0,200].includes(Number(code));
+ const payload=envelope.data!==undefined?envelope.data:envelope;
+ const authShape=stage==='/authentication/getAccessToken'&&typeof payload?.accessToken==='string'&&payload.accessToken.length>10;
+ const readShape=body===undefined&&(Array.isArray(payload)||Array.isArray(payload?.list)||Array.isArray(payload?.variants));
+ const shapeOK=authShape||readShape;
+ report({stage,http:r.status,code:typeof code==='number'||/^\d{1,8}$/.test(String(code))?Number(code):'absent',success:explicitSuccess,failed:explicitFailure,shape:Array.isArray(payload)?'array':payload===null?'null':typeof payload,hasAccessToken:authShape,hasList:Array.isArray(payload?.list)});
+ if(explicitFailure||!validCode||(!explicitSuccess&&!shapeOK))throw Error(stage+' rejected or unrecognized response');
+ return payload;
 }
 const str=v=>String(v??'');
 function publicPhoto(value){
@@ -33,7 +45,7 @@ function publicPhoto(value){
 async function main(){
  if(process.env.VERCEL_ENV!=='production'||process.env.VERCEL_GIT_COMMIT_REF!=='mai'||!str(process.env.VERCEL_GIT_COMMIT_MESSAGE).startsWith(guard)){report({status:'skipped: not authorized one-time production commit'});return;}
  if(!process.env.CJ_API_KEY){report({status:'blocked: missing CJ credential'});return;}
- const auth=await cj('/authentication/getAccessToken',{apiKey:process.env.CJ_API_KEY});
+ const auth=await cj('/authentication/getAccessToken',{apiKey:process.env.CJ_API_KEY.trim()});
  token=auth?.accessToken;if(!token)throw Error('CJ access token absent');
  const shops=await cj('/shop/getShops');
  const matching=(Array.isArray(shops)?shops:[]).filter(s=>str(s.type).toLowerCase()==='shopify'&&Number(s.status)===1&&[s.name,s.aliasName].some(n=>['nexora','i8vb-nt4gax-a9','i8vb-nt4gax-a9.myshopify.com'].includes(str(n).trim().toLowerCase())));
