@@ -12,6 +12,26 @@ const marchJulyNovember = ['March, July and November', 'مارس ويوليو و
 
 module.exports = {
   UM: {
+    "Bachelor of Nursing Science": {
+      sourceUrl: "https://study.um.edu.my/bachelor-of-nursing-science",
+      overview: ["UM’s nursing degree prepares students for patient-facing clinical care. UM lists international tuition of RM149,200 before 6% SST; confirm the payable total for your intake.","يُعدّ برنامج التمريض في جامعة مالايا الطلبة لتقديم الرعاية السريرية المباشرة للمرضى. وتعلن الجامعة رسوماً دراسية دولية قدرها 149,200 رينغيت ماليزي قبل ضريبة المبيعات والخدمات البالغة 6%. تحقّق من الإجمالي المستحق لدفعتك.","马来亚大学护理学学士培养学生为患者提供临床护理。校方公布的国际生学费为149,200马币，不含6%销售与服务税；请核实当期应缴总额。"],
+      duration: ["4 years (8 regular semesters and 1 special semester)","أربع سنوات (ثمانية فصول عادية وفصل خاص)","4年（8个常规学期及1个特别学期）"],
+      intake: ["October, subject to availability","أكتوبر بحسب توفّر المقاعد","10月，视当期开放情况而定"],
+      curriculum: ["Clinical nursing practice runs alongside medical-surgical, paediatric and community nursing. The final year includes a research project and an internship.","يترافق التدريب السريري مع دراسة التمريض الباطني والجراحي وتمريض الأطفال وصحة المجتمع. وتشمل السنة الأخيرة مشروعاً بحثياً وتدريباً ميدانياً.","临床护理实践与内外科护理、儿科护理和社区护理并行。最后一年设有研究项目及实习。"],
+      entry: ["For the international senior high school route, UM lists a 65% overall average and at least 65% (or grade B) in biology, chemistry and either physics or mathematics. Check the separate secondary-school subject conditions and qualification routes. Academic IELTS 6.0 is one accepted English option.","لمسار الثانوية العامة الدولي، تشترط جامعة مالايا معدلاً عاماً لا يقل عن 65% ودرجة 65% (أو تقدير B) على الأقل في الأحياء والكيمياء وأحد مادتي الفيزياء أو الرياضيات. راجع شروط مواد المرحلة الثانوية والمسارات الأخرى للمؤهلات. ومن خيارات إثبات اللغة آيلتس الأكاديمي بدرجة 6.0.","国际高中毕业申请者须达到总平均分65%，生物、化学及物理或数学各科达到65%或B。另请核对中学科目要求及其他学历路径。学术类雅思6.0是可接受的英语证明之一。"],
+      careers: ["If you intend to practise as a nurse after graduation, check registration requirements in the country where you plan to work before accepting an offer.","إذا كنت تنوي مزاولة التمريض بعد التخرّج، فتحقّق من شروط التسجيل المهني في البلد الذي تخطّط للعمل فيه قبل قبول العرض.","若计划毕业后从事护理工作，请在接受录取前核实目标工作国家的执业注册要求。"],
+      mode: fullTimeCoursework
+    },
+    "Bachelor of Biomedical Science": {
+      sourceUrl: "https://study.um.edu.my/bachelor-of-biomedical-science",
+      overview: ["This laboratory- and research-focused degree studies human health and disease. UM lists international tuition of RM149,200 before 6% SST; confirm the payable total for your intake.","يركّز هذا البرنامج على المختبرات والبحث في صحة الإنسان وأمراضه. وتعلن جامعة مالايا رسوماً دراسية دولية قدرها 149,200 رينغيت ماليزي قبل ضريبة المبيعات والخدمات البالغة 6%. تحقّق من الإجمالي المستحق لدفعتك.","本学位侧重实验室与科研，研究人体健康与疾病。校方公布的国际生学费为149,200马币，不含6%销售与服务税；请核实当期应缴总额。"],
+      duration: ["4 years (8 semesters)","أربع سنوات (ثمانية فصول دراسية)","4年（8个学期）"],
+      intake: ["October, subject to availability","أكتوبر بحسب توفّر المقاعد","10月，视当期开放情况而定"],
+      curriculum: ["Students complete an industrial attachment in year three and return to UM for a final-year research project. Compare the placement and research options when choosing between biomedical degrees.","يقضي الطلبة فترة تدريب لدى جهة خارجية في السنة الثالثة، ثم يعودون إلى الجامعة لإنجاز مشروع بحثي في السنة الأخيرة. قارن فرص التدريب والبحث عند الاختيار بين برامج العلوم الطبية الحيوية.","学生在第三年参加行业实习，最后一年返校完成研究项目。比较不同生物医学学位时，可重点了解实习及研究方向。"],
+      entry: ["UM’s international A-level route lists at least ABB across biology, chemistry and either physics or mathematics. For matriculation or foundation, UM lists a minimum CGPA of 3.50 plus science subject grades. Academic IELTS 6.0 is one accepted English option.","يشترط مسار المستوى المتقدّم الدولي (A-Level) في جامعة مالايا درجات ABB على الأقل في الأحياء والكيمياء وأحد مادتي الفيزياء أو الرياضيات. ويشترط مسار السنة التأسيسية أو ما قبل الجامعة معدلاً تراكمياً لا يقل عن 3.50 إلى جانب درجات محدّدة في العلوم. ومن خيارات إثبات اللغة آيلتس الأكاديمي بدرجة 6.0.","国际A-Level申请路径要求生物、化学及物理或数学三科至少达到ABB。大学预科或基础课程路径要求CGPA至少3.50，并达到理科单科成绩要求。学术类雅思6.0是可接受的英语证明之一。"],
+      careers: ["UM lists laboratory science, clinical research and public health among the career directions. This is distinct from a nursing qualification for patient care.","تذكر جامعة مالايا علوم المختبرات والبحث السريري والصحة العامة ضمن المسارات المهنية. وهذه الدرجة تختلف عن مؤهل التمريض المخصّص لرعاية المرضى.","校方列出的职业方向包括实验室科学、临床研究及公共卫生。本学位不同于面向患者护理的护理专业资格。"],
+      mode: fullTimeCoursework
+    },
     'Master of Business Administration (MBA)': {
       sourceUrl: 'https://study.um.edu.my/master-of-business-administration-coursework',
       overview: ['UM’s MBA combines business decision-making with a research project and a choice of concentrations.', 'يجمع ماجستير إدارة الأعمال في جامعة مالايا بين اتخاذ القرارات الإدارية ومشروع بحثي مع إمكانية اختيار مجال للتركيز.', '马来亚大学的工商管理硕士结合商业决策训练、研究项目及可选专业方向。'],
