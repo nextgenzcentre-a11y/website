@@ -8,6 +8,7 @@ import json
 import xml.etree.ElementTree as ET
 from build_programme_seo import ROOT, PUBLIC_BASE, normalize_unis, record_level, LEVEL_SLUG, slug
 from programme_actions import PHONE
+from check_public_links import local_target
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -69,9 +70,9 @@ def main():
             dest = urlsplit(link)
             if dest.netloc or dest.scheme or not dest.path.startswith('/'):
                 continue
-            target = ROOT / unquote(dest.path).lstrip('/')
-            if target.is_dir():
-                target = target/'index.html'
+            target = local_target(path, link)
+            if target is None:
+                continue
             assert target.is_file(), (path,link)
             if target in pages and dest.fragment:
                 assert unquote(dest.fragment) in pages[target].ids, (path,link)

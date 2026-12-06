@@ -46,15 +46,19 @@ function oneEdit(a, b) {
     (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
 }
 
-export function catalogueEntries(index, details = {}) {
+export function catalogueEntries(index, details = {}, labels = {}, language = 'en') {
+  const localized = language === 'ar' || language === 'zh';
   return Object.entries(index).flatMap(([university, courses]) =>
     Object.entries(courses).map(([name, url]) => {
       const institution = details.universities?.[university] ?? university;
       const officialAward = details.awards?.[university]?.[name] ?? '';
-      const title = tokens(normalize(name));
+      const displayName = labels[name] || name;
+      const title = tokens(normalize(displayName));
       return {
-        name, university, url, title,
-        words: tokens(normalize([name, officialAward, university, institution].join(' '))),
+        name: displayName, university, title,
+        url: localized ? url.replace(/^\/programmes\//, '/programmes/' + language + '/') : url,
+        words: tokens(normalize([name, displayName, officialAward, labels[officialAward] || '',
+          university, institution, labels[institution] || ''].join(' '))),
       };
     }));
 }
@@ -62,7 +66,8 @@ export function catalogueEntries(index, details = {}) {
 export function findProgrammes(entries, query) {
   const terms = [...new Set(tokens(normalize(query)).filter(term => !context.has(term)))];
   if (!terms.length) return [];
-  const matches = (term, word) => word === term || (term.length >= 3 && word.startsWith(term));
+  const matches = (term, word) => word === term || (term.length >= 3 && word.startsWith(term)) ||
+    (term.length >= 2 && /\p{Script=Han}/u.test(term) && word.includes(term));
   const exact = entries.filter(entry => terms.every(term => entry.words.some(word => matches(term, word))));
   if (exact.length) {
     const phrase = terms.join(' ');
@@ -79,6 +84,8 @@ export function findProgrammes(entries, query) {
 }
 
 function attach(form) {
+  const language = document.documentElement.lang.split('-')[0];
+  const localized = language === 'ar' || language === 'zh';
   const input = form.querySelector('input');
   const status = form.querySelector('[role="status"]');
   const results = form.querySelector('ul');
@@ -101,7 +108,11 @@ function attach(form) {
         }),
         fetch('/programmes/catalogue-search-details.json').then(response =>
           response.ok ? response.json() : {}).catch(() => ({})),
-      ]).then(([index, details]) => catalogueEntries(index, details)).catch(error => {
+        localized ? fetch('/programmes/site-assets/search-labels-' + language + '.json').then(response => {
+          if (!response.ok) throw new Error('Catalogue translations unavailable');
+          return response.json();
+        }) : {},
+      ]).then(([index, details, labels]) => catalogueEntries(index, details, labels, language)).catch(error => {
         request = undefined;
         throw error;
       });
