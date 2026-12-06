@@ -2404,6 +2404,7 @@ return (
         <a contentEditable={false} suppressContentEditableWarning href="#agents">Agents</a>
         <a contentEditable={false} suppressContentEditableWarning href="#faq">FAQ</a>
         <a contentEditable={false} suppressContentEditableWarning href="#articles">Journal</a>
+        <a href="/shop/" className="text-[#C5A059] whitespace-nowrap">Shop</a>
       </div>
       <div className="hidden lg:flex items-center gap-3 shrink-0">
         <a contentEditable={false} suppressContentEditableWarning href="/programmes/find/" className="ng-nav-program-btn text-white text-xs font-bold px-4 py-3 rounded-xl border border-white/20 hover:border-[#C5A059] transition"><i className="fa-solid fa-magnifying-glass mr-2"></i>Explore Programs</a>
@@ -2420,7 +2421,7 @@ return (
     <div id="public-mobile-menu" className="ng-mobile-drawer lg:hidden bg-[#0A1633] border-t border-[#C5A059]/20 shadow-2xl">
       <div className="px-5 py-5 grid grid-cols-2 gap-2 text-white/90 text-sm font-semibold">
         {[
-          ['Universities','#universities'],['Why Malaysia','/why-malaysia.html'],['About Us','/about-nextgenz-centre.html'],['Services','#services'],['Accommodation',NG_ACCOMMODATION_HREF],['Portals','#portals'],['How it works','#process'],['Agents','#agents'],['Journal','#articles'],['FAQ','#faq'],['Free Advisory','#contact']
+          ['Universities','#universities'],['Why Malaysia','/why-malaysia.html'],['About Us','/about-nextgenz-centre.html'],['Services','#services'],['Accommodation',NG_ACCOMMODATION_HREF],['Shop','/shop/'],['Portals','#portals'],['How it works','#process'],['Agents','#agents'],['Journal','#articles'],['FAQ','#faq'],['Free Advisory','#contact']
         ].map(([label,href]) => <a key={href} contentEditable={false} suppressContentEditableWarning href={href} onClick={() => setMobileMenuOpen(false)} className={href === NG_ACCOMMODATION_HREF
           ? 'col-span-2 flex items-center justify-between gap-3 rounded-xl border border-[#C5A059]/60 bg-white/5 px-3 py-3 hover:text-[#C5A059]'
           : 'rounded-xl border border-white/10 bg-white/5 px-3 py-3 hover:text-[#C5A059]'}>{label}{href === NG_ACCOMMODATION_HREF && <span className="text-xs font-semibold text-[#E8C989]">30% nightly offer</span>}</a>)}
