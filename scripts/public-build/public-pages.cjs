@@ -52,7 +52,9 @@ homeSource('.ng-crawl-first main a[href]').each((_,n)=>{const url=homeSource(n).
 let sitemap=read(sitemapFile);
 const sitemapPaths=new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
 for(const lang of allLangs){
-  const p=homePath(lang);write(fileFor(p),homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])));
+  const p=homePath(lang);
+  // prepare-ads owns the original English landing app, including its programme matcher.
+  if(lang!=='en')write(fileFor(p),homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])));
   if(!sitemapPaths.has(p)){sitemap=sitemap.replace('</urlset>', '<url><loc>'+origin+p+'</loc></url>\n</urlset>');sitemapPaths.add(p);}
 }
 write(sitemapFile,sitemap);

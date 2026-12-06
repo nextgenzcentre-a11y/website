@@ -2264,7 +2264,12 @@ document.documentElement.setAttribute('dir', 'rtl');
 }
 }, []);
 const changeLanguage = (lang: LanguageOption) => {
-try { localStorage.setItem("nextgenz-language", lang.code.split("-")[0]); } catch {}
+const edition = lang.code.split('-')[0];
+try { localStorage.setItem("nextgenz-language", edition); } catch {}
+if (NG_PUBLIC_HOME && ['ar','zh','fr','ms'].includes(edition)) {
+  window.location.assign('/' + edition + '/');
+  return;
+}
 setCurrentLang(lang);
 setIsOpen(false);
 // RTL handling for Arabic
@@ -9166,7 +9171,7 @@ onUpdateDocLink(item.key, item.label, e.target.value.trim());
 // ==== App.tsx ====
 function App() {
 const [ngPublicPage,setNgPublicPage]=useState<string>(()=>ngReadPageFromHash());
-useEffect(()=>{const onRoute=()=>{const next=ngReadPageFromHash();setNgPublicPage(next);window.requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'auto' as ScrollBehavior}));};window.addEventListener('hashchange',onRoute);return()=>window.removeEventListener('hashchange',onRoute);},[]);
+useEffect(()=>{const onRoute=()=>{const next=ngReadPageFromHash();setNgPublicPage(next);window.requestAnimationFrame(()=>{if(location.hash==='#student-life')document.getElementById('student-life')?.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});});};if(location.hash==='#student-life')onRoute();window.addEventListener('hashchange',onRoute);return()=>window.removeEventListener('hashchange',onRoute);},[]);
 // Live Firebase-backed states (replaces old localStorage persistence).
 // Each collection loads from Firebase Realtime Database on mount, stays in sync via
 // a live listener, and writes back any local change once the initial load has completed.
@@ -10469,7 +10474,7 @@ const NGRecognitionNavigator:React.FC = () => {
   const universities = item.codes.map((code:string)=>[...rawData, ...NEXTGENZ_OTHER_INSTITUTIONS].find((u:any)=>u.shortName===code)).filter(Boolean);
   return <section className="ng-country-recognition py-14 sm:py-18 bg-[#F5F7FA]"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="grid lg:grid-cols-[.9fr_1.1fr] gap-6 lg:gap-8 items-stretch"><div className="rounded-[30px] bg-[#0A1633] text-white p-7 sm:p-9 relative overflow-hidden"><div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,.18),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,.04),transparent_34%)]"></div><div className="relative z-10"><span className="text-[#C5A059] uppercase tracking-[.18em] font-extrabold text-[10px]">COUNTRY RECOGNITION HELP DESK</span><h2 className="font-heading font-extrabold text-3xl sm:text-4xl mt-4">Need to check recognised options for your country?</h2><p className="text-slate-300 mt-4 leading-relaxed">Country recognition rules can differ. Use this section as a starting point, then message NEXTGENZ CENTRE for a proper accreditation and recognition check before you apply.</p><div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-7">{NG_COUNTRY_RECOGNITION.map((entry:any)=><button key={entry.country} type="button" onClick={()=>setCountry(entry.country)} className={`rounded-xl px-3 py-3 text-left border transition ${country===entry.country?'bg-[#C5A059] text-[#0A1633] border-[#C5A059]':'bg-white/5 text-white border-white/10 hover:border-[#C5A059]'}`}><strong className="block text-sm">{entry.flag} {entry.country}</strong><span className="text-[11px] opacity-80">Recognition help</span></button>)}</div></div></div><div className="rounded-[30px] bg-white border border-slate-200 shadow-sm p-7 sm:p-9"><div className="flex flex-wrap items-start justify-between gap-3"><div><span className="ng-eyebrow">RECOGNITION SNAPSHOT</span><h3 className="font-heading font-extrabold text-[#0A1633] text-2xl mt-2">{item.flag} {item.country}</h3></div><WhatsAppLink message={`Hello NEXTGENZ CENTRE, please help me check recognised universities in Malaysia for students from ${item.country}.`} className="bg-[#0A1633] text-white rounded-xl px-4 py-3 text-xs font-extrabold whitespace-nowrap">Check with advisor <i className="fa-brands fa-whatsapp ml-1 text-[#C5A059]"></i></WhatsAppLink></div><p className="text-slate-600 leading-relaxed mt-4">{item.detail}</p><div className="mt-5 rounded-2xl bg-[#FFFDF7] border border-[#E8D7AF] p-4 text-sm text-[#0A1633]"><strong className="block font-heading mb-1">Important note</strong>Recognition depends on your ministry, scholarship body or professional regulator. We help you verify the current position before you proceed.</div><div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-3 mt-6">{universities.map((uni:any)=><div key={uni.shortName} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 flex items-center gap-3"><NGInstitutionMark uni={uni} /><div className="min-w-0"><strong className="block text-[#0A1633] text-sm leading-tight">{uni.university}</strong><span className="text-xs text-slate-500">{uni.location}</span></div></div>)}</div></div></div></div></section>;
 };
-const NGHomeSpotlight:React.FC = () => <section className="ng-immersive-spotlight bg-white py-14 sm:py-20">
+const NGHomeSpotlight:React.FC = () => <section id="student-life" className="ng-immersive-spotlight bg-white py-14 sm:py-20">
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="ng-immersive-banner relative overflow-hidden rounded-[34px] bg-[#0A1633]">
       <img className="ng-immersive-image" src={NG_VISUALS.whyMalaysia} alt="International students discovering Malaysia" loading="lazy"/>
@@ -10549,7 +10554,6 @@ const NGRouteTitle:React.FC<{page:string}> = ({page}) => {
 };
 
 function ngReadPageFromHash():string {
- if (NG_PUBLIC_HOME) return 'home';
  const key=(window.location.hash||'').replace(/^#/,'').toLowerCase();
  const legal=['universities','why-malaysia','services','portals','process','agents','faq','contact','articles'];
  if(key==='about' || key==='why-malaysia') { location.replace(key==='about' ? '/about-nextgenz-centre.html' : '/why-malaysia.html'); return 'home'; }
