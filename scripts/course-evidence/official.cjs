@@ -22,6 +22,14 @@ module.exports = {
     },
   },
   IIUM: {
+    "Master in Halal Industry Science (MSHIS)": {
+      sourceUrl: "https://www2.mqa.gov.my/Mqr/English/epapariptaAA.cfm?IDAkrKP=18014",
+      overview: ["The Malaysian Qualifications Register lists IIUM’s Master in Halal Industry Science as an accredited master’s. Its previous title was Master of Science (Halal Industry Science).","يُدرج سجل المؤهلات الماليزي ماجستير علوم صناعة الحلال في الجامعة الإسلامية العالمية كدرجة ماجستير معتمدة. وكان اسمها السابق ماجستير العلوم (علوم صناعة الحلال).","马来西亚资格名册将国际伊斯兰大学清真产业科学硕士列为认证学位，旧称理学硕士（清真产业科学）。"],
+      duration: ["Registered range: 1–3 years full-time; 2–6 years part-time","المدة المسجّلة: سنة إلى ثلاث بدوام كامل، وسنتان إلى ست بدوام جزئي","名册所列学制：全日制1至3年，非全日制2至6年"],
+      mode: ["Conventional delivery; confirm your eligible study mode with IIUM","تدريس تقليدي؛ تحقّق مع الجامعة من نمط الدراسة المتاح لك","常规授课；请向校方确认可申请的修读形式"],
+      intake: ["Check the current intake with IIUM","تحقّق من موعد الالتحاق الحالي لدى الجامعة","请向校方确认当前入学批次"],
+      entry: ["When comparing this with IIUM’s Halal Industry Management programme, use the exact award name. Ask INHART which research and admission requirements apply and whether your preferred mode is open to international students.","عند مقارنته بماجستير إدارة صناعة الحلال، استخدم اسم الدرجة الدقيق. اسأل معهد أبحاث الحلال عن شروط البحث والقبول وإتاحة نمط الدراسة المختار للطلبة الدوليين.","与校方清真产业管理项目比较时，请核对准确学位名称。向清真研究学院确认研究及入学要求，以及拟选修读形式是否向国际生开放。"],
+    },
     "Master Degree - ISTAC (Research / Mixed Mode)": {
       sourceUrl: "https://conference.iium.edu.my/icritc2024/wp-content/uploads/2024/04/ICRTC-24-Programme-Book-ISTAC.pdf#page=102",
       overview: ["IIUM’s ISTAC lists two MA routes in Islamic Thought and Civilisation: research and mixed mode. This listing is a comparison point, not a single award with one fee or duration.","يعرض معهد الفكر والحضارة الإسلامية في الجامعة الإسلامية العالمية مسارين للماجستير: البحث والمسار المختلط. هذا الإدراج للمقارنة وليس درجة واحدة برسوم ومدة موحّدتين.","马来西亚国际伊斯兰大学ISTAC曾列出伊斯兰思想与文明硕士的研究型和混合型。此目录条目用于比较，并非统一学费和学制的单一方向。"],
@@ -206,6 +214,13 @@ module.exports = {
     }
   },
   MMU: {
+    "Diploma in Information Technology": {
+      sourceUrl: "https://www.mmu.edu.my/wp-content/uploads/2026/05/International-Student-Guide_May-2026.pdf#page=12",
+      overview: ["MMU’s May 2026 international guide lists the diploma at Cyberjaya and Melaka with RM28,000 in programme fees. Confirm campus availability and separate registration, visa and other charges.","يذكر دليل الطلبة الدوليين الصادر عن جامعة الوسائط المتعددة في مايو 2026 أن الدبلوم متاح في سايبرجايا وملاكا برسوم برنامج قدرها 28,000 رينغيت. تحقّق من توفّر الحرم والرسوم المنفصلة للتسجيل والتأشيرة وغيرها.","多媒体大学2026年5月国际生指南列出赛城及马六甲校区，课程费用为28,000马币。请另行核实校区开放情况及注册、签证等费用。"],
+      duration: ["2 years","سنتان","2年"],
+      curriculum: ["MMU’s Cyberjaya study plan covers programming, databases, software design, operating systems and computer networking.","تغطي خطة سايبرجايا البرمجة وقواعد البيانات وتصميم البرمجيات وأنظمة التشغيل وشبكات الحاسوب.","赛城校区的学习计划涵盖编程、数据库、软件设计、操作系统及计算机网络。"],
+      entry: ["The international O-Level route lists at least three C grades including mathematics, plus a pass in English. The guide lists IELTS 4.5 or equivalent for English proficiency.","يشترط المسار الدولي لشهادة O-Level ثلاثة تقديرات C على الأقل تشمل الرياضيات، مع النجاح في الإنجليزية. ويذكر الدليل آيلتس 4.5 أو ما يعادله لإثبات اللغة.","国际O-Level路径要求至少3科C（含数学），并通过英语科目；指南列英语能力证明为雅思4.5或同等成绩。"],
+    },
     'Bachelor of Accounting (Hons.)': {
       sourceUrl: 'https://www.mmu.edu.my/cyberjaya/undergraduate/business-accounting/bachelor-of-accounting-hons/',
       overview: ['MMU’s Cyberjaya accounting degree combines financial reporting and professional practice with analytical and digital skills.', 'يجمع بكالوريوس المحاسبة في حرم سايبرجايا بين إعداد التقارير المالية والممارسة المهنية والمهارات التحليلية والرقمية.', '多媒体大学赛城校区的会计学位结合财务报告、专业实务以及分析与数字技能。'],
@@ -241,6 +256,15 @@ module.exports = {
     }
   },
   UCSI: {
+    "Diploma in Interior Architecture": {
+      sourceUrl: "https://www.ucsiuniversity.edu.my/programmes/diploma-interior-architecture",
+      overview: ["UCSI’s diploma develops interior design through studio projects, technical drawing and industry experience. UCSI publishes an approximate international total of RM80,031; ask for the itemized total for your nationality and intake.","يطوّر دبلوم UCSI مهارات التصميم الداخلي عبر مشاريع الاستوديو والرسم التقني والخبرة المهنية. وتقدّر الجامعة إجمالي الرسوم الدولية بـ80,031 رينغيت؛ اطلب تفصيلاً يناسب جنسيتك ودفعتك.","UCSI室内建筑文凭结合设计工作室项目、技术制图与行业实践。校方估算国际生总费用为80,031马币；请按国籍和入学批次索取明细。"],
+      duration: ["2½ years (7 semesters), including 6 months of industry experience","سنتان ونصف (سبعة فصول)، منها ستة أشهر من الخبرة المهنية","2.5年（7学期），含6个月行业实践"],
+      mode: ["Full-time","دوام كامل","全日制"],
+      intake: ["February, May and September","فبراير ومايو وسبتمبر","2月、5月及9月"],
+      curriculum: ["The course develops spatial design and construction drawing. The study plan ends with a six-month industry placement.","يطوّر البرنامج مهارات تصميم الفراغات والرسم الإنشائي، وتختتم الخطة بتدريب مهني مدته ستة أشهر.","课程培养空间设计与施工制图能力，学习计划最后安排六个月行业实践。"],
+      entry: ["UCSI lists three O-Level credits and Academic IELTS 4.0 as one English option for international applicants. Check whether a portfolio review applies to your route.","تشترط الجامعة ثلاثة تقديرات معتمدة في O-Level، وتذكر آيلتس الأكاديمي 4.0 كأحد خيارات اللغة للمتقدمين الدوليين. تحقّق مما إذا كان مسارك يتطلب مراجعة ملف الأعمال.","UCSI列出O-Level三科达到C或以上，国际申请者可用学术类雅思4.0作为英语证明之一。请核实是否需要作品集评审。"],
+    },
     'Foundation in Arts': {
       sourceUrl: 'https://www.ucsiuniversity.edu.my/programmes/foundation-in-arts',
       overview: ['At Springhill, UCSI combines a common academic core with electives that students choose for their intended degree.', 'يجمع مسار جامعة UCSI في حرم سبرينغهيل بين مقررات أساسية واختيارات يحدّدها الطالب بحسب البكالوريوس الذي يستهدفه.', '思特雅大学斯普林希尔校区的文科预科结合通识核心课程及面向目标本科的选修课。'],
