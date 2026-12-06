@@ -11,7 +11,79 @@ const campusOrDistance = ['Conventional or open and distance learning', 'درا�
 const marchJulyNovember = ['March, July and November', 'مارس ويوليو ونوفمبر', '3月、7月及11月'];
 
 module.exports = {
+  UUM: {
+    "Bachelor of Business Administration (Logistics & Transportation) with Honours": {
+      sourceUrl: "https://www2.mqa.gov.my/Mqr/English/epapariptaAA.cfm?IDAkrKP=19838",
+      overview: ["Malaysia’s qualifications register lists the current award as Bachelor in Logistics and Transportation Management with Honours from semester 1 of 2026/2027. The finder retains its previous BBA title.","يسجّل سجل المؤهلات الماليزي الاسم الحالي «بكالوريوس إدارة الخدمات اللوجستية والنقل مع مرتبة الشرف» اعتباراً من الفصل الأول 2026/2027. ويعرض دليل البحث الاسم السابق.","马来西亚资格名册显示，自2026/2027学年第1学期起，现行学位名称为物流与运输管理荣誉学士；课程目录保留旧BBA名称。"],
+      duration: ["4 years (8 semesters)","أربع سنوات (ثمانية فصول دراسية)","4年（8学期）"],
+      mode: ["Full-time, conventional delivery","دوام كامل بنمط تقليدي","全日制常规授课"],
+      curriculum: ["The accredited award has 138 credits. Use the current name when matching an offer letter or asking UUM for the latest module list.","يتضمن المؤهل المعتمد 138 ساعة معتمدة. استخدم الاسم الحالي عند مراجعة خطاب القبول أو طلب قائمة المقررات من الجامعة.","该认证学位为138学分。核对录取通知或向校方索取最新课程清单时，请使用当前学位名称。"],
+      entry: ["The accreditation record confirms the award structure, not international entry grades. Ask UUM admissions for the education and English thresholds for your qualification.","يؤكّد سجل الاعتماد هيكل المؤهل وليس درجات القبول الدولي. راجع جامعة أوتارا لمعرفة شروط المؤهل والإنجليزية لمسارك.","认证名册确认学位结构，不代表国际生录取分数。请向北方大学招生处核实所持学历及英语标准。"],
+    },
+  },
+  IIUM: {
+    "Master Degree - ISTAC (Research / Mixed Mode)": {
+      sourceUrl: "https://conference.iium.edu.my/icritc2024/wp-content/uploads/2024/04/ICRTC-24-Programme-Book-ISTAC.pdf#page=102",
+      overview: ["IIUM’s ISTAC lists two MA routes in Islamic Thought and Civilisation: research and mixed mode. This listing is a comparison point, not a single award with one fee or duration.","يعرض معهد الفكر والحضارة الإسلامية في الجامعة الإسلامية العالمية مسارين للماجستير: البحث والمسار المختلط. هذا الإدراج للمقارنة وليس درجة واحدة برسوم ومدة موحّدتين.","马来西亚国际伊斯兰大学ISTAC曾列出伊斯兰思想与文明硕士的研究型和混合型。此目录条目用于比较，并非统一学费和学制的单一方向。"],
+      mode: ["Research or mixed mode; verify current availability","بحثي أو مختلط؛ تحقّق من التوفّر الحالي","研究型或混合型；请核实当前是否开设"],
+      entry: ["Choose a route before applying. Check current availability, whether a proposal is required, supervisor fit and the fee schedule with ISTAC; the linked institute publication describes the two routes, not current admission rules.","اختر المسار أولاً، ثم اسأل المعهد عن توفّره ومقترح البحث والمشرف وجدول الرسوم. مرجع المعهد يوضح المسارين ولا يثبت شروط القبول الحالية.","申请前先选方向，并向学院核实是否招生、研究计划、导师及收费。所附学院资料说明两种方向，并非当前招生细则。"],
+      duration: ["Varies by route: check with ISTAC","تختلف بحسب المسار؛ استفسر من المعهد","因方向而异，请向ISTAC核实"],
+      intake: ["Varies by route: check with ISTAC","تختلف بحسب المسار؛ استفسر من المعهد","因方向而异，请向ISTAC核实"],
+    },
+    "Bachelor Degree in Environmental Design (KAED)": {
+      sourceUrl: "https://academy.iium.edu.my/open-channel-programme/",
+      overview: ["KAED is IIUM’s built-environment faculty, not one degree called Environmental Design. The university lists distinct paths such as Landscape Architecture and Quantity Surveying.","كلية العمارة والتصميم البيئي في الجامعة الإسلامية العالمية ليست درجة واحدة باسم التصميم البيئي؛ فالجامعة تعرض تخصصات منفصلة مثل هندسة المناظر الطبيعية وحصر الكميات.","KAED是国际伊斯兰大学的建筑与环境设计学院，并非单一的环境设计学位。校方分别列出景观建筑、工料测量等方向。"],
+      curriculum: ["Start by choosing the exact award. Landscape Architecture and Quantity Surveying are separate programmes and should not be compared using one shared study plan or price.","حدّد اسم الدرجة أولاً. هندسة المناظر الطبيعية وحصر الكميات برنامجان منفصلان ولا ينبغي مقارنتهما على أساس خطة أو رسوم واحدة.","请先确定具体学位。景观建筑与工料测量是不同专业，不宜套用同一课程计划或费用。"],
+      entry: ["The linked Open Channel directory is one admissions route. Ask IIUM which route and current requirements apply to your nationality and selected degree.","دليل القبول المفتوح المرتبط يمثل أحد مسارات التقديم. اسأل الجامعة عن المسار والشروط الحالية المناسبة لجنسيتك والدرجة المختارة.","附链接为开放招生渠道之一。请向校方核实适用于你国籍及所选学位的申请渠道与最新条件。"],
+      duration: ["Varies by award: use the official programme page","تختلف بحسب الدرجة؛ راجع صفحة البرنامج الرسمي","因学位而异，请查看各项目官网"],
+      mode: ["Varies by award: use the official programme page","تختلف بحسب الدرجة؛ راجع صفحة البرنامج الرسمي","因学位而异，请查看各项目官网"],
+      intake: ["Varies by award: use the official programme page","تختلف بحسب الدرجة؛ راجع صفحة البرنامج الرسمي","因学位而异，请查看各项目官网"],
+    },
+  },
+  MSU: {
+    "Foundation in Engineering and Technology": {
+      sourceUrl: "https://www.msu.edu.my/faculty-information-sciences-engineering/foundation-engineering-technology.php",
+      overview: ["MSU’s engineering and technology foundation is a pre-university route built around engineering fundamentals, mathematics and problem solving.","يمهّد البرنامج التأسيسي للهندسة والتقنية في جامعة الإدارة والعلوم للدراسة الجامعية عبر أساسيات الهندسة والرياضيات وحل المشكلات.","马来西亚管理与科学大学工程与技术预科以工程基础、数学与问题解决为核心。"],
+      duration: ["1 year","سنة واحدة","1年"],
+      curriculum: ["The programme is organised into three semesters and includes programming in the third.","يتألف البرنامج من ثلاثة فصول ويشمل البرمجة في الفصل الثالث.","课程分为3学期，第3学期包含编程。"],
+      entry: ["MSU lists five O-level subjects at C or above. Its engineering-specific SPM or equivalent route calls for five credits including mathematics and physics; check subject equivalency before applying.","تذكر الجامعة خمس مواد في O-Level بتقدير C فأعلى. ويشترط مسار SPM أو ما يعادله للهندسة خمسة تقديرات معتمدة تشمل الرياضيات والفيزياء؛ تحقّق من معادلة المواد.","O-Level路径列为5科C或以上；工程类SPM或同等学历路径要求5科优等，包括数学和物理。申请前请核对科目对等性。"],
+    },
+    "Master in Business Administration (MBA) (Coursework)": {
+      sourceUrl: "https://www.msu.edu.my/graduate-school-management/master-business-administration.php",
+      overview: ["The MSU MBA develops general management skills around strategy, entrepreneurship and leadership.","يطوّر ماجستير إدارة الأعمال بجامعة الإدارة والعلوم مهارات الإدارة العامة عبر الاستراتيجية وريادة الأعمال والقيادة.","马来西亚管理与科学大学MBA围绕战略、创业与领导力培养综合管理能力。"],
+      duration: ["1½–5 years, published range","من سنة ونصف إلى خمس سنوات بحسب المدة المنشورة","校方公布学制范围为1.5至5年"],
+      curriculum: ["Compare this coursework route if you want structured study in strategy and management decision-making rather than a research-only degree.","قارن هذا المسار بالمقررات إذا كنت تريد دراسة منظّمة للاستراتيجية واتخاذ القرارات الإدارية بدلاً من درجة بحثية بحتة.","如希望系统学习战略及管理决策，而非纯研究学位，可考虑该授课型方向。"],
+      entry: ["MSU lists a relevant bachelor’s with CGPA 2.50. Some applicants from 2.00 may qualify through assessment, experience or prerequisites, depending on the degree background.","تذكر الجامعة بكالوريوس ذا صلة بمعدل 2.50. قد يُنظر في بعض الطلبات من معدل 2.00 عبر تقييم أو خبرة أو مقررات تمهيدية، حسب خلفية المؤهل.","相关本科通常要求CGPA 2.50；部分CGPA 2.00起的申请者可视本科背景通过评估、经验或先修课申请。"],
+    },
+  },
+  UPSI: {
+    "Doctor of Education (EdD)": {
+      sourceUrl: "https://ips.upsi.edu.my/programmes-offered/doctor-of-education/",
+      overview: ["UPSI’s EdD focuses on leadership and educational policy, with an emphasis on decision-making in education organisations.","يركّز دكتور التربية في جامعة السلطان إدريس على القيادة والسياسة التعليمية واتخاذ القرارات في المؤسسات التعليمية.","苏丹依德理斯教育大学的教育博士聚焦教育领导力、政策与机构决策。"],
+      duration: ["6–10 semesters for international students","من ستة إلى عشرة فصول للطلبة الدوليين","国际生为6至10学期"],
+      mode: ["Full-time for international students","دوام كامل للطلبة الدوليين","国际生全日制"],
+      entry: ["The EdD page lists no part-time route for international applicants. Ask the graduate institute to confirm how your master’s qualification and proposed area fit the EdD route.","لا تذكر صفحة البرنامج مساراً جزئياً للمتقدمين الدوليين. راجع معهد الدراسات العليا للتحقّق من ملاءمة مؤهل الماجستير وموضوعك المقترح.","项目页面未列国际生非全日制途径。请向研究生院确认硕士学历与拟研究方向是否符合本教育博士。"],
+    },
+  },
+  UniKL: {
+    "Bachelor of Multimedia Technology (Hons) in Computer Animation": {
+      sourceUrl: "https://www.unikl.edu.my/programme/bachelor-of-multimedia-technology-hons-in-computer-animation/",
+      overview: ["UniKL’s animation degree combines production technique and creative work. UniKL lists RM13,000 per semester for international students, excluding visa processing.","يجمع برنامج الرسوم المتحركة في جامعة كوالالمبور بين تقنيات الإنتاج والعمل الإبداعي. وتذكر الجامعة رسوماً قدرها 13,000 رينغيت لكل فصل للطلبة الدوليين، باستثناء معالجة التأشيرة.","吉隆坡大学该动画学位结合制作技术与创作。校方列示国际生每学期学费13,000马币，不含签证办理费。"],
+      duration: ["9 semesters in the published study plan","تسعة فصول وفق الخطة المنشورة","公布的学习计划为9学期"],
+      curriculum: ["The final-year project is split across semesters seven and eight, followed by industrial training in semester nine.","يمتد مشروع التخرج على الفصلين السابع والثامن، ويليه تدريب صناعي في الفصل التاسع.","毕业项目分布在第7和第8学期，第9学期为行业实习。"],
+      entry: ["Among its routes, UniKL lists a relevant qualification or foundation at CGPA 2.00 and IELTS 5.0 or equivalent for international students. Check how the university assesses your qualification.","تشمل المسارات المنشورة مؤهلاً مناسباً أو برنامجاً تأسيسياً بمعدل 2.00، وآيلتس 5.0 أو ما يعادله للطلبة الدوليين. تحقّق من كيفية تقييم مؤهلك.","校方列出的途径包括CGPA 2.00的相关学历或预科；国际生英语要求为雅思5.0或同等成绩。请按所持学历核对。"],
+    },
+  },
   UM: {
+    "Master of Accounting / Marketing / Management": {
+      sourceUrl: "https://fpe.um.edu.my/umbs-programmes",
+      overview: ["UM lists Master of Accounting, Master of Marketing and Master of Management as three separate awards. Choose one before comparing requirements, duration or fees.","تدرج جامعة مالايا ماجستير المحاسبة والتسويق والإدارة كدرجات منفصلة. حدّد الدرجة قبل مقارنة الشروط والمدة والرسوم.","马来亚大学分别开设会计、市场营销与管理硕士。请先选定学位，再比较申请条件、学制和费用。"],
+      curriculum: ["Compare reporting and accountability in Accounting, marketing decision-making in Marketing, and general business decision-making in Management. The faculty directory links the individual awards.","قارن بين التقارير والمساءلة في المحاسبة، والقرارات التسويقية في التسويق، والقرارات الإدارية العامة في الإدارة. يربط دليل الكلية بكل درجة على حدة.","可按侧重点比较：会计的报告与问责、市场营销的营销决策，以及管理的综合商业决策。学院目录链接各独立学位。"],
+      entry: ["Use the individual programme page to check academic eligibility and English requirements. Do not use the catalogue’s combined tuition reference as a quote for any one of these awards.","تحقّق من أهلية القبول ومتطلبات الإنجليزية في صفحة الدرجة المختارة. لا تستخدم الرسوم المرجعية المجمّعة في الدليل بوصفها عرض سعر لأي درجة.","请到所选项目页面核对学术及英语条件。目录的合并学费参考不应视为任一学位的报价。"],
+      duration: ["Varies by award: use the official programme page","تختلف بحسب الدرجة؛ راجع صفحة البرنامج الرسمي","因学位而异，请查看各项目官网"],
+      mode: ["Varies by award: use the official programme page","تختلف بحسب الدرجة؛ راجع صفحة البرنامج الرسمي","因学位而异，请查看各项目官网"],
+      intake: ["Varies by award: use the official programme page","تختلف بحسب الدرجة؛ راجع صفحة البرنامج الرسمي","因学位而异，请查看各项目官网"],
+    },
     "Bachelor of Nursing Science": {
       sourceUrl: "https://study.um.edu.my/bachelor-of-nursing-science",
       overview: ["UM’s nursing degree prepares students for patient-facing clinical care. UM lists international tuition of RM149,200 before 6% SST; confirm the payable total for your intake.","يُعدّ برنامج التمريض في جامعة مالايا الطلبة لتقديم الرعاية السريرية المباشرة للمرضى. وتعلن الجامعة رسوماً دراسية دولية قدرها 149,200 رينغيت ماليزي قبل ضريبة المبيعات والخدمات البالغة 6%. تحقّق من الإجمالي المستحق لدفعتك.","马来亚大学护理学学士培养学生为患者提供临床护理。校方公布的国际生学费为149,200马币，不含6%销售与服务税；请核实当期应缴总额。"],
@@ -66,6 +138,47 @@ module.exports = {
     }
   },
   UPM: {
+    "Master of Clinical Psychology": {
+      sourceUrl: "https://medic.upm.edu.my/upload/dokumen/20240130150949MoCP_UPM_Brochure_2024_240126_104412.pdf",
+      overview: ["UPM’s 48-credit professional master’s combines coursework, clinical placements and research.","يجمع ماجستير علم النفس السريري المهني في جامعة بوترا بين المقررات والتدريب السريري والبحث ضمن 48 ساعة معتمدة.","博特拉大学该专业硕士共48学分，结合授课、临床实习与研究。"],
+      duration: ["2 years (4 semesters)","سنتان (أربعة فصول دراسية)","2年（4学期）"],
+      curriculum: ["Clinical assessment and intervention are taught alongside supervised practice and a research project.","يدرس الطلبة التقييم والتدخل السريري إلى جانب التدريب تحت الإشراف ومشروع بحثي.","课程包括临床评估与干预、督导实习及研究项目。"],
+      entry: ["The 2024 faculty brochure lists a psychology bachelor’s with CGPA 2.75 as one route and IELTS 6.0 for overseas applicants. Check the current intake notice for interviews and any revised requirements.","يذكر دليل الكلية لعام 2024 أن بكالوريوس علم النفس بمعدل 2.75 أحد مسارات القبول، وأن آيلتس 6.0 مطلوب للمتقدمين من الخارج وفق هذا الدليل. راجع إعلان الدفعة الحالية للمقابلة وأي تحديث للشروط.","学院2024年简章列出心理学本科CGPA 2.75的申请路径，并列海外申请者雅思6.0。面试及更新要求以当期招生公告为准。"],
+    },
+    "Bachelor of Science in Agribusiness with Honours": {
+      sourceUrl: "https://akademik.upm.edu.my/upload/dokumen/20241007151242Fakulti_Pertanian_2024-2025.pdf#page=35",
+      overview: ["UPM’s Faculty of Agriculture lists Agribusiness as a separate degree from Agricultural Science and Aquaculture.","تدرج كلية الزراعة في جامعة بوترا الأعمال الزراعية كتخصص مستقل عن العلوم الزراعية والاستزراع المائي.","博特拉大学农业学院将农业商业列为独立学位，与农业科学和水产养殖不同。"],
+      duration: ["8 semesters in the faculty study plan","ثمانية فصول بحسب خطة الكلية","学院学习计划为8学期"],
+      curriculum: ["Use the Agribusiness study plan when comparing routes; this is the farm and food-sector business pathway, not the general Agricultural Science degree.","ارجع إلى خطة الأعمال الزراعية عند مقارنة المسارات؛ فهذا تخصص الأعمال في قطاعَي الزراعة والأغذية وليس درجة العلوم الزراعية العامة.","比较方向时请查看农业商业学习计划；这是面向农业及食品行业的商业方向，并非通用农业科学学位。"],
+    },
+    "PhD Industry (Medical / Science & Tech / Social Science)": {
+      sourceUrl: "https://sgs.upm.edu.my/programme_of_study/programme_by_industry/phd_by_industry-2862",
+      overview: ["UPM’s PhD by Industry is a work-based research route, not a single taught award covering all fields in this listing.","دكتوراه الصناعة في جامعة بوترا مسار بحثي مرتبط بمكان العمل، وليست درجة واحدة بالمقررات تشمل جميع المجالات المدرجة.","博特拉大学产业博士是在工作场所开展研究的方向，并非覆盖目录中所有领域的单一授课学位。"],
+      mode: ["Workplace-based research with university and industry supervision","بحث في مكان العمل بإشراف جامعي وصناعي","在工作场所研究，由大学与行业共同指导"],
+      curriculum: ["The proposed project is conducted in industry. UPM still requires programme milestones including progress reports, a comprehensive examination and a thesis.","يُجرى المشروع المقترح في جهة العمل، مع استمرار متطلبات الجامعة مثل تقارير التقدّم والامتحان الشامل والأطروحة.","项目在行业单位进行，但仍须完成校方规定的进度报告、综合考试和论文等环节。"],
+      entry: ["Start by identifying a UPM supervisor and a workplace supervisor who fit your proposed project. Check employer support and faculty-specific admission requirements before applying.","ابدأ بتحديد مشرف من الجامعة وآخر من جهة العمل يناسبان مشروعك. تحقّق من دعم جهة العمل وشروط الكلية قبل التقديم.","先为拟议项目确定匹配的校内导师和工作单位导师，再核实雇主支持及院系入学条件。"],
+      intake: ["Confirm with UPM for the selected research field","تحقّق من الجامعة بحسب مجال البحث المختار","请按拟选研究领域向校方核实"],
+    },
+    "Bachelor of Computer and Communication System Engineering with Honours": {
+      sourceUrl: "https://eng.upm.edu.my/upload/dokumen/20241018043927KKK_BI_Bachelor_of_Computer_and_Communication_Systems_Engineering_with_Honours.pdf#page=1",
+      overview: ["UPM’s Computer and Communication Systems Engineering programme is a 136-credit engineering degree, not a general computer science course.","برنامج هندسة أنظمة الحاسوب والاتصالات في جامعة بوترا درجة هندسية من 136 ساعة معتمدة، وليس برنامج علوم حاسوب عاماً.","博特拉大学计算机与通信系统工程为136学分的工程学位，并非通用计算机科学课程。"],
+      duration: ["4 years (8 semesters)","أربع سنوات (ثمانية فصول دراسية)","4年（8学期）"],
+      curriculum: ["Its focus is engineering problem-solving and the design and development of computing and communication systems.","يركّز البرنامج على حل المشكلات الهندسية وتصميم أنظمة الحاسوب والاتصالات وتطويرها.","课程侧重工程问题解决，以及计算与通信系统的设计和开发。"],
+      entry: ["Use programme code UP6523002 when checking entry. The faculty brochure lists separate qualification routes; ask UPM how it assesses your international maths and science results.","استخدم رمز البرنامج UP6523002 عند مراجعة القبول. يورد دليل الكلية مسارات مستقلة للمؤهلات؛ اسأل الجامعة عن معادلة نتائج الرياضيات والعلوم الدولية.","核对入学条件时请使用课程编号UP6523002。学院简章分列不同学历路径，请向校方确认国际数学和理科成绩如何评估。"],
+    },
+    "Bachelor of Aerospace Engineering with Honours": {
+      sourceUrl: "https://eng.upm.edu.my/upload/dokumen/20241017222513KAA_BI_Bachelor_of_Aerospace_Engineering_with_Honours.pdf#page=1",
+      overview: ["UPM identifies its aerospace engineering award as UP6525001, with a dedicated eight-semester study route.","تعرّف جامعة بوترا بكالوريوس هندسة الطيران والفضاء بالرمز UP6525001، وله مسار دراسي من ثمانية فصول.","博特拉大学航空航天工程学位编号UP6525001，设有独立的8学期学习路径。"],
+      duration: ["8 semesters","ثمانية فصول دراسية","8学期"],
+      curriculum: ["The faculty introduces aeronautical and astronautical engineering, including aerodynamics, aerospace materials and structures.","تقدّم الكلية أساسيات هندسة الطيران والفضاء، بما فيها الديناميكا الهوائية والمواد والهياكل الجوية والفضائية.","学院课程介绍航空与航天工程，包括空气动力学、航空航天材料与结构。"],
+      entry: ["The programme brochure separates STPM, foundation and relevant diploma pathways. International students should verify how prior mathematics and science study will be assessed.","يفصل دليل البرنامج بين مسارات STPM والتأسيسي والدبلوم ذي الصلة. على الطلبة الدوليين التحقّق من كيفية تقييم دراستهم السابقة في الرياضيات والعلوم.","简章分列STPM、预科及相关文凭路径；国际申请者应确认既往数学与理科学习如何评估。"],
+    },
+    "Bachelor of Human Development Science with Information Technology (Honours)": {
+      sourceUrl: "https://eco1.upm.edu.my/upload/dokumen/20251104110413BUKU_PANDUAN_PROGRAM_Fakulti_Ekologi_Manusia_2025-2026.pdf#page=32",
+      overview: ["UPM’s Faculty of Human Ecology lists this as the information technology route in Human Development Science, separate from its management route.","تدرج كلية البيئة البشرية في جامعة بوترا هذا البرنامج باعتباره مسار تقنية المعلومات ضمن علوم التنمية البشرية، وهو منفصل عن مسار الإدارة.","博特拉大学人类生态学院将此列为人类发展科学的信息技术方向，与管理方向不同。"],
+      duration: ["4 years (8 semesters) in the 2025/2026 handbook","أربع سنوات (ثمانية فصول) بحسب دليل 2025/2026","2025/2026年手册列为4年（8学期）"],
+      curriculum: ["The 2025/2026 faculty guide sets out 126 credits and a dedicated study plan joining human development with information technology. Compare that plan with pure computing degrees if your goal is a technical career.","يحدد دليل الكلية لعام 2025/2026 مجموع 126 ساعة وخطة مستقلة تجمع التنمية البشرية وتقنية المعلومات. قارنها بمسارات الحوسبة البحتة إذا كان هدفك مهنة تقنية.","2025/2026年学院手册列有126学分，设结合人类发展与信息技术的独立学习计划。如目标是技术岗位，可与纯计算机学位比较。"],
+    },
     'Foundation Studies for Agricultural Science': {
       sourceUrl: 'https://asasi.upm.edu.my/akademik/program_pengajian/asasi_sains_pertanian_kemasukan_antarabangsa-2380',
       overview: ['UPM identifies P00053 as the agricultural science foundation for international applicants preparing for a bachelor’s degree.', 'تخصّص جامعة بوترا الرمز P00053 لمسار التأسيس في العلوم الزراعية للطلبة الدوليين استعداداً للدراسة الجامعية.', '博特拉大学以P00053标识面向国际申请人的农业科学预科，帮助学生为本科学习做准备。'],
@@ -75,6 +188,14 @@ module.exports = {
     }
   },
   APU: {
+    "Foundation in Computing (100% Online)": {
+      sourceUrl: "https://new.apu.edu.my/node/250",
+      overview: ["APU’s Foundation in Computing (ODL) is the online route, distinct from its campus foundation.","هذا المسار التأسيسي في الحوسبة بجامعة آسيا والمحيط الهادئ يُقدّم عن بُعد ويختلف عن المسار الحضوري.","亚太科技大学的计算机预科ODL为线上方向，不同于校内预科。"],
+      duration: ["1 year","سنة واحدة","1年"],
+      mode: ["100% online (ODL)","عبر الإنترنت بالكامل","全线上远程学习（ODL）"],
+      curriculum: ["Early modules cover IT and communication; later semesters introduce programming, multimedia and further mathematics.","تغطي المقررات الأولى تقنية المعلومات والتواصل، ثم تأتي البرمجة والوسائط المتعددة والرياضيات المتقدمة.","前期学习信息技术与沟通，随后学习编程、多媒体及进阶数学。"],
+      entry: ["APU lists five IGCSE or O-level credits including mathematics on that route, and IELTS 4.0 as one English-language option for international applicants.","تذكر الجامعة خمسة تقديرات معتمدة في IGCSE أو O-Level، بما فيها الرياضيات، وآيلتس 4.0 كأحد خيارات إثبات اللغة للمتقدمين الدوليين.","IGCSE或O-Level路径要求5科达到C或以上，包括数学；国际申请者可用雅思4.0作为英语证明之一。"],
+    },
     'Foundation in Engineering': {
       sourceUrl: 'https://training.apu.edu.my/node/252',
       overview: ['APU’s engineering foundation is a pre-university route into the first year of an engineering degree.', 'السنة التأسيسية الهندسية في جامعة آسيا باسيفيك مسار قبل جامعي يهيئ لدخول السنة الأولى من بكالوريوس الهندسة.', '亚太科技大学的工程预科是通往工程类本科一年级的大学先修途径。'],
