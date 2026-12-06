@@ -29,7 +29,7 @@ const router = `<script>(function(){
     if(query.get('open')==='admin'){location.replace('/portal-app.html'+location.search+location.hash);return;}
     if(Object.prototype.hasOwnProperty.call(map,key)){location.replace(map[key]+location.search);return;}
     if(key==='about'||key==='why-malaysia'){location.replace(key==='about'?'/about-nextgenz-centre.html':'/why-malaysia.html');return;}
-    if(['universities','services','portals','process','agents','faq','contact','articles'].indexOf(key)>=0){location.replace('/portal-app.html'+location.search+location.hash);}
+    if(key==='accommodation'){location.replace('/services/student-accommodation-malaysia/'+location.search);}
   }
   route();window.addEventListener('hashchange',route);
 })();</script>`;
@@ -39,7 +39,10 @@ const firebaseStart=home.indexOf('<!-- Firebase (Auth + Realtime Database) -->')
 const translateStart=home.indexOf('<!-- Google Translate Script -->',firebaseStart);
 if(firebaseStart<0||translateStart<firebaseStart)throw Error('Missing Firebase bootstrap block');
 home=home.slice(0,firebaseStart)+home.slice(translateStart);
-home=home.replace('<head>','<head>\n'+router+'\n').replace('</head>',ad+'\n</head>');
+const origin='https://www.nextgenzcentre.space';
+const editions=[['en','/'],['ar','/ar/'],['zh-Hans','/zh/'],['fr','/fr/'],['ms','/ms/'],['x-default','/']];
+const alternates=editions.map(([lang,route])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+route+'">').join('\n');
+home=home.replace('<head>','<head>\n'+router+'\n').replace('</head>',alternates+'\n'+ad+'\n</head>');
 if(!home.includes('data-ng-public-home>') || /<script[^>]+src=["'][^"']*firebase-(?:app|auth|database)-compat\.js/i.test(home) || !home.includes(ad) || /classList\.add\('ng-boot'\)/.test(home)) throw Error('Homepage isolation check failed');
 fs.writeFileSync(path.join(root,'index.html'),home);
 console.log('AdSense homepage enabled; portal document is ad-free and private Firebase SDKs are not loaded on the homepage.');

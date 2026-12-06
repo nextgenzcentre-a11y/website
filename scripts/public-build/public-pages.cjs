@@ -32,7 +32,8 @@ const rawFooter=read('programmes/site-assets/footer.fragment').replace(/href="\/
 const footerFor = lang=>rawFooter;
 const getHtml = file => load(read(file));
 const sitemapFile='sitemap.xml';
-const homeSource=getHtml('index.html');
+let landingDocument=read('index.html');
+const homeSource=load(landingDocument);
 const source={schema:'',ads:homeSource('meta[name="google-adsense-account"],script[src*="adsbygoogle.js"]').toString(),faq:[]};
 for(const tag of homeSource('script[type="application/ld+json"]').toArray()){
   const graph=JSON.parse(homeSource(tag).html());
@@ -44,6 +45,8 @@ for(const tag of homeSource('script[type="application/ld+json"]').toArray()){
     };
     for(const q of graph.mainEntity){if(updates[q.name])q.acceptedAnswer.text=updates[q.name];}
     source.faq=graph.mainEntity;
+    const original=homeSource(tag).html();
+    landingDocument=landingDocument.replace(original,()=>JSON.stringify(graph).replace(/</g,'\\u003c'));
   }
   source.schema+='<script type="application/ld+json">'+JSON.stringify(graph).replace(/</g,'\\u003c')+'</script>';
 }
@@ -52,7 +55,10 @@ homeSource('.ng-crawl-first main a[href]').each((_,n)=>{const url=homeSource(n).
 let sitemap=read(sitemapFile);
 const sitemapPaths=new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
 for(const lang of allLangs){
-  const p=homePath(lang);write(fileFor(p),homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])));
+  const p=homePath(lang);
+  // prepare-ads owns the original English landing app, including its programme matcher.
+  if(lang==='en')write(fileFor(p),landingDocument);
+  else write(fileFor(p),homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])));
   if(!sitemapPaths.has(p)){sitemap=sitemap.replace('</urlset>', '<url><loc>'+origin+p+'</loc></url>\n</urlset>');sitemapPaths.add(p);}
 }
 write(sitemapFile,sitemap);
