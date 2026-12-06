@@ -1,7 +1,7 @@
 // Headless Shopify Storefront API bridge. Public token is configured in Vercel, never Admin credentials.
 const endpoint = 'https://i8vb-nt4gax-a9.myshopify.com/api/2026-10/graphql.json';
 const operations = {
- Catalogue: "query Catalogue($after:String) @inContext(country:MY){products(first:8,after:$after){pageInfo{hasNextPage endCursor}nodes{id title handle productType description availableForSale featuredImage{url altText} media(first:3){nodes{__typename ... on Video{sources{url mimeType} previewImage{url}} ... on MediaImage{image{url altText}}}} variants(first:10){nodes{id title availableForSale price{amount currencyCode}}}}}}",
+ Catalogue: "query Catalogue($after:String) @inContext(country:MY){products(first:24,after:$after){pageInfo{hasNextPage endCursor}nodes{id title handle productType description availableForSale featuredImage{url altText} media(first:3){nodes{__typename ... on Video{sources{url mimeType} previewImage{url}} ... on MediaImage{image{url altText}}}} variants(first:10){nodes{id title availableForSale price{amount currencyCode}}}}}}",
  SavedBag: "query SavedBag($ids:[ID!]!) @inContext(country:MY){nodes(ids:$ids){... on ProductVariant{id title availableForSale price{amount currencyCode} product{title handle featuredImage{url altText}}}}}",
  Checkout: "mutation Checkout($input:CartInput!){cartCreate(input:$input){cart{checkoutUrl totalQuantity} userErrors{message}}}"
 };
