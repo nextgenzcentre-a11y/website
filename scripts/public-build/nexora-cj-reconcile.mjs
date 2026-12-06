@@ -74,13 +74,24 @@ async function main(){
      result.gallery=(Array.isArray(product.productImageSet)?product.productImageSet:[]).map(publicPhoto).filter(Boolean).slice(0,4);
      result.costUSD=Number(v.variantSellPrice);
      const old=existing.filter(x=>str(x.platformProductId)===pid&&str(x.platformVariantId)===vid);
+     if(old.length&&(old.length!==1||str(old[0].cjVariantId)!==str(v.vid)||str(old[0].cjProductId)!==str(product.pid)))throw Error('Existing mapping differs; preserved');
+     result.cjInventoryMode=str(sv.inventoryItemStatus);
+     const stock=await cj('/product/stock/queryByVid?'+new URLSearchParams({vid:str(v.vid)}));
+     if(!Array.isArray(stock))throw Error('Unrecognized inventory response');
+     const cn=stock.filter(x=>x.countryCode==='CN'&&String(x.vid)===String(v.vid));
+     result.stock=cn.map(x=>({total:Number(x.totalInventoryNum),cj:Number(x.cjInventoryNum),factory:Number(x.factoryInventoryNum)}));
+     const rates=await cj('/logistic/freightCalculate',{startCountryCode:'CN',endCountryCode:'MY',products:[{vid:str(v.vid),quantity:1}]});
+     const valid=(Array.isArray(rates)?rates:[]).filter(x=>typeof x.logisticName==='string'&&x.logisticPrice!=null&&Number.isFinite(Number(x.totalPostageFee??x.logisticPrice))&&Number(x.totalPostageFee??x.logisticPrice)>=0);
+     result.options=valid.map(x=>({name:str(x.logisticName).slice(0,70),usd:Number(x.totalPostageFee??x.logisticPrice),days:str(x.logisticAging).slice(0,30)}));
      if(old.length){
-       if(old.length!==1||str(old[0].cjVariantId)!==str(v.vid)||str(old[0].cjProductId)!==str(product.pid))throw Error('Existing mapping differs; preserved');
+       const current=valid.find(x=>str(x.logisticName)===str(old[0].logistics));
+       if(current){result.shippingUSD=Number(current.totalPostageFee??current.logisticPrice);result.delivery=str(current.logisticAging);}
        result.status='already connected';result.logistics=old[0].logistics;connected++;report(result);continue;
      }
-     const rates=await cj('/logistic/freightCalculate',{startCountryCode:'CN',endCountryCode:'MY',products:[{vid:str(v.vid),quantity:1}]});
-     const rate=(Array.isArray(rates)?rates:[]).find(x=>str(x.logisticName).trim().toLowerCase()==='cjpacket asia ordinary'&&Number.isFinite(Number(x.logisticPrice))&&Number(x.logisticPrice)>=0);
-     if(!rate)throw Error('Selected Malaysia shipping method unavailable');
+     const allowed=new Set(['cjpacket asia ordinary','cjpacket ordinary','cjpacket air ordinary','cjpacket fast ordinary','yunexpress ordinary','cjpacket ordinary e']);
+     const rate=valid.filter(x=>allowed.has(str(x.logisticName).trim().toLowerCase())).sort((a,b)=>Number(a.totalPostageFee??a.logisticPrice)-Number(b.totalPostageFee??b.logisticPrice))[0];
+     if(!rate)throw Error('No verified ordinary Malaysia shipping route available');
+     if(!cn.some(x=>Number(x.totalInventoryNum)>0))throw Error('No positive China inventory verified');
      result.shippingUSD=Number(rate.totalPostageFee??rate.logisticPrice);
      result.delivery=str(rate.logisticAging).slice(0,50);
      result.logistics=rate.logisticName;
@@ -94,4 +105,13 @@ async function main(){
  }
  report({status:'finished',connected,blocked:skipped,total:items.length});
 }
-main().catch(e=>report({status:'blocked',reason:String(e.message).slice(0,100)}));
+async function testCart(){
+ const q='mutation Checkout($input:CartInput!){cartCreate(input:$input){cart{checkoutUrl totalQuantity} userErrors{message}}}';
+ const input={lines:[{merchandiseId:'gid://shopify/ProductVariant/52903239713063',quantity:1}],buyerIdentity:{countryCode:'MY'}};
+ try{
+ const r=await fetch('https://www.nextgenzcentre.space/api/nexora-storefront',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:{input}}),signal:AbortSignal.timeout(15000),redirect:'error'});
+ const d=await r.json();const p=d.data?.cartCreate;let host=null;try{host=new URL(p?.cart?.checkoutUrl).hostname}catch{}
+ report({checkoutTest:true,http:r.status,quantity:p?.cart?.totalQuantity??0,checkoutHost:host,errors:(p?.userErrors??[]).map(x=>str(x.message).slice(0,150)),passed:r.ok&&p?.cart?.totalQuantity===1&&!!host&&!p?.userErrors?.length});
+ }catch{report({checkoutTest:true,passed:false,reason:'Checkout test request failed'})}
+}
+main().catch(e=>report({status:'blocked',reason:String(e.message).slice(0,100)})).finally(async()=>{if(process.env.VERCEL_ENV==='production'&&process.env.VERCEL_GIT_COMMIT_REF==='mai'&&str(process.env.VERCEL_GIT_COMMIT_MESSAGE).startsWith(guard))await testCart()});
