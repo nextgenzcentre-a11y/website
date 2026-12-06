@@ -1,4 +1,4 @@
-// Public, tokenless Shopify Storefront API bridge. Never use Admin credentials here.
+// Headless Shopify Storefront API bridge. Public token is configured in Vercel, never Admin credentials.
 const endpoint = 'https://i8vb-nt4gax-a9.myshopify.com/api/2026-10/graphql.json';
 const operations = {
  Catalogue: "query Catalogue($after:String) @inContext(country:MY){products(first:8,after:$after){pageInfo{hasNextPage endCursor}nodes{id title handle productType description availableForSale featuredImage{url altText} media(first:3){nodes{__typename ... on Video{sources{url mimeType} previewImage{url}} ... on MediaImage{image{url altText}}}} variants(first:10){nodes{id title availableForSale price{amount currencyCode}}}}}}",
@@ -19,7 +19,9 @@ module.exports = async function handler(req,res){
  if(op==='Catalogue'){if(v.after!=null&&(typeof v.after!=='string'||v.after.length>2000))return res.status(400).json({errors:[{message:'Invalid cursor'}]});variables={after:v.after||null};}
  if(op==='SavedBag'){if(!Array.isArray(v.ids)||v.ids.length>20||!v.ids.every(validId))return res.status(400).json({errors:[{message:'Invalid variants'}]});variables={ids:v.ids};}
  if(op==='Checkout'){const lines=v.input?.lines;if(!Array.isArray(lines)||!lines.length||lines.length>40||!lines.every(x=>validId(x.merchandiseId)&&Number.isInteger(x.quantity)&&x.quantity>=1&&x.quantity<=20)||new Set(lines.map(x=>x.merchandiseId)).size!==lines.length)return res.status(400).json({errors:[{message:'Invalid cart'}]});variables={input:{lines:lines.map(({merchandiseId,quantity})=>({merchandiseId,quantity})),buyerIdentity:{countryCode:'MY'}}};}
+ const token=process.env.NEXORA_STOREFRONT_PUBLIC_TOKEN;
+ if(!token)return res.status(503).json({errors:[{message:'Storefront configuration pending'}]});
  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);
- try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:operations[op],variables}),signal:ctrl.signal,redirect:'error'});if(!response.ok)return res.status(502).json({errors:[{message:'Shopify storefront unavailable'}],upstreamStatus:response.status});const result=await response.json();return res.status(200).json(result)}
+ try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-Shopify-Storefront-Access-Token':token},body:JSON.stringify({query:operations[op],variables}),signal:ctrl.signal,redirect:'error'});if(!response.ok)return res.status(502).json({errors:[{message:'Shopify storefront unavailable'}],upstreamStatus:response.status});const result=await response.json();return res.status(200).json(result)}
  catch{return res.status(502).json({errors:[{message:'Shopify storefront unavailable'}]})}finally{clearTimeout(timer)}
 };
