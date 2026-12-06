@@ -18,3 +18,7 @@ fi
 if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_PULL_AUDIT_20261206* ]]; then
   node scripts/public-build/nexora-cj-pull-audit.mjs || echo '[NEXORA-CJ] refresh stopped'
 fi
+
+if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_STOCKED_REPLACEMENTS_20261206* ]]; then
+  node scripts/public-build/nexora-cj-stocked-replacements.mjs || echo '[NEXORA-CJ] replacement search stopped'
+fi
