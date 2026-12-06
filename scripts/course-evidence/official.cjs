@@ -11,7 +11,23 @@ const campusOrDistance = ['Conventional or open and distance learning', 'درا�
 const marchJulyNovember = ['March, July and November', 'مارس ويوليو ونوفمبر', '3月、7月及11月'];
 
 module.exports = {
+  OUM: {
+    "Bachelor of Business Administration / HRM / Management (Fee for 9 Credits)": {
+      sourceUrl: "https://fbm.oum.edu.my/programme/",
+      overview: ["OUM lists Business Administration, Human Resource Management and Management as separate awards. The nine-credit figure in this catalogue row is not the full fee for any of the three degrees.","تدرج جامعة ماليزيا المفتوحة إدارة الأعمال وإدارة الموارد البشرية والإدارة كدرجات منفصلة. والمبلغ المدرج لتسع ساعات معتمدة ليس إجمالي رسوم أي من الدرجات الثلاث.","马来西亚开放大学分别开设工商管理、人力资源管理和管理学学位。目录中按9学分列出的金额不是任何一个学位的总费用。"],
+      duration: ["Varies by award and study plan","تختلف بحسب الدرجة والخطة الدراسية","因学位及学习计划而异"],
+      intake: ["Check the intake on the selected award page","تحقّق من دفعة الالتحاق في صفحة الدرجة المختارة","请在所选学位页面核实入学批次"],
+      entry: ["Choose the exact award first. Ask OUM for the entry route, delivery and assessment arrangements for international students, and a full programme fee breakdown rather than a nine-credit estimate.","اختر الدرجة أولاً، ثم اطلب من الجامعة مسار القبول وطريقة التدريس والتقييم للطلبة الدوليين وبيان الرسوم الكاملة بدلاً من تقدير تسع ساعات.","请先选定学位，再向校方确认国际生入学、授课及考核安排，并索取全课程费用明细，而非9学分估价。"],
+    },
+  },
   UUM: {
+    "Bachelor of Public Management with Honours": {
+      sourceUrl: "https://www2.mqa.gov.my/Mqr/English/epapariptaAA.cfm?IDAkrKP=18327",
+      overview: ["Malaysia’s qualifications register records UUM’s conventional Bachelor of Public Management with Honours at Sintok. The current 122-credit structure replaces the older 125-credit, four-year listing.","يسجّل سجل المؤهلات الماليزي بكالوريوس الإدارة العامة مع مرتبة الشرف في جامعة أوتارا بسينتوك بنمط تقليدي. والخطة الحالية من 122 ساعة تحلّ محل الخطة القديمة من 125 ساعة وأربع سنوات.","马来西亚资格名册列明北方大学新笃校区的常规公共管理荣誉学士。现行122学分结构取代旧版四年、125学分计划。"],
+      duration: ["3 years (6 regular semesters and 1 short semester)","ثلاث سنوات (ستة فصول عادية وفصل قصير)","3年（6个常规学期及1个短学期）"],
+      mode: ["Full-time, conventional delivery","دوام كامل بنمط تقليدي","全日制常规授课"],
+      entry: ["The accreditation record confirms the registered study structure, not international admission grades. If you found a separate distance-learning listing, ask UUM which registration and requirements apply to your offer.","يؤكد سجل الاعتماد هيكل الدراسة ولا يحدد درجات القبول الدولي. إذا وجدت إدراجاً مستقلاً للتعلّم عن بُعد، فتحقّق من الجامعة من التسجيل والشروط التي تنطبق على عرضك.","认证名册确认修读结构，不列国际生录取成绩。如另看到远程学习版本，请向校方确认录取通知对应的注册及申请要求。"],
+    },
     "Bachelor of Business Administration (Logistics & Transportation) with Honours": {
       sourceUrl: "https://www2.mqa.gov.my/Mqr/English/epapariptaAA.cfm?IDAkrKP=19838",
       overview: ["Malaysia’s qualifications register lists the current award as Bachelor in Logistics and Transportation Management with Honours from semester 1 of 2026/2027. The finder retains its previous BBA title.","يسجّل سجل المؤهلات الماليزي الاسم الحالي «بكالوريوس إدارة الخدمات اللوجستية والنقل مع مرتبة الشرف» اعتباراً من الفصل الأول 2026/2027. ويعرض دليل البحث الاسم السابق.","马来西亚资格名册显示，自2026/2027学年第1学期起，现行学位名称为物流与运输管理荣誉学士；课程目录保留旧BBA名称。"],
@@ -49,6 +65,13 @@ module.exports = {
     },
   },
   MSU: {
+    "Bachelor in Biomedical Science (Honours)": {
+      sourceUrl: "https://www.msu.edu.my/faculty-health-life-sciences/bachelor-biomedical-science.php",
+      overview: ["MSU’s four-year Biomedical Science degree combines biological and medical sciences with practical laboratory training and research.","يجمع بكالوريوس العلوم الطبية الحيوية بجامعة الإدارة والعلوم بين العلوم البيولوجية والطبية والتدريب المخبري والبحث على مدى أربع سنوات.","管理与科学大学四年制生物医学科学学位结合生物与医学、实验室实训和研究。"],
+      duration: ["4 years","أربع سنوات","4年"],
+      curriculum: ["MSU lists a placement at the end of the programme. Possible settings include diagnostic laboratories, hospitals and research centres; confirm the placement arrangements before enrolling.","تذكر الجامعة تدريباً مهنياً في نهاية البرنامج، وقد يكون في مختبر تشخيص أو مستشفى أو مركز أبحاث. تحقّق من ترتيبات التدريب قبل التسجيل.","校方列明课程末期设实习，场所可包括诊断实验室、医院及研究中心。注册前请核实实习安排。"],
+      entry: ["MSU lists a minimum CGPA of 2.00 for its matriculation or foundation route, with subject conditions. Check your particular science subjects and English-language evidence with admissions.","تذكر الجامعة معدلاً لا يقل عن 2.00 لمسار السنة التأسيسية أو ما قبل الجامعة، مع شروط للمواد. راجع القبول بشأن درجات العلوم وإثبات اللغة المناسبين لمؤهلك.","预科或大学预科路径列最低CGPA 2.00，并有科目条件。请向招生处核实个人理科成绩及英语证明。"],
+    },
     "Foundation in Engineering and Technology": {
       sourceUrl: "https://www.msu.edu.my/faculty-information-sciences-engineering/foundation-engineering-technology.php",
       overview: ["MSU’s engineering and technology foundation is a pre-university route built around engineering fundamentals, mathematics and problem solving.","يمهّد البرنامج التأسيسي للهندسة والتقنية في جامعة الإدارة والعلوم للدراسة الجامعية عبر أساسيات الهندسة والرياضيات وحل المشكلات.","马来西亚管理与科学大学工程与技术预科以工程基础、数学与问题解决为核心。"],
@@ -146,6 +169,13 @@ module.exports = {
     }
   },
   UPM: {
+    "PhD by Research (Science & Tech Cluster)": {
+      sourceUrl: "https://sgs.upm.edu.my/upload/dokumen/20260408095929Postgraduate_Student_Handbook_2026_-_with_cover_compressed.pdf#page=15",
+      overview: ["This catalogue page groups research fields, not one science and technology doctorate with a shared syllabus. Use UPM’s graduate handbook to choose the field and faculty that match your project.","يجمع هذا الإدراج مجالات بحثية، وليس دكتوراه واحدة في العلوم والتقنية بخطة مشتركة. استخدم دليل الدراسات العليا بجامعة بوترا لاختيار المجال والكلية المناسبين لمشروعك.","此目录条目汇集多个研究领域，并非采用统一课程计划的单一理工博士。请依据博特拉大学研究生手册选择与课题相符的领域和院系。"],
+      mode: ["Research doctorate","دكتوراه بحثية","研究型博士"],
+      duration: ["Check the candidature period for your faculty and mode","تحقّق من مدة القيد بحسب الكلية ونمط الدراسة","请按院系及修读形式核实修业年限"],
+      entry: ["For a useful first enquiry, share your proposed research question, prior degrees and relevant research experience. Ask the faculty which field, supervisor, facilities and current intake fit the project.","للاستفسار الأول، شارك سؤال البحث المقترح ودرجاتك السابقة وخبرتك البحثية. اسأل الكلية عن المجال والمشرف والمرافق والدفعة الأنسب لمشروعك.","初次咨询时可提供拟研究问题、既往学位及研究经历，并向院系核实适合课题的研究领域、导师、设施和当期入学安排。"],
+    },
     "Master of Clinical Psychology": {
       sourceUrl: "https://medic.upm.edu.my/upload/dokumen/20240130150949MoCP_UPM_Brochure_2024_240126_104412.pdf",
       overview: ["UPM’s 48-credit professional master’s combines coursework, clinical placements and research.","يجمع ماجستير علم النفس السريري المهني في جامعة بوترا بين المقررات والتدريب السريري والبحث ضمن 48 ساعة معتمدة.","博特拉大学该专业硕士共48学分，结合授课、临床实习与研究。"],
@@ -214,6 +244,14 @@ module.exports = {
     }
   },
   MMU: {
+    "Executive Master of Business Administration (ODL)": {
+      sourceUrl: "https://www.mmu.edu.my/programmes-by-faculty-all/programmes-by-faculty-odl/emba/",
+      overview: ["This is MMU’s Executive MBA through open and distance learning. Compare it with the campus route if you need a study pattern that fits work commitments.","هذا هو ماجستير إدارة الأعمال التنفيذي بنظام التعليم المفتوح وعن بُعد في جامعة الوسائط المتعددة. قارنه بالمسار الحضوري إذا أردت نمطاً يلائم التزامات العمل.","这是多媒体大学的开放与远程学习行政工商管理硕士。如需兼顾工作，请与校内授课方向比较。"],
+      duration: ["Candidature: 1–3 years full-time or 2–5 years part-time","مدة القيد: من سنة إلى ثلاث بدوام كامل أو من سنتين إلى خمس بدوام جزئي","修业期：全日制1至3年，非全日制2至5年"],
+      mode: ["Open and distance learning","تعليم مفتوح وعن بُعد","开放与远程学习"],
+      curriculum: ["The programme includes core business subjects, electives and a final project. Check assessment scheduling and the expected weekly workload before choosing full- or part-time study.","يتضمن البرنامج مقررات أعمال أساسية واختيارية ومشروعاً نهائياً. تحقّق من مواعيد التقييم والعبء الأسبوعي قبل اختيار الدوام الكامل أو الجزئي.","课程包括核心商科科目、选修课与结业项目。选择全日制或非全日制前，请核实考核安排和每周学习量。"],
+      entry: ["MMU lists a relevant bachelor’s with CGPA 2.50 as a standard route and IELTS 6.0 or equivalent. Other routes may require internal assessment, relevant experience or prerequisite courses.","تذكر الجامعة بكالوريوس ذا صلة بمعدل 2.50 كمسار اعتيادي وآيلتس 6.0 أو ما يعادله. وقد تتطلب المسارات الأخرى تقييماً داخلياً أو خبرة مناسبة أو مقررات تمهيدية.","标准路径为相关本科学历CGPA 2.50，英语要求雅思6.0或同等成绩。其他路径可能需要内部评估、相关经验或先修课。"],
+    },
     "Diploma in Information Technology": {
       sourceUrl: "https://www.mmu.edu.my/wp-content/uploads/2026/05/International-Student-Guide_May-2026.pdf#page=12",
       overview: ["MMU’s May 2026 international guide lists the diploma at Cyberjaya and Melaka with RM28,000 in programme fees. Confirm campus availability and separate registration, visa and other charges.","يذكر دليل الطلبة الدوليين الصادر عن جامعة الوسائط المتعددة في مايو 2026 أن الدبلوم متاح في سايبرجايا وملاكا برسوم برنامج قدرها 28,000 رينغيت. تحقّق من توفّر الحرم والرسوم المنفصلة للتسجيل والتأشيرة وغيرها.","多媒体大学2026年5月国际生指南列出赛城及马六甲校区，课程费用为28,000马币。请另行核实校区开放情况及注册、签证等费用。"],
