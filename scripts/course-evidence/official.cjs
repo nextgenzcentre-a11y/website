@@ -11,6 +11,25 @@ const campusOrDistance = ['Conventional or open and distance learning', 'درا�
 const marchJulyNovember = ['March, July and November', 'مارس ويوليو ونوفمبر', '3月、7月及11月'];
 
 module.exports = {
+  MAHSA: {
+    'Bachelor of Medicine and Bachelor of Surgery (MBBS)': {
+      sourceUrl: 'https://mahsa.edu.my/faculties/faculty-of-medicine/mbbs.php',
+      overview: ['MAHSA teaches the foundations of medicine by organ system before hospital-based rotations. Confirm your cohort’s clinical sites before budgeting for transport or housing.', 'تدرّس ماهسا أساسيات الطب بحسب أجهزة الجسم قبل الدورات السريرية في المستشفيات. تحقّق من مواقع التدريب لدفعتك قبل تقدير تكاليف النقل أو السكن.', '玛莎大学先按器官系统教授医学基础，再安排医院轮转。估算交通和住宿费用前，请确认该届学生的临床教学地点。'],
+      duration: ['5 years', 'خمس سنوات', '5年'],
+      curriculum: ['Early study combines biomedical sciences with clinical exposure. Later rotations cover medicine, surgery, psychiatry, orthopaedics and primary care.', 'تجمع الدراسة المبكرة العلوم الطبية الحيوية والتعرّف إلى العمل السريري. وتشمل الدورات اللاحقة الطب والجراحة والطب النفسي وجراحة العظام والرعاية الأولية.', '前期结合生物医学基础及早期临床接触，后期轮转涉及内科、外科、精神科、骨科及初级保健。'],
+      entry: ['MAHSA says updated entry rules apply to intakes from 1 January 2027. Check the table for your own qualifications and intake rather than using an earlier year’s grades.', 'توضح ماهسا أن شروط القبول المحدّثة تسري على الدفعات اعتباراً من 1 يناير 2027. راجع جدول مؤهلك ودفعتك بدلاً من الاعتماد على درجات الأعوام السابقة.', '校方说明，自2027年1月1日起的入学批次适用更新后的条件。请按自身学历及入学批次查表，而非沿用往年的分数门槛。'],
+      careers: ['Check the licensing and supervised training rules in the country where you intend to practise. A medical degree is not itself a licence to practise.', 'تحقّق من شروط الترخيص والتدريب تحت الإشراف في البلد الذي تنوي العمل فيه. لا تمنح الشهادة الطبية وحدها ترخيص المزاولة.', '请核实拟执业国家的注册及受监督培训要求。医学学位本身不等于执业许可。'],
+    }
+  },
+  MEDIU: {
+    'Bachelor of Computer Science (General / Computer Networking)': {
+      sourceUrl: 'https://fcit.mediu.edu.my/programme-of-study/',
+      overview: ['The faculty lists Computer Science (Hons) and Computer Science (Honours) in Computer Networking as separate degrees. Choose one before comparing tuition or applying.', 'تدرج الكلية علوم الحاسوب مع مرتبة الشرف وعلوم الحاسوب مع مرتبة الشرف في الشبكات كدرجتين منفصلتين. اختر إحداهما قبل مقارنة الرسوم أو التقديم.', '该学院将计算机科学荣誉学士与计算机网络方向的计算机科学荣誉学士列为独立学位。请先选定学位再比较学费或提交申请。'],
+      duration: ['Computer Networking: 4 years full-time on campus', 'شبكات الحاسوب: أربع سنوات بدوام كامل في الحرم', '计算机网络方向：校内全日制4年'],
+      curriculum: ['Compare the general degree’s algorithms and software development with the networking degree’s network design and cloud computing.', 'قارن الخوارزميات وتطوير البرمجيات في الدرجة العامة بتصميم الشبكات والحوسبة السحابية في درجة الشبكات.', '普通方向侧重算法与软件开发；网络方向可重点查看网络设计和云计算。'],
+      entry: ['The faculty lists IELTS 5.0 as one English option for on-campus applicants. Check if your qualification route requires Additional Mathematics or a bridging mathematics subject.', 'تذكر الكلية آيلتس 5.0 ضمن خيارات إثبات اللغة للدراسة في الحرم. تحقّق مما إذا كان مسار مؤهلك يشترط الرياضيات الإضافية أو مقرراً استدراكياً.', '校内学习可用雅思5.0作为英语证明之一。请按学历途径确认是否需要附加数学或数学衔接课。'],
+    }
+  },
   OUM: {
     "Bachelor of Business Administration / HRM / Management (Fee for 9 Credits)": {
       sourceUrl: "https://fbm.oum.edu.my/programme/",
@@ -97,6 +116,15 @@ module.exports = {
     },
   },
   UniKL: {
+    'Bachelor of Electrical Engineering Technology (Sustainable Energy) with Honours': {
+      sourceUrl: 'https://www.unikl.edu.my/programme/bachelor-of-electrical-engineering-technology-sustainable-energy-with-honours/',
+      overview: ['At UniKL British Malaysian Institute in Gombak, this degree focuses on renewable electricity. UniKL publishes international tuition of RM12,350 per semester and RM98,800 total, excluding visa processing and applicable tax. The finder reference is not the total.', 'تُدرّس هذه الدرجة في المعهد البريطاني الماليزي التابع لجامعة UniKL في غومباك وتركّز على الكهرباء المتجددة. تنشر الجامعة رسوماً دولية قدرها 12,350 رينغيت للفصل و98,800 رينغيت إجمالاً، دون رسوم معالجة التأشيرة والضريبة المطبقة. رقم الدليل ليس الإجمالي.', '该学位由UniKL鹅唛的英马学院开设，侧重可再生电力。校方公布国际生学费为每学期12,350马币、全程98,800马币，不含签证办理及适用税费。目录参考价并非总额。'],
+      duration: ['4 years', 'أربع سنوات', '4年'],
+      mode: fullTime,
+      intake: ['January and September per the programme page; verify current dates', 'يناير وسبتمبر وفق صفحة البرنامج؛ تحقّق من التواريخ الحالية', '课程页列出1月及9月；请核实当期日期'],
+      curriculum: ['The degree covers solar and wind energy applications and electrical systems, with a final-year project and industrial training.', 'تتناول الدرجة تطبيقات الطاقة الشمسية وطاقة الرياح والأنظمة الكهربائية، وتشمل مشروع التخرج والتدريب الصناعي.', '课程涵盖太阳能、风能应用及电气系统，并设有毕业项目和行业实习。'],
+      entry: ['Use UniKL’s separate international entry link to check whether your qualification meets the requirements. Ask for a written total including visa costs and tax.', 'راجع رابط القبول الدولي المنفصل للتحقّق من مطابقة مؤهلك للشروط. واطلب إجمالياً مكتوباً يشمل تكاليف التأشيرة والضريبة.', '请通过校方国际生要求链接核实学历资格，并索取含签证费用及税费的书面总价。'],
+    },
     "Bachelor of Multimedia Technology (Hons) in Computer Animation": {
       sourceUrl: "https://www.unikl.edu.my/programme/bachelor-of-multimedia-technology-hons-in-computer-animation/",
       overview: ["UniKL’s animation degree combines production technique and creative work. UniKL lists RM13,000 per semester for international students, excluding visa processing.","يجمع برنامج الرسوم المتحركة في جامعة كوالالمبور بين تقنيات الإنتاج والعمل الإبداعي. وتذكر الجامعة رسوماً قدرها 13,000 رينغيت لكل فصل للطلبة الدوليين، باستثناء معالجة التأشيرة.","吉隆坡大学该动画学位结合制作技术与创作。校方列示国际生每学期学费13,000马币，不含签证办理费。"],
