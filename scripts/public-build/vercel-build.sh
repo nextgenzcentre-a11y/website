@@ -10,3 +10,7 @@ rm -rf scripts/public-build/node_modules scripts/public-image-build/node_modules
 if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_CONNECT_EXISTING_20261206* ]]; then
   node scripts/public-build/nexora-cj-reconcile.mjs || echo '[NEXORA-CJ] reconciliation did not complete'
 fi
+
+if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_LIST_PILOT_20261206* ]]; then
+  node scripts/public-build/nexora-cj-list-pilot.mjs || echo '[NEXORA-CJ] listing pilot stopped'
+fi
