@@ -583,3 +583,9 @@ html[dir=rtl] body.ng-course-quality [lang=en][dir=ltr]{text-align:start;unicode
  body.ng-course-quality main .article{padding:18px!important}
  body.ng-course-quality main .section{padding-block:26px!important}
 }
+/* Keep captions and summaries legible on narrow screens. */
+@media(max-width:680px){
+  body main .hero p.lead, body main .hero .lead{font-size:1rem!important;line-height:1.65!important}
+  body main .hero .catalog-stats span{font-size:.82rem!important;line-height:1.4}
+  body main .hero .eyebrow{font-size:.75rem!important;line-height:1.4}
+}

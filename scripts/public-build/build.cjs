@@ -23,7 +23,7 @@ const components={
   WhatsAppLink:({message,children,className})=>el('a',{href:'https://wa.me/601167701210?text='+encodeURIComponent(message),className},children),
   EditableImage:({src,alt,wrapperClassName,imgClassName})=>el('span',{className:wrapperClassName},el('img',{src,alt,className:imgClassName})),
   EditableText:({defaultText,linkPrefix,digitsOnly,className})=>linkPrefix?el('a',{className,href:linkPrefix+(digitsOnly?defaultText.replace(/\D/g,''):defaultText)},defaultText):el('span',{className},defaultText),
-  registrationHref:()=>'/#/registerasstudent'
+  registrationHref:()=>'/registerasstudent'
 };
 const Component=new Function(...Object.keys(components),compile(footer+'\nreturn Footer;'))(...Object.values(components));
 const markup=renderToStaticMarkup(el(Component)).replaceAll('href="#','href="/#');

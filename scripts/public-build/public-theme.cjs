@@ -21,7 +21,7 @@ function header(lang, alternates) {
   const home=homePath(lang), nav=[
     ['Universities',home+'#universities'],['Why Malaysia','/why-malaysia.html'],['About Us','/about-nextgenz-centre.html'],
     ['Services',home+'#services'],['Accommodation',stays],['Portals','/portal-app.html#portals'],
-    ['How it works',home+'#process'],['Agents','/portal-app.html#agents'],['Journal','/portal-app.html#articles'],['FAQ',home+'#faq']
+    ['How it works',home+'#process'],['Agents','/portal-app.html#agents'],['Journal','/guides/'],['FAQ',home+'#faq']
   ];
   const langItems=Object.entries(alternates).filter(([code])=>languageNames[code]).map(([code,href])=>
     `<a lang="${code==='zh'?'zh-Hans':code}" hreflang="${code==='zh'?'zh-Hans':code}" dir="${code==='ar'?'rtl':'ltr'}" href="${esc(href)}"${code===lang?' aria-current="page"':''}>${languageNames[code]}</a>`).join('');
@@ -33,7 +33,7 @@ function header(lang, alternates) {
 <details class="nz-menu"><summary aria-label="Open website menu"><i aria-hidden="true"></i><span>Menu</span></summary><nav aria-label="All navigation">${links(nav)}<a href="${cataloguePath('/programmes/',lang)}">Browse programmes</a><a href="https://wa.me/601167701210">Free Advisory</a><a href="/student">Student Login</a><a href="/agent">Agent Login</a></nav></details></div></div></header>`;
 }
 const footerStyles='<link rel="stylesheet" href="/programmes/site-assets/site-footer.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">';
-const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261204-1">';
+const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261206-accessibility">';
 function samePageLanguages($) {
  const list={};
  $('head link[hreflang]').each((_,n)=>{const lang=($(n).attr('hreflang')||'').split('-')[0].toLowerCase(); if(!languageNames[lang])return; const dest=new URL($(n).attr('href'),origin);if(dest.origin===origin) list[lang]=dest.pathname;});

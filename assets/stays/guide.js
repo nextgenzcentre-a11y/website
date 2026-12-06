@@ -49,7 +49,7 @@
   const viewer=document.querySelector('dialog.lightbox');
   if(!viewer||!viewer.showModal)return;
   const image=viewer.querySelector('img'), caption=viewer.querySelector('.viewer-caption');
-  let pictures=[], offset=0, trigger=null;
+  let pictures=[], offset=0, trigger=null, touchStart=null;
   function show(next){
     offset=(next+pictures.length)%pictures.length;
     const thumb=pictures[offset];
@@ -90,5 +90,20 @@
   viewer.addEventListener('keydown',event=>{
     if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();show(offset+(event.key==='ArrowRight'?1:-1));}
   });
-  viewer.addEventListener('close',()=>{image.removeAttribute('src');if(trigger?.isConnected)trigger.focus();});
+  // Leave vertical scrolling and pinch zoom to the browser.
+  image.addEventListener('touchstart',event=>{
+    const point=event.touches.length===1?event.touches[0]:null;
+    touchStart=point?{id:point.identifier,x:point.clientX,y:point.clientY}:null;
+  },{passive:true});
+  image.addEventListener('touchend',event=>{
+    const start=touchStart;
+    touchStart=null;
+    if(!start||event.touches.length||pictures.length<2)return;
+    const end=Array.from(event.changedTouches).find(point=>point.identifier===start.id);
+    if(!end)return;
+    const dx=end.clientX-start.x,dy=end.clientY-start.y;
+    if(Math.abs(dx)>=50&&Math.abs(dx)>=1.5*Math.abs(dy))show(offset+(dx<0?1:-1));
+  },{passive:true});
+  image.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
+  viewer.addEventListener('close',()=>{touchStart=null;image.removeAttribute('src');if(trigger?.isConnected)trigger.focus();});
 })();
