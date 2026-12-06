@@ -96,3 +96,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* Keep pictures tappable without affecting the native dialog or scroll. */
+.lightbox img{touch-action:pan-y pinch-zoom}
+button.photo{cursor:zoom-in;position:relative}
+button.photo::after{content:"+";position:absolute;inset-block-start:.4rem;inset-inline-end:.4rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#081120;color:#F7EBD9;border:1px solid #C5A059;font-size:1.2rem;line-height:1;pointer-events:none}
+button.photo:focus-visible{outline:3px solid #0F1F38;outline-offset:3px}

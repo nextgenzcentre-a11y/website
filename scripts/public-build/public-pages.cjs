@@ -28,7 +28,7 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const write=(f,v)=>fs.writeFileSync(path.join(root,f),v);
 const fileFor=url=>url.replace(/^\//,'')+(url.endsWith('/')?'index.html':'');
 const allLangs=['en','ar','zh','fr','ms'];
-const rawFooter=read('programmes/site-assets/footer.fragment').replace(/href="\/#(portals|agents|articles)"/g, 'href="/portal-app.html#$1"').replace('<footer ', '<span id="contact" aria-hidden="true"></span><footer ');
+const rawFooter=read('programmes/site-assets/footer.fragment').replace(/href="\/#(portals|agents)"/g, 'href="/portal-app.html#$1"').replace('<footer ', '<span id="contact" aria-hidden="true"></span><footer ');
 const footerFor = lang=>rawFooter;
 const getHtml = file => load(read(file));
 const sitemapFile='sitemap.xml';

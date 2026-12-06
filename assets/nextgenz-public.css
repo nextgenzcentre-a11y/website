@@ -43,3 +43,10 @@ html[dir=rtl] .nz-home-hero picture:after{background:linear-gradient(270deg,#081
   .nz-header .nz-menu summary>span,.nz-header .nz-lang-full{display:none}
   .nz-header .nz-lang-short{display:inline}
 }
+/* Brand contrast and readable metadata; preserve the existing layouts. */
+html:lang(ar){--nz-font:"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+html:lang(zh){--nz-font:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.nz-course-hero figcaption,.nz-course .nz-crumb,.nz-course-facts dt,.nz-course .nz-fee-note,.nz-home .nz-small{font-size:.9rem;line-height:1.5}
+.nz-header summary{border-color:var(--nz-gold)}
+.nz-page :is(.nz-header,.nz-home-hero,.nz-strip) :is(a,button,summary):focus-visible{outline-color:var(--nz-gold)}
+@media(max-width:680px){.nz-header summary,.nz-menu nav a,.nz-home a.nz-action,.nz-course a.nz-action{min-height:2.75rem}}
