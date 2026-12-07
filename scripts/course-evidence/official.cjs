@@ -10,7 +10,167 @@ const oneYearTwoSemesters = ['1 year (2 semesters)', 'سنة واحدة (فصل�
 const campusOrDistance = ['Conventional or open and distance learning', 'دراسة تقليدية أو تعلّم مفتوح وعن بُعد', '常规面授或开放与远程学习'];
 const marchJulyNovember = ['March, July and November', 'مارس ويوليو ونوفمبر', '3月、7月及11月'];
 
+const ukmHealthDuration = ['4 years · UKM Kuala Lumpur', 'أربع سنوات · حرم الجامعة في كوالالمبور', '4年 · UKM吉隆坡校区'];
+const ukmHealthEntry = [
+  'For international A-level applicants, UKM lists BBB across Biology, Chemistry and either Mathematics or Physics. Other school qualifications are assessed under UKM’s country-specific table; faculty English and interview requirements can also apply.',
+  'تذكر UKM للمتقدمين الدوليين بشهادة A-level درجات BBB في الأحياء والكيمياء والرياضيات أو الفيزياء. وتقيّم الشهادات المدرسية الأخرى بحسب جدول كل بلد، وقد تُطبّق متطلبات الكلية للإنجليزية والمقابلة.',
+  '国际A-Level申请者须核对UKM公布的BBB要求：生物、化学及数学或物理。其他高中学历按校方的国家对应表评估，亦可能适用院系英语及面试要求。'
+];
+const ukmHealthIntake = ['September (listed by UKM)', 'سبتمبر بحسب الجامعة', '9月（校方公布）'];
+
 module.exports = {
+  IMU: {
+    "Bachelor of Science (Hons) in Biomedical Science": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/biomedical-science/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["March, July and September","مارس ويوليو وسبتمبر","3月、7月及9月"],
+      curriculum: ["IMU’s own degree takes three years; partner routes may take longer. IMU describes microbiology and pathology laboratory practice, research and a final-semester industry placement opportunity.","تستغرق درجة IMU ثلاث سنوات وقد تطول مسارات الجامعات الشريكة. وتشمل الدراسة تطبيقات مختبرية في الأحياء الدقيقة وعلم الأمراض والبحث وفرصة تدريب صناعي في الفصل الأخير.","IMU本校学位为三年，合作院校路径可能更长。学习包括微生物及病理实验、研究，并有机会在最后一学期参加行业实习。"],
+    },
+    "Bachelor of Science (Hons) in Dietetics with Nutrition": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/dietetics-with-nutrition/",
+      duration: ["4 years (IMU award)","أربع سنوات لدرجة IMU","4年（IMU本校学位）"],
+      intake: ["July and September","يوليو وسبتمبر","7月及9月"],
+      curriculum: ["Final-year students give dietary consultations under qualified dietitians’ supervision in IMU’s Student Dietetics Clinic. This is a dietetics degree, not a general nutrition degree.","يقدّم طلبة السنة النهائية استشارات غذائية تحت إشراف اختصاصيي الحميات في العيادة الطلابية بالجامعة. وهذا تخصص في الحميات وليس درجة عامة في التغذية.","最后一年学生在IMU学生膳食诊所由合格营养师指导提供饮食咨询。这是膳食学学位，而非一般营养学学位。"],
+    },
+    "Bachelor of Medicine & Bachelor of Surgery (MBBS) (IMU)": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/medicine/",
+      duration: ["5 years (IMU award)","خمس سنوات لدرجة IMU","5年（IMU本校学位）"],
+      intake: ["February and September","فبراير وسبتمبر","2月及9月"],
+      curriculum: ["IMU’s own MBBS runs for ten semesters. Its separate transfer route takes the initial phase at IMU and the later phase at a partner medical school, with a different fee structure.","يمتد برنامج الطب بجامعة IMU عشرة فصول. وفي مسار الانتقال المنفصل تُدرَس المرحلة الأولى في IMU والمرحلة التالية في كلية طب شريكة برسوم مختلفة.","IMU本校医学学士共十个学期。另有转学路径，先在IMU完成第一阶段再到合作医学院修读后续阶段，费用结构不同。"],
+    },
+    "Bachelor of Pharmacy (Hons) (IMU)": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/pharmacy/",
+      duration: ["4 years (IMU award)","أربع سنوات لدرجة IMU","4年（IMU本校学位）"],
+      intake: ["March and September","مارس وسبتمبر","3月及9月"],
+      curriculum: ["The four-year IMU award is distinct from partner-university routes, which IMU lists at four to seven years. The programme includes real-world pharmacy experience and optional research or elective postings.","تختلف درجة IMU التي تستغرق أربع سنوات عن مسارات الجامعات الشريكة التي تمتد من أربع إلى سبع سنوات. ويتضمن البرنامج خبرة عملية في الصيدلة وفرصاً اختيارية للبحث أو التدريب.","IMU本校学位为四年，不同于校方列出的四至七年合作路径。课程提供药学实践，以及可选的研究或选修实习机会。"],
+    },
+    "Bachelor of Dental Surgery (BDS) (IMU)": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/dentistry/",
+      duration: ["5 years (IMU award)","خمس سنوات لدرجة IMU","5年（IMU本校学位）"],
+      intake: ["February and September","فبراير وسبتمبر","2月及9月"],
+      curriculum: ["IMU introduces students to the clinical setting in the first semester and supervised patient treatment from year two. Training opportunities include clinics, hospitals and outreach.","يتعرف الطلبة إلى البيئة السريرية في الفصل الأول ويبدؤون علاج المرضى تحت الإشراف من السنة الثانية. وتشمل فرص التدريب العيادات والمستشفيات والمبادرات المجتمعية.","第一学期接触临床环境，第二年起在监督下治疗患者。训练机会包括诊所、医院与社区服务。"],
+    },
+    "Bachelor in Digital Health (Hons)": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/digital-health/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["March, July and September","مارس ويوليو وسبتمبر","3月、7月及9月"],
+      curriculum: ["The degree combines computing, data analytics and health sciences for students who want to apply digital systems to healthcare rather than train in a clinical profession.","يجمع البرنامج الحوسبة وتحليل البيانات والعلوم الصحية لمن يرغب في تطبيق الأنظمة الرقمية في الرعاية الصحية بدلاً من التأهل لمهنة سريرية.","课程把计算机、数据分析和健康科学结合起来，适合希望将数字系统应用于医疗保健而非从事临床培训的学生。"],
+    },
+    "Bachelor of Applied Science (Hons) in Medical Biotechnology": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/medical-biotechnology/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["July and September","يوليو وسبتمبر","7月及9月"],
+      curriculum: ["IMU combines applied biotechnology with enterprise management. Its three-year award is separate from partner degrees, which IMU lists at three and a half to four years.","تجمع IMU التكنولوجيا الحيوية التطبيقية وإدارة المشاريع. وتختلف درجتها التي تستغرق ثلاث سنوات عن درجات الشركاء التي تمتد من ثلاث سنوات ونصف إلى أربع سنوات.","课程结合应用生物技术与企业管理。IMU的三年制学位不同于三年半至四年的合作院校学位。"],
+    },
+    "Bachelor of Nursing (Hons)": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/nursing/",
+      duration: ["4 years (IMU award)","أربع سنوات لدرجة IMU","4年（IMU本校学位）"],
+      intake: ["September","سبتمبر","9月"],
+      curriculum: ["IMU’s full-time degree provides clinical exposure in public and private hospitals and other agencies. Compare it with IMU’s separate nursing distance-learning option, not as the same route.","يتيح البرنامج بدوام كامل خبرة سريرية في المستشفيات الحكومية والخاصة وجهات أخرى. وهو مسار منفصل عن خيار التمريض عن بُعد في IMU.","全日制课程提供在公立医院、私立医院及其他机构的临床实践机会，与IMU另设的护理远程课程不同。"],
+    },
+    "Bachelor of Science (Hons) in Bioveterinary Science": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/bioveterinary-science/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["March and September","مارس وسبتمبر","3月及9月"],
+      curriculum: ["The IMU award is a three-year bioscience degree with veterinary applications and industry exposure. Veterinary Medicine at a partner university is a separate transfer route.","درجة IMU في العلوم الحيوية تمتد ثلاث سنوات وتركّز على التطبيقات البيطرية والخبرة الصناعية. ودراسة الطب البيطري في جامعة شريكة مسار انتقال منفصل.","IMU本校是三年制生物科学学位，侧重兽医应用及行业实践。到合作大学修读兽医学属于单独的转学路径。"],
+    },
+    "Bachelor of Business Administration with Healthcare Management (Honours)": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/business-administration-with-healthcare-management/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["March, July and September","مارس ويوليو وسبتمبر","3月、7月及9月"],
+      curriculum: ["This is a business degree focused on healthcare management, not a clinical qualification. IMU lists a University of Dundee second-degree pathway for this programme.","هذه درجة في الأعمال تركز على إدارة الرعاية الصحية وليست مؤهلاً سريرياً. وتذكر IMU مسار درجة ثانية مع جامعة دندي لهذا البرنامج.","这是专注医疗管理的商科学位，而非临床资格。IMU列有与邓迪大学合作的第二学位路径。"],
+    },
+    "Bachelor of Science (Hons) in Chiropractic": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/chiropractic/",
+      duration: ["5 years (IMU award)","خمس سنوات لدرجة IMU","5年（IMU本校学位）"],
+      intake: ["March and September","مارس وسبتمبر","3月及9月"],
+      curriculum: ["IMU lists practical work from the first semester at its clinical skills and simulation centre and clinic. The IMU degree itself is a five-year route.","تذكر IMU تدريباً عملياً منذ الفصل الأول في مركز المهارات السريرية والمحاكاة والعيادة. وتستغرق درجة IMU خمس سنوات.","IMU称从第一学期起即可在临床技能与模拟中心及诊所进行实践。IMU本校课程为五年。"],
+    },
+    "Bachelor of Science (Hons) in Pharmaceutical Chemistry": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/pharmaceutical-chemistry/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["March, July and September","مارس ويوليو وسبتمبر","3月、7月及9月"],
+      curriculum: ["IMU’s applied chemistry degree includes pharmaceutical engineering, biotechnology and data analytics. It is distinct from the Bachelor of Pharmacy.","تتضمن هذه الدرجة في الكيمياء التطبيقية الهندسة الصيدلانية والتكنولوجيا الحيوية وتحليل البيانات، وهي مختلفة عن بكالوريوس الصيدلة.","该应用化学课程涵盖制药工程、生物技术和数据分析，有别于药学学士。"],
+    },
+    "Bachelor of Science (Hons) in Psychology": {
+      sourceUrl: "https://imu.edu.my/academics/undergraduate/psychology/",
+      duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
+      intake: ["March, July and September","مارس ويوليو وسبتمبر","3月、7月及9月"],
+      curriculum: ["IMU’s undergraduate route covers psychological theories and practice and offers applied learning at its Mind Health Centre. It is separate from IMU’s postgraduate Clinical Psychology programme.","يغطي برنامج البكالوريوس نظريات علم النفس وتطبيقاته ويتيح التعلم العملي في مركز الصحة النفسية. وهو منفصل عن برنامج الدراسات العليا في علم النفس السريري.","本科课程涵盖心理学理论与实践，并通过IMU心理健康中心提供应用学习，有别于该校的临床心理学研究生课程。"],
+    },
+  },
+  UKM: {
+    "Bachelor of Audiology with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-audiology-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["Training combines hearing and balance assessment for children and adults with clinical practice and research.","يجمع التدريب بين تقييم السمع والتوازن لدى الأطفال والبالغين والممارسة السريرية والبحث.","课程结合儿童及成人听力与平衡评估、临床实践和研究。"],
+    },
+    "Bachelor of Biomedical Science with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-biomedical-science-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["The degree prepares students to work with diagnostic laboratory equipment and laboratory teams assessing disease and treatment response.","يؤهّل البرنامج الطلبة لاستخدام معدات المختبرات التشخيصية والعمل ضمن فرق تختص بتقييم الأمراض والاستجابة للعلاج.","课程训练学生使用诊断实验室设备，并与实验室团队合作评估疾病及治疗反应。"],
+    },
+    "Bachelor of Diagnostic Imaging and Radiotherapy with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-diagnostic-imaging-and-radiotherapy-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["The course covers two disciplines: diagnostic imaging using methods such as CT and MRI, and radiotherapy for treating conditions such as cancer.","يغطي البرنامج تخصصين: التصوير التشخيصي بوسائل مثل التصوير المقطعي والرنين المغناطيسي، والعلاج الإشعاعي لحالات مثل السرطان.","课程覆盖两个领域：使用CT、磁共振等技术的诊断影像，以及用于癌症等疾病的放射治疗。"],
+    },
+    "Bachelor of Dietetics with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-dietetics-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["UKM combines nutrition and dietetics coursework with clinical nutrition practice, hospital dietetics and outpatient counselling.","تجمع الجامعة بين مقررات التغذية والحميات والتدريب على التغذية السريرية في المستشفيات والإرشاد في العيادات الخارجية.","课程将营养和膳食学与临床营养训练、医院膳食管理及门诊咨询相结合。"],
+    },
+    "Bachelor of Science Nutrition with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-nutrition-science-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["Students study how food is processed, how nutrients affect metabolism, and how social and psychological factors shape food choices.","يدرس الطلبة معالجة الأغذية وتأثير المغذيات في الأيض ودور العوامل الاجتماعية والنفسية في اختيار الطعام.","学生学习食品加工、营养素对代谢的影响，以及社会和心理因素如何影响食物选择。"],
+    },
+    "Bachelor of Forensic Science with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-forensic-science-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["The programme trains students to test evidence, interpret results and relate laboratory findings to a case.","يدرّب البرنامج الطلبة على فحص الأدلة وتفسير النتائج وربط نتائج المختبر بالقضية.","课程训练学生检验证据、解释结果，并将实验室发现与案件联系起来。"],
+    },
+    "Bachelor of Occupational Therapy with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-occupational-therapy-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["The focus is on assessing and improving everyday and work skills, with interventions in settings such as homes, schools and workplaces.","يركز البرنامج على تقييم مهارات الحياة اليومية والعمل وتنميتها من خلال تدخلات في المنزل والمدرسة ومكان العمل.","课程侧重评估和改善日常生活及工作技能，干预场景包括家庭、学校和工作场所。"],
+    },
+    "Bachelor of Optometry with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-optometry-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["The first two years cover foundations such as visual anatomy, optics, lenses and clinical methods. Clinical subjects in year three prepare students for placements.","تغطي السنتان الأوليان أساسيات مثل تشريح الجهاز البصري والبصريات والعدسات والأساليب السريرية. وتهيّئ مقررات السنة الثالثة الطلبة للتدريب السريري.","前两年学习视觉解剖、光学、镜片和临床方法等基础，第三年的临床课程为实习做准备。"],
+    },
+    "Bachelor of Physiotherapy with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-physiotherapy-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["Students learn to assess patients, select treatment techniques and conduct research, including how family and community contexts affect rehabilitation.","يتعلم الطلبة تقييم المرضى واختيار أساليب العلاج وإجراء البحوث، بما يشمل أثر الأسرة والمجتمع في إعادة التأهيل.","学生学习评估患者、选择治疗方法及开展研究，并了解家庭与社区对康复的影响。"],
+    },
+    "Bachelor of Speech Science with Honours": {
+      sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-speech-science-with-honours/",
+      duration: ukmHealthDuration,
+      intake: ukmHealthIntake,
+      entry: ukmHealthEntry,
+      curriculum: ["Students examine how people produce speech and how listeners recognise it, including the planning and physical processes behind speaking.","يدرس الطلبة كيفية إنتاج الكلام وكيف يتعرّف إليه المستمعون، بما يشمل التخطيط والعمليات الجسدية اللازمة للنطق.","学生研究言语的产生与感知，包括发音前规划及实际发声过程。"],
+    },
+  },
   UTM: {
     'Master in Chemical Engineering (Coursework)': {
       sourceUrl: 'https://admission.utm.my/programmes/master-in-chemical-engineering/',
