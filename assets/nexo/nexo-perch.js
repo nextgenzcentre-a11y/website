@@ -36,6 +36,12 @@ export function mountNexo(main, bird, toggle, signal) {
       [r.right+10,top-bh-7], [r.left-bw-10,top-bh-7],
       [r.left,top-bh-25], [r.right-bw,top-bh-25]
     ];
+    // A wrapped mobile heading can leave its nearest clear space above the eyebrow or below the next line.
+    for (let gap=32; gap<=160; gap+=16) {
+      for (const x of [mid-bw/2, r.right-bw, r.left]) {
+        candidates.push([x,top-bh-gap], [x,r.bottom+gap]);
+      }
+    }
     for (const c of candidates) {
       const x=clamp(c[0],8,w-bw-8), y=c[1];
       if (y<8 || y+bh>h-8 || w<bw+16) continue;
