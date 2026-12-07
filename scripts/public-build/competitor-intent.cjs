@@ -30,18 +30,34 @@ function insert($,id,selector,html,after=false){
 function edit(url,fn){const $=load(url);fn($);if($('h1').length!==1||$('link[rel="canonical"]').attr('href')!==origin+url)throw Error('SEO H1/canonical validation: '+url);save(url,$);}
 edit(camp,$=>{
  const title='Winter Camp Malaysia 2026–2027 | Dates, Ages & Fees';
- const desc='Compare English winter camps in Malaysia for children aged 7–16, including Kuala Lumpur day camps and residential programmes, published prices, dates and booking guidance.';
+ const desc='Compare English winter camps in Malaysia for children aged 6–16, including Kuala Lumpur day camps and residential programmes, published prices, dates and booking guidance.';
  meta($,title,desc);$('h1').text('Winter Camp Malaysia 2026–2027: Compare Dates, Ages and Fees');
  $('p.intro').first().text('Compare winter English day camps in Kuala Lumpur and residential camps near Kuala Lumpur airport. NextGenz Centre helps families assess suitable dates, age requirements and full quotations.');
  $('script[type="application/ld+json"]').each((_,el)=>{try{const d=JSON.parse($(el).text());if(d['@type']==='BlogPosting'){d.headline=$('h1').text();d.description=desc;d.dateModified=date;$(el).text(JSON.stringify(d));}}catch(e){}});
- insert($,'ng-winter-compare','article h1', '',true);
- const html=section('ng-winter-compare','Compare winter camp options in Malaysia',
- '<p>Provider information reviewed 7 December 2026. These are public provider rates, not a NextGenz quotation or confirmation of vacancies. Day camps require separate arrangements for accommodation and guardianship where applicable.</p>'+
- table(['Programme','Age / location','Dates and format','Published price'],[
- ['<a href="https://www.acelanguagecentre.edu.my/courses/winter-camp">ACE English Winter Camp</a>','7–16 · Mont Kiara','Dec 2026–Feb 2027; 1–4 weeks; weekday lessons, optional Saturday tours','Tuition from RM700/week; RM200 registration; extras separate'],
- ['<a href="https://camps.epsomcollege.edu.my/winter-camp">Epsom Winter Discovery Camp</a>','9–14 · Bandar Enstek','10–22 Jan or 22 Jan–3 Feb 2027; 12 nights or day attendance','RM9,100 day / RM10,000 residential per session']
- ])+'<p>For a short family visit, compare weekday class hours and optional activities. For independent residential travel, check overnight supervision, medical support, meals and arrival arrangements. Ask for current fees before booking.</p><p><a href="https://wa.me/601167701210?text=Please%20send%20winter%20camp%20options%20and%20fees%20for%20my%20child">Request a winter camp quotation on WhatsApp</a> · <a href="'+stays+'">Arrange family accommodation</a> · <a href="'+summer+'">Summer camp Malaysia 2027</a></p>');
+ const html=section('ng-winter-compare','Winter camp packages: dates, prices and activities',
+ '<p>Published provider offers checked 7 December 2026. Prices are per student in MYR, not confirmed NextGenz package prices or live seat availability.</p>'+
+ table(['Camp / location','Age and dates','Duration / price','Activities and inclusions'],[
+ ['<a href="https://www.acelanguagecentre.edu.my/courses/winter-camp">ACE English Winter Camp · Mont Kiara, Kuala Lumpur</a>','7–16; 2 Dec 2026–3 Jan 2027 or 3 Jan–28 Feb 2027','1 week from RM900; 2 weeks RM1,600; 3 weeks RM2,300; 4 weeks RM3,000 (calculated minimum incl. RM200 registration)','4 or 5 hours per weekday, English skills and certificate; Saturday tours, meals, transport and accommodation optional'],
+ ['<a href="https://camps.stratford-education.com/holiday-program/summer-winter-holiday-camp/">Stratford Junior Holiday Camp · Kuala Lumpur</a>','6–14; 28 Dec 2026–26 Feb 2027','1 week RM1,650; 2 weeks RM2,400; 3 weeks RM3,150; 4 weeks RM3,900; up to 8 weeks RM6,900','Weekday 9:30 am–3:30 pm, English communication, games, materials and certificate; excursions and airport transfers separate. Under-13s need a guardian on excursions.'],
+ ['<a href="https://camps.epsomcollege.edu.my/winter-camp">Epsom Discovery Camp · Bandar Enstek</a>','9–14; 10–22 Jan or 22 Jan–3 Feb 2027','12 nights: RM10,000 residential or RM9,100 day camp; 24 nights: RM20,000 residential or RM18,200 day camp','Morning English, afternoon sport and excursions; residential meals and supervised boarding. Flights, visas and insurance separate. Booking deadlines: 26 Dec or 7 Jan respectively.']
+ ])+'<h3>Which winter camp fits your budget?</h3><p>For a four-week weekday English course, the ACE minimum tuition plus registration is RM3,000 before extras; Stratford publishes RM3,900 for 20 learning days. For supervised boarding, compare the Epsom residential rates. These options differ in age, lesson hours, accommodation and inclusions.</p><p><a class="button" href="https://wa.me/601167701210?text=Please%20send%20winter%20camp%20options%20and%20fees%20for%20my%20child">Check dates and request a winter camp quotation</a> · <a href="'+stays+'">Arrange family accommodation</a> · <a href="'+summer+'">Summer camp Malaysia 2027</a></p>');
  insert($,'ng-winter-compare','article h1',html,true);
+
+});
+edit(summer,$=>{
+ const title='Summer Camp Malaysia 2027 | English Camps, Dates & Fees';
+ meta($,title,'Compare summer camps in Malaysia for ages 6–16, including Kuala Lumpur English day programmes and July–August residential camps. View published dates, fees and activities.');
+ $('h1').text('Summer Camp Malaysia 2027: Compare Dates, Ages and Fees');
+ $('p.intro').first().text('Choose a summer English day camp or a residential holiday programme in Kuala Lumpur. Compare published dates, age requirements, programme costs and activities before requesting a quotation.');
+ const html=section('ng-summer-packages','Summer camp packages for June–August 2027',
+ '<p>Provider information checked 7 December 2026. Prices are per student in MYR. Published rates are not a NextGenz invoice or a guarantee of places.</p>'+
+ table(['Camp / location','Age and dates','Duration / price','Activities and inclusions'],[
+ ['<a href="https://www.ucsiinternationalschool.edu.my/kl/summer-camp/">UCSI International School · Kuala Lumpur</a>','7–14; 18 Jul–1 Aug or 1–15 Aug 2027','15 days / 14 nights; RM7,800 early bird by 28 Feb 2027; RM8,300 normal','English leadership and innovation, cultural activities, adventure sessions; confirm full travel and accommodation terms'],
+ ['<a href="https://camps.stratford-education.com/holiday-program/summer-winter-holiday-camp/">Stratford Junior Holiday Camp · Kuala Lumpur</a>','6–14; advertised summer start 28 Jun 2027','2027 summer price not confirmed; current holiday programme reference RM1,650 for 1 week to RM3,900 for 4 weeks','Weekday English, games and projects; paid excursions and transfers separate'],
+ ['<a href="https://www.acelanguagecentre.edu.my/courses/summer-camp">ACE English Summer Camp · Kuala Lumpur</a>','Age and precise 2027 dates to confirm; typical season June–August','1–4 weeks; request the 2027 summer fee sheet','English immersion and activities; optional services priced separately']
+ ])+'<h3>Compare day camp versus residential summer camp</h3><p>Day camps can suit families staying together in Kuala Lumpur, while a residential programme can suit children needing arranged overnight care. Compare total programme fees, accommodation, meals, insurance, transfers and supervision rather than tuition alone.</p><p><a class="button" href="https://wa.me/601167701210?text=Please%20send%20summer%20camp%202027%20dates%20and%20fees%20for%20my%20child">Check summer camp dates and request a quotation</a> · <a href="'+stays+'">Family accommodation</a> · <a href="'+camp+'">Winter camp Malaysia 2026–2027</a></p>');
+ insert($,'ng-summer-packages','article h1',html,true);
+ $('script[type="application/ld+json"]').each((_,el)=>{try{const d=JSON.parse($(el).text());if(['WebPage','BlogPosting'].includes(d['@type'])){d.name=title;if(d.headline)d.headline=title;d.description=$('meta[name="description"]').attr('content');d.dateModified=date;$(el).text(JSON.stringify(d));}}catch(e){}});
 });
 edit(stays,$=>{
  const title='Student Accommodation Malaysia | Apartments & Short Stays';
@@ -65,16 +81,16 @@ edit(finder,$=>{
  $('script[type="application/ld+json"]').each((_,el)=>{try{const d=JSON.parse($(el).text());if(d['@type']==='CollectionPage'){d.name='University Programme Finder Malaysia';$(el).text(JSON.stringify(d));}}catch(e){}});
 });
 // Validate internal links introduced by these three sections; preserve all existing app scripts.
-for(const [url,id] of [[camp,'ng-winter-compare'],[stays,'ng-student-housing-compare'],[finder,'ng-finder-browse']]){
+for(const [url,id] of [[camp,'ng-winter-compare'],[summer,'ng-summer-packages'],[stays,'ng-student-housing-compare'],[finder,'ng-finder-browse']]){
  const $=load(url);if($('#'+id).length!==1)throw Error('Missing section '+id);
  $('#'+id+' a[href^="/"]').each((_,el)=>{const u=$(el).attr('href');if(!fs.existsSync(file(u)))throw Error('Missing SEO link '+u);});
 }
 const sitemap=path.join(root,'sitemap.xml');
 let xml=fs.readFileSync(sitemap,'utf8');
-for(const url of [camp,stays,finder]){
+for(const url of [camp,summer,stays,finder]){
  const loc='<loc>'+origin+url+'</loc>';
  if(!xml.includes(loc))throw Error('Missing sitemap canonical '+url);
  xml=xml.replace(/<url>[\s\S]*?<\/url>/g,s=>s.includes(loc)?s.replace(/<lastmod>[^<]*<\/lastmod>/g,'').replace(loc,loc+'<lastmod>'+date+'</lastmod>'):s);
 }
 fs.writeFileSync(sitemap,xml);
-console.log('Competitor SEO: winter camp, student housing, programme finder; canonical and internal-link checks passed.');
+console.log('Competitor SEO: winter and summer camps, student housing, programme finder; canonical and internal-link checks passed.');
