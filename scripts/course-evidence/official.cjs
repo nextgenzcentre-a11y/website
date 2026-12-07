@@ -11,6 +11,66 @@ const campusOrDistance = ['Conventional or open and distance learning', 'درا�
 const marchJulyNovember = ['March, July and November', 'مارس ويوليو ونوفمبر', '3月、7月及11月'];
 
 module.exports = {
+  UTM: {
+    'Master in Chemical Engineering (Coursework)': {
+      sourceUrl: 'https://admission.utm.my/programmes/master-in-chemical-engineering/',
+      overview: ['UTM Johor Bahru offers this 40-credit taught master’s with a 10-credit project. Electives let students stay with chemical engineering or explore related areas such as sustainable energy and waste management.', 'تقدم جامعة UTM في جوهور بهرو هذا الماجستير بالمقررات في 40 ساعة معتمدة، منها 10 للمشروع. تتيح الاختيارات التعمق في الهندسة الكيميائية أو دراسة مجالات مثل الطاقة المستدامة وإدارة النفايات.', 'UTM新山校区开设此40学分授课型硕士，其中项目占10学分。选修课可用于深化化工专业，也可探索可持续能源及废物管理等方向。'],
+      curriculum: ['The core pairs advanced reaction engineering and separations with computational methods and managing technical projects.', 'تجمع المواد الأساسية هندسة التفاعلات المتقدمة وتقنيات الفصل مع الطرق الحاسوبية وإدارة المشاريع التقنية.', '核心课程结合高级反应工程、分离技术、计算方法及技术项目管理。'],
+    },
+    'Master in Bioprocess Engineering (Coursework)': {
+      sourceUrl: 'https://fkt.utm.my/master-in-bioprocess-eng/',
+      overview: ['This taught degree is based at UTM Johor Bahru. Its 40 credits include a 10-credit research project; compare it with a research master’s if you want a thesis-led route.', 'يُدرّس هذا الماجستير بالمقررات في UTM بجوهور بهرو، ويتضمن مشروعاً بحثياً من 10 ساعات ضمن 40 ساعة معتمدة. قارنه بالماجستير البحثي إذا كنت تريد مساراً يقوم على الأطروحة.', '该授课型硕士设在UTM新山校区，40学分中有10学分用于研究项目。若希望以学位论文为主，可与研究型硕士比较。'],
+      duration: ['1–4 years', 'سنة إلى أربع سنوات', '1至4年'],
+      mode: fullTimeCoursework,
+      curriculum: ['The faculty combines bioprocess coursework with research and introduces manufacturing practice and food-production hazard control.', 'تجمع الكلية مقررات العمليات الحيوية بالبحث، وتعرّف بممارسات التصنيع وضبط المخاطر في إنتاج الأغذية.', '课程将生物过程学习与研究结合，并介绍良好生产规范及食品生产危害控制。'],
+      entry: ['The faculty lists a 2.50 CGPA for relevant degrees in science, engineering or technology and IELTS 6.0 as one English option. Other qualifications have a separate experience route.', 'تذكر الكلية معدلاً 2.50 لدرجات العلوم أو الهندسة أو التكنولوجيا ذات الصلة، وآيلتس 6.0 كأحد خيارات اللغة. وللمؤهلات الأخرى مسار منفصل يعتمد على الخبرة.', '院系列出的相关理工类学位最低CGPA为2.50；雅思6.0是英语证明选项之一。其他学位另有工作经验途径。'],
+    },
+    'Master in Petroleum Engineering (Coursework)': {
+      sourceUrl: 'https://fkt.utm.my/master-of-petroleum-engineering-2-2/',
+      overview: ['UTM publishes a 47-credit petroleum engineering plan, including field development and a graduate project. Verify the schedule for your campus and intake rather than reading the annual academic calendar as the duration.', 'تنشر UTM خطة هندسة بترول من 47 ساعة معتمدة تشمل تطوير الحقول ومشروع الدراسات العليا. تحقّق من الجدول لحرمك ودفعتك ولا تعتبر التقويم السنوي مدة للبرنامج.', 'UTM公布47学分培养方案，包括油气田开发及研究生项目。请核实所选校区与批次的安排，不要把年度校历当成学制。'],
+      curriculum: ['Students study reservoir rock and fluid behaviour, then use reservoir and production engineering in field-development work.', 'يدرس الطلبة خصائص صخور المكامن وموائعها، ثم يطبقون هندسة المكامن والإنتاج في أعمال تطوير الحقول.', '学生先学习储层岩石与流体性质，再将油藏与生产工程应用到油气田开发项目。'],
+      entry: ['The faculty lists a 3.00 CGPA for relevant degrees and gives a work-experience route for candidates below that threshold. Have UTM confirm the rule for your application.', 'تذكر الكلية معدلاً 3.00 للمؤهلات ذات الصلة، ومساراً قائماً على الخبرة لمن يقل معدلهم عن ذلك. اطلب تأكيد الشرط لطلبك من UTM.', '院系列出相关专业学位CGPA 3.00的要求，并为低于该门槛的申请人列出工作经验途径。请让校方确认适用于你的条件。'],
+    },
+    'Master in Process Plant Management (Coursework)': {
+      sourceUrl: 'https://fkt.utm.my/wp-content/uploads/2025/09/Study-Plan-for-New-Student-METL.pdf',
+      overview: ['UTM’s METL study plan is designed around running process plants safely and efficiently. Compare it with the chemical engineering master’s if you prefer technical depth in reaction and separation engineering.', 'تتمحور خطة UTM برمز METL حول تشغيل مصانع العمليات بكفاءة وأمان. قارنها بماجستير الهندسة الكيميائية إذا أردت التعمق في تقنيات التفاعلات والفصل.', 'UTM的METL学习计划侧重工艺工厂的安全与高效运行。若更希望深入学习反应和分离技术，可与化学工程硕士比较。'],
+      curriculum: ['The study plan combines plant equipment, troubleshooting and process control with safety, energy use and financial management. The master’s project runs in two parts.', 'تجمع الخطة معدات المصانع واستكشاف الأعطال والتحكم في العمليات مع السلامة والطاقة والإدارة المالية. ويتألف مشروع الماجستير من جزأين.', '培养方案把设备、故障排查和过程控制与安全、能源利用及财务管理结合起来，硕士项目分两部分。'],
+    },
+    'Master of Engineering (Construction Management) (Coursework)': {
+      sourceUrl: 'https://civil.utm.my/postgraduate/postgraduate_mkap/',
+      overview: ['UTM’s MKAP route focuses on delivering construction projects rather than specialising in structural design. Its 40-credit plan includes a two-part master’s project.', 'يركز مسار MKAP في UTM على تنفيذ مشروعات البناء بدلاً من التخصص في التصميم الإنشائي. وتشمل خطته من 40 ساعة مشروع ماجستير بجزأين.', 'UTM的MKAP方向侧重工程项目交付，而非结构设计专攻。40学分计划包含分两部分完成的硕士项目。'],
+      duration: ['1–4 years per the faculty', 'سنة إلى أربع سنوات وفق الكلية', '院系标注1至4年'],
+      curriculum: ['Core modules address site safety, scheduling, contracts and construction sustainability. The faculty lists BIM and project finance among the electives.', 'تتناول المواد الأساسية سلامة المواقع والجدولة والعقود والاستدامة في البناء. وتدرج الكلية نمذجة معلومات البناء وتمويل المشاريع ضمن الاختيارات.', '必修内容包括现场安全、进度安排、合同及可持续施工。选修方向包括建筑信息模型与项目财务。'],
+      entry: ['The faculty asks for civil engineering or an equivalent qualification. It lists CGPA 2.50 for direct consideration and five years of related work for the 2.00 to below 2.50 route.', 'تطلب الكلية مؤهلاً في الهندسة المدنية أو ما يعادله. وتذكر معدل 2.50 للنظر المباشر وخمس سنوات من الخبرة ذات الصلة لمسار 2.00 إلى أقل من 2.50.', '院系要求土木工程学位或同等资格，列明CGPA 2.50的申请条件；2.00至低于2.50的途径要求五年相关经验。'],
+    },
+  },
+  UNITEN: {
+    'Master of Structural Engineering (Coursework & Project)': {
+      sourceUrl: 'https://www.uniten.edu.my/all-programmes/college-of-engineering-coe/master-in-structural-engineering-by-coursework-project',
+      overview: ['UNITEN’s Structure C option combines 30 credits of modules with a 10-credit project, unlike a research-only degree. The university lists RM30,300 international tuition before registration, visa, accommodation, semester advance and applicable tax.', 'يجمع مسار Structure C في UNITEN بين 30 ساعة مقررات ومشروع من 10 ساعات، بخلاف المسار البحثي فقط. تنشر الجامعة رسوماً دراسية دولية قدرها 30,300 رينغيت لا تشمل التسجيل أو التأشيرة أو السكن أو الدفعة المقدمة للفصل أو الضريبة المطبقة.', 'UNITEN的Structure C方向为30学分授课加10学分项目，有别于纯研究学位。校方公布国际生学费30,300马币，不含注册、签证、住宿、学期预付款及适用税费。'],
+      duration: ['1–3 years full-time; 2–4 years part-time', 'سنة إلى ثلاث بدوام كامل؛ سنتان إلى أربع بدوام جزئي', '全日制1至3年；非全日制2至4年'],
+      curriculum: ['The taught component includes finite-element analysis, structural dynamics, concrete design and methods for assessing or rehabilitating structures.', 'يتضمن الجزء الدراسي تحليل العناصر المحدودة وديناميكا المنشآت وتصميم الخرسانة وأساليب تقييم المنشآت أو تأهيلها.', '授课涵盖有限元分析、结构动力学、混凝土设计，以及结构评估与修复方法。'],
+      entry: ['The university lists a related degree with CGPA 2.50 and IELTS 5.0 as one English option. It separately describes internal assessment for lower grades and prerequisites for unrelated backgrounds.', 'تذكر الجامعة درجة ذات صلة بمعدل 2.50 وآيلتس 5.0 كأحد خيارات اللغة، وتوضح تقييماً داخلياً للمعدلات الأقل ومتطلبات تمهيدية للتخصصات غير المرتبطة.', '校方列出相关学位CGPA 2.50，雅思5.0是英语选项之一；较低成绩有内部评估途径，非相关背景另有先修要求。'],
+    },
+  },
+  UMPSA: {
+    'Master of Science (Industrial Mathematics) (Mixed Mode)': {
+      sourceUrl: 'https://ips.umpsa.edu.my/index.php/en/ips-offer/admission-information/master-of-science-industrial-mathematics',
+      overview: ['UMPSA offers two sub-specialisations, Data Computing and Computational Mathematics. Compare them by deciding whether your proposed dissertation is mainly data-driven or focuses on modelling and simulation.', 'تقدم UMPSA تخصصين فرعيين هما حوسبة البيانات والرياضيات الحاسوبية. قارن بينهما بحسب ما إذا كان مشروعك يعتمد أساساً على البيانات أو يركز على النمذجة والمحاكاة.', 'UMPSA提供数据计算和计算数学两个细分方向。可根据拟研究项目是偏数据分析还是偏建模与仿真来选择。'],
+      duration: ['1.5–3 years full-time; 2–4 years part-time', 'سنة ونصف إلى ثلاث بدوام كامل؛ سنتان إلى أربع بدوام جزئي', '全日制1.5至3年；非全日制2至4年'],
+      mode: ['Mixed mode with coursework and dissertation', 'مسار مختلط يجمع المقررات والأطروحة', '混合型，含课程及论文'],
+      curriculum: ['The 42-credit plan uses case studies and tools such as Python, R and MATLAB. Students complete a dissertation on an applied or industrial problem.', 'تستخدم الخطة من 42 ساعة دراسات حالة وأدوات مثل Python وR وMATLAB، ويعد الطالب أطروحة عن مسألة تطبيقية أو صناعية.', '42学分计划采用案例教学，使用Python、R及MATLAB等工具，并要求完成应用或工业问题的论文。'],
+    },
+  },
+  LUC: {
+    'Bachelor of Biomedical Science (Honours)': {
+      sourceUrl: 'https://www.lincoln.edu.my/bachelor-of-biomedical-sciences-honours/',
+      overview: ['Lincoln’s Biomedical Sciences degree centres on laboratory and diagnostic science, not physician training. Ask how placements are allocated and whether graduates meet the requirements for the laboratory role you want.', 'تركّز درجة لينكولن في العلوم الطبية الحيوية على علوم المختبر والتشخيص، لا تدريب الأطباء. استفسر عن توزيع التدريب العملي ومتطلبات الوظيفة المخبرية التي تستهدفها.', '林肯大学学院生物医学科学学位侧重实验室与诊断科学，并非医生培养。请核实实习分配方式及目标实验室岗位的要求。'],
+      duration: ['4 years full-time; 6 years part-time', 'أربع سنوات بدوام كامل؛ ست سنوات بدوام جزئي', '全日制4年；非全日制6年'],
+      curriculum: ['Modules in cell biochemistry, genetics and microbiology lead into biomedical practicums and an industrial training period.', 'تمهّد مواد الكيمياء الحيوية الخلوية والوراثة والأحياء الدقيقة لتدريبات طبية حيوية وفترة تدريب في القطاع.', '细胞生物化学、遗传学及微生物学等课程之后安排生物医学实训和行业实习。'],
+      entry: ['The published pre-university routes depend on the student’s science subjects and qualifications. International applicants should confirm acceptable English evidence along with science grade equivalence.', 'تختلف مسارات القبول قبل الجامعي المنشورة باختلاف المواد العلمية والمؤهل. على المتقدم الدولي التحقق من إثبات اللغة المقبول ومعادلة درجات العلوم.', '校方列出的大学预科入学途径因理科科目和资格而异。国际申请人应核实英语证明和理科成绩对等要求。'],
+    },
+  },
   MAHSA: {
     'Bachelor of Medicine and Bachelor of Surgery (MBBS)': {
       sourceUrl: 'https://mahsa.edu.my/faculties/faculty-of-medicine/mbbs.php',
