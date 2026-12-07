@@ -1,11 +1,14 @@
-// The choice lasts for this page visit, including navigation between public sections.
+// Keep the visitor's motion choice while they move between public pages in this tab.
+const choiceKey = 'nextgenz-nexo-motion';
 let enabled = true;
+try { enabled = sessionStorage.getItem(choiceKey) !== 'off'; } catch {}
 
 export function mountNexo(main, bird, toggle, signal) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const protectedUi = '#navbar, #public-mobile-menu, footer, a.fixed[href*="wa.me"], [role="dialog"], dialog[open], [popover], .fc-consent-root, .fc-dialog-container';
+  const protectedUi = 'header, #navbar, #public-mobile-menu, footer, .nexo-sitewide-switch, a.fixed[href*="wa.me"], [role="dialog"], dialog[open], [popover], .fc-consent-root, .fc-dialog-container';
   const controls = 'a, button, input, select, textarea, summary';
-  const copy = 'h1, h2, h3, p, label, .ng-eyebrow, .ng-gold-eyebrow, .ng-hero-trust, .ng-hero-scroll-hint';
+  const landmarks = '[data-perch], h1, h2, h3, label';
+  const copy = 'h1, h2, h3, p, li, dt, dd, label, .ng-eyebrow, .ng-gold-eyebrow, .ng-hero-trust, .ng-hero-scroll-hint';
   let target, pointer, point, size, moving = false;
   let landing, clickFrame, scrollWait, focusUntil = 0, lookFrame = 0, idleTimer;
   const active = () => enabled && !motion.matches && !document.hidden;
@@ -61,7 +64,7 @@ export function mountNexo(main, bird, toggle, signal) {
   function relocate(next, el, l) {
     const previous = point;
     const changed = !previous || Math.hypot(next.x-previous.x,next.y-previous.y)>8;
-    const onstage = bird.classList.contains('present') && !bird.classList.contains('scrolling');
+    const onstage = bird.classList.contains('present');
     point=next; target=el; size={bw:l.bw,bh:l.bh};
     bird.style.transform='translate3d('+next.x+'px,'+next.y+'px,0)';
     bird.classList.remove('scrolling');
@@ -78,7 +81,7 @@ export function mountNexo(main, bird, toggle, signal) {
   function choose(preferred, rotate=false) {
     if (!active()) return;
     const l=layout();
-    const visible=Array.from(main.querySelectorAll('[data-perch]'), el=>{
+    const visible=Array.from(main.querySelectorAll(landmarks), el=>{
       const r=el.getBoundingClientRect();
       return [el,r,onscreen(r,l.h)?safe(r,l):null];
     }).filter(entry=>entry[2]);
@@ -93,7 +96,23 @@ export function mountNexo(main, bird, toggle, signal) {
         relocate(visible[0][2],visible[0][0],l);return;
       }
     }
-    if(!visible.length){bird.classList.remove('present','scrolling');point=null;return;}
+    if (!visible.length) {
+      // Long sections can have no visible headings; try the quiet outer margins.
+      const margin = Math.min(64,l.w*.05);
+      const right = l.w-l.bw-margin;
+      const xs = point && point.x > l.w*.5 ? [margin,right] : [right,margin];
+      for (const cy of [l.h*.38,l.h*.61,l.h*.23]) {
+        for (const x of xs) {
+          const y = Math.round(cy);
+          if (x<8 || y<8 || x+l.bw>l.w-8 || y+l.bh>l.h-8) continue;
+          if (!l.blocks.some(b=>x-3<b.right && x+l.bw+3>b.left && y-3<b.bottom && y+l.bh+3>b.top)){
+            relocate({x,y},null,l);
+            return;
+          }
+        }
+      }
+      bird.classList.remove('present','scrolling');point=null;return;
+    }
     const i=visible.findIndex(entry=>entry[0]===target);
     const next=visible[i<0?0:rotate?(i+1)%visible.length:i];
     relocate(next[2],next[0],l);
@@ -114,7 +133,11 @@ export function mountNexo(main, bird, toggle, signal) {
     choose();
     idleTimer=setInterval(()=>{if(Date.now()>focusUntil&&!scrollWait)choose(null,true);},6200);
   }
-  toggle.addEventListener('click',()=>{enabled=!enabled;sync();},{signal});
+  toggle.addEventListener('click',()=>{
+    enabled=!enabled;
+    try { sessionStorage.setItem(choiceKey,enabled?'on':'off'); } catch {}
+    sync();
+  },{signal});
   document.addEventListener('pointermove',e=>{
     if(!active()||e.pointerType==='touch') return;
     pointer={x:e.clientX,y:e.clientY};
@@ -123,11 +146,11 @@ export function mountNexo(main, bird, toggle, signal) {
   document.documentElement.addEventListener('pointerleave',()=>{pointer=null;watch();},{signal});
   document.addEventListener('click',e=>{
     if(!active()||e.defaultPrevented||e.target===toggle||!(e.target instanceof Element)||!main.contains(e.target)) return;
-    let el=e.target.closest('a,button,input,select,label,summary,[data-perch]');
+    let el=e.target.closest('a,button,input,select,label,summary,[data-perch],h1,h2,h3');
     if(!el)return;
     if(el.matches('a[href^="#"]')){
       const section=document.getElementById(el.getAttribute('href').slice(1));
-      el=section?.querySelector('[data-perch]')||section||el;
+      el=section?.querySelector(landmarks)||section||el;
     } else if(el.matches('label')&&el.control){
       el=el.control;
     }
