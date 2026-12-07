@@ -29,14 +29,12 @@ function coursePage($, pathname, lang, entry, record) {
   if(!tuition || !join || !consult || !oldIntake)throw Error('Missing source facts or CTA '+pathname);
   const home=lang==='en'?'/':'/'+lang+'/', uni=cataloguePath('/programmes/universities/'+record.code.toLowerCase()+'.html',lang);
   const official=main.find('.catalog-verified:not(.catalog-source-check)').first(), special=main.find('section.catalog-wide[id], .catalog-grouped-note, .catalog-group-notice');
-  const question=main.find('.catalog-application-questions ol').first();
   const facts=[[l[0],tuition],[l[1],esc(e.duration)],[l[2],esc(e.mode)],[l[3],esc(e.intake||translateText(oldIntake,lang))]];
   const cta=`<div class="nz-actions"><a class="nz-action" data-ng-action="consult" href="${esc(consult)}">${l[18]}</a><a class="nz-action nz-secondary" data-ng-action="apply" href="${esc(join)}">${l[19]}</a></div>`;
   const grouped=main.find('[class*="grouped"],[class*="group-note"]').first();
   const note=official.length?official.toString():'';
   const details=(id,title,body)=>`<section id="${id}" class="nz-course-block"><h2>${title}</h2><p>${esc(body)}</p></section>`;
   const reviewedDetails=(id,label,key)=>e.basis[key]==='official'?details(id,label,e[key]):'';
-  const check=main.find('section.catalog-wide').not('[id]').find('ol').first();
   const makeLink=(url,name)=>`<a href="${esc(url)}">${esc(name)}</a>`;
   const links=[...oldLinks].filter(([href])=>/\/(?:courses|universities|topics|levels|subjects)\//.test(href) && href!==uni);
   const remaining=[...oldLinks].filter(([href])=>!href.startsWith('#') && !href.includes('wa.me') && !href.includes('registerasstudent') && href!==uni && !links.some(([u])=>u===href));
@@ -48,8 +46,6 @@ ${reviewedDetails('overview',l[4],'overview')}${grouped.length?grouped.toString(
 ${reviewedDetails('course-content',l[5],'curriculum')}${reviewedDetails('entry-requirements',l[6],'entry')}${reviewedDetails('careers',l[7],'careers')}
 ${e.basis.curriculum!=='official'||e.basis.entry!=='official'?'<p class="nz-fee-note" data-course-information="confirm">'+esc(pendingCopy[lang])+'</p>':''}
 <section id="programme-applicant-guidance" class="nz-course-block"><h2>${l[8]}</h2><nav class="nz-card-links">${makeLink(['ar','zh'].includes(lang)?'/'+lang+'/study-in-malaysia.html':'/guides/how-to-study-in-malaysia.html',l[14])}${makeLink('/guides/malaysia-student-visa-emgs-guide.html',l[15])}</nav>
-${check.length?`<details><summary>${l[21]}</summary>${check.toString()}</details>`:''}
-${question.length?`<details id="course-application-questions"><summary>${l[11]}</summary>${question.toString()}</details>`:''}
 <details id="university-sources"><summary id="${official.length?'course-sources':'verified-facts-heading'}">${l[10]}</summary>${realDetails}</details></section>
 <section class="nz-course-block"><h2>${l[9]}</h2><nav class="nz-card-links">${links.map(([href,v])=>makeLink(href,translateText(v.name,lang))).join('')}${makeLink(uni,l[16])}</nav></section>${cta}${editions}</div></article>`;
   main.html(content);
