@@ -12,14 +12,20 @@
   const normalize=value=>value.trim().replace(/\s+/g,' ');
   const dynamic = [
     [/^Automatically updated from online education news\s*·\s*(\d+) stories loaded$/i, 'Automatically updated from online education news · {count} stories loaded'],
-    [/^([\d]+) universities in our programme finder$/i,'{count} universities in our programme finder']
+    [/^([\d]+) universities in our programme finder$/i,'{count} universities in our programme finder'],
+    [/^Example finder tuition:\s*(.+)$/i,'Example finder tuition: {count}']
   ];
   function label(value) {
     const key=normalize(value);
     if(labels.has(key))return labels.get(key);
     for(const [rule,pattern] of dynamic){
       const match=key.match(rule);
-      if(match&&labels.has(pattern))return labels.get(pattern).replace('{count}',match[1]);
+      if(match&&labels.has(pattern))return labels.get(pattern).replace('{count}',match[1].replace(/Per Semester/gi,term=>labels.get('Per Semester')||term));
+    }
+    if(key.includes(' · ')){
+      const pieces=key.split(' · ');
+      const after=pieces.map(piece=>labels.get(piece)||piece);
+      if(after.some((piece,i)=>piece!==pieces[i]))return after.join(' · ');
     }
     return value;
   }
