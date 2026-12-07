@@ -7,6 +7,6 @@
     "tailwindcss": "^3.4.17"
   },
   "scripts": {
-    "build": "node public-image-quality.cjs prepare && node build.cjs && node search-intent.cjs && node ../stays/build.cjs && node prepare-ads.cjs && node university-heroes.cjs && node public-image-quality.cjs apply && node public-course-quality.cjs && node public-pages.cjs"
+    "build": "node public-image-quality.cjs prepare && node build.cjs && node search-intent.cjs && node ../stays/build.cjs && node prepare-ads.cjs && node university-heroes.cjs && node public-image-quality.cjs apply && node public-course-quality.cjs && node public-pages.cjs && node competitor-intent.cjs"
   }
 }
