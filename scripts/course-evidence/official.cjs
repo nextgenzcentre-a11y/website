@@ -14,8 +14,18 @@ module.exports = {
   UTM: {
     'Master in Chemical Engineering (Coursework)': {
       sourceUrl: 'https://admission.utm.my/programmes/master-in-chemical-engineering/',
-      overview: ['UTM Johor Bahru offers this 40-credit taught master’s with a 10-credit project. Electives let students stay with chemical engineering or explore related areas such as sustainable energy and waste management.', 'تقدم جامعة UTM في جوهور بهرو هذا الماجستير بالمقررات في 40 ساعة معتمدة، منها 10 للمشروع. تتيح الاختيارات التعمق في الهندسة الكيميائية أو دراسة مجالات مثل الطاقة المستدامة وإدارة النفايات.', 'UTM新山校区开设此40学分授课型硕士，其中项目占10学分。选修课可用于深化化工专业，也可探索可持续能源及废物管理等方向。'],
+      overview: ['This taught master’s is based at UTM Johor Bahru. It includes a 10-credit project; electives include sustainable energy management and polymer science. UTM lists RM31,000 in international fees.', 'يُقدّم هذا الماجستير بالمقررات في UTM بجوهور بهرو، ويضم مشروعاً من 10 ساعات معتمدة. وتشمل الاختيارات إدارة الطاقة المستدامة وعلوم البوليمرات. تنشر الجامعة رسوماً قدرها 31,000 رينغيت للطلبة الدوليين.', '该授课型硕士在UTM新山校区开设，含10学分的项目。选修方向包括可持续能源管理和高分子科学。校方公布的国际学生费用为31,000令吉。'],
+      duration: ['1–4 years', 'سنة إلى أربع سنوات', '1至4年'],
+      mode: ['Full-time coursework, blended delivery', 'دوام كامل بالمقررات، بتدريس مدمج', '全日制授课型，混合教学'],
       curriculum: ['The core pairs advanced reaction engineering and separations with computational methods and managing technical projects.', 'تجمع المواد الأساسية هندسة التفاعلات المتقدمة وتقنيات الفصل مع الطرق الحاسوبية وإدارة المشاريع التقنية.', '核心课程结合高级反应工程、分离技术、计算方法及技术项目管理。'],
+    },
+    'Master of Gas Engineering and Management (Coursework)': {
+      sourceUrl: 'https://admission.utm.my/programmes/master-of-gas-engineering-and-management/',
+      overview: ['UTM’s METMA1AJA programme combines natural gas engineering and management at its Johor Bahru campus. UTM lists RM31,000 in international fees.', 'يجمع برنامج UTM برمز METMA1AJA بين هندسة الغاز الطبيعي والإدارة في حرم جوهور بهرو. تنشر الجامعة رسوماً قدرها 31,000 رينغيت للطلبة الدوليين.', 'UTM新山校区的METMA1AJA课程结合天然气工程与管理。校方公布的国际学生费用为31,000令吉。'],
+      duration: ['1–4 years', 'سنة إلى أربع سنوات', '1至4年'],
+      mode: ['Full-time coursework, face-to-face', 'دوام كامل بالمقررات، حضورياً', '全日制授课型，面授'],
+      curriculum: ['Of the 40 credits, 21 are core courses, 9 are electives and 10 are master’s project work.', 'من أصل 40 ساعة معتمدة، تتألف الخطة من 21 ساعة للمقررات الأساسية و9 للاختيارية و10 لمشروع الماجستير.', '课程共40学分，包括21学分必修课、9学分选修课和10学分硕士项目。'],
+      entry: ['UTM invites applicants with degrees in science, technology or engineering. Graduates from other fields may be considered if they have relevant experience.', 'تقبل الجامعة طلبات حملة درجات العلوم أو التكنولوجيا أو الهندسة. وقد تنظر في طلبات خريجي تخصصات أخرى لديهم خبرة ذات صلة.', 'UTM欢迎科学、技术或工程专业的毕业生申请。其他专业毕业生如有相关经验，也可获考虑。'],
     },
     'Master in Bioprocess Engineering (Coursework)': {
       sourceUrl: 'https://fkt.utm.my/master-in-bioprocess-eng/',
