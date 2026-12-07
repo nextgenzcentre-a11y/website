@@ -3,7 +3,7 @@ let enabled = true;
 
 export function mountNexo(main, bird, toggle, signal) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const protectedUi = '#navbar, #public-mobile-menu, footer, a.fixed[href*="wa.me"], [role="dialog"], dialog[open], [popover], .fc-consent-root, .fc-dialog-container';
+  const protectedUi = 'header[data-site-header], #navbar, #public-mobile-menu, footer, a.fixed[href*="wa.me"], [role="dialog"], dialog[open], [popover], .fc-consent-root, .fc-dialog-container';
   const controls = 'a, button, input, select, textarea, summary';
   const copy = 'h1, h2, h3, p, label, .ng-eyebrow, .ng-gold-eyebrow, .ng-hero-trust, .ng-hero-scroll-hint';
   let target, pointer, point, size, moving = false;
