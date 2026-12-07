@@ -33,6 +33,10 @@ const footerFor = lang=>rawFooter;
 const getHtml = file => load(read(file));
 const sitemapFile='sitemap.xml';
 let landingDocument=read('index.html');
+// Add a genuine crawlable shop link to the existing English landing navigation.
+const shopNavAnchor='<a href="/services/student-accommodation-malaysia/">Student accommodation</a>';
+if(!landingDocument.includes(shopNavAnchor))throw Error('Missing home accommodation navigation anchor');
+landingDocument=landingDocument.replace(shopNavAnchor,shopNavAnchor+'<a href="/shop/">Nexora student essentials shop</a>');
 const homeSource=load(landingDocument);
 const source={schema:'',ads:homeSource('meta[name="google-adsense-account"],script[src*="adsbygoogle.js"]').toString(),faq:[]};
 for(const tag of homeSource('script[type="application/ld+json"]').toArray()){
@@ -140,4 +144,13 @@ for(const url of pages){
   write(file,output);stats.documents++;
 }
 if(stats.courses!==records.size*3||stats.universities!==Object.keys(listings).length*3||stats.stays!==113)throw Error('Unexpected public template coverage '+JSON.stringify(stats));
+// Keep the separate storefront out of education page transformations but include its canonical URL.
+const shopCanonical=origin+'/shop/';
+let finalSitemap=read(sitemapFile);
+if(!finalSitemap.includes('<loc>'+shopCanonical+'</loc>')){
+ if(!finalSitemap.includes('</urlset>'))throw Error('Invalid public sitemap');
+ finalSitemap=finalSitemap.replace('</urlset>','<url><loc>'+shopCanonical+'</loc></url>\n</urlset>');
+ write(sitemapFile,finalSitemap);
+}
+if(!read('shop/index.html').includes('href="'+shopCanonical+'"'))throw Error('Shop canonical missing');
 console.log('Public components: '+JSON.stringify(stats));
