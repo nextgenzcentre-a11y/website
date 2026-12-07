@@ -7,14 +7,23 @@ html[data-ng-home-locale="ar"] .ng-nexo-guide {font-family:Tahoma,Arial,sans-ser
 html[data-ng-home-locale="ar"] .ng-market :is(h1,h2,h3,.font-heading) {font-family:Tahoma,Arial,sans-serif;letter-spacing:normal}
 html[data-ng-home-locale="ar"] .ng-market :is(.ng-hero-wide-content,.ng-preview-panorama-content,.ng-language-panel button) {text-align:start}
 html[data-ng-home-locale="ar"] .ng-market .ng-language-panel {inset-inline-end:0;inset-inline-start:auto}
-html[data-ng-home-locale="ar"] .ng-market .ng-hero-wide-shade {
- background:linear-gradient(270deg,#0F1F38 0%,rgba(15,31,56,.97) 17%,rgba(15,31,56,.9) 30%,rgba(15,31,56,.65) 43%,rgba(15,31,56,.18) 61%,transparent 76%),linear-gradient(0deg,rgba(15,31,56,.35),transparent 55%)!important
+/* Reflect only the photo, not the Arabic text or the finder controls. */
+html[data-ng-public-home][data-ng-home-locale="ar"] #home.ng-hero-wide .ng-hero-wide-media {
+ transform:scaleX(-1)
+}
+/* Mirror the English desktop and tablet scrims; retain the vertical mobile scrim. */
+@media(min-width:1024px) {
+ html[data-ng-public-home][data-ng-home-locale="ar"] #home.ng-hero-wide .ng-hero-wide-shade {
+  background:linear-gradient(270deg,#0F1F38 0%,rgba(15,31,56,.95) 16%,rgba(15,31,56,.86) 29%,rgba(15,31,56,.54) 42%,rgba(15,31,56,.13) 56%,transparent 68%),linear-gradient(0deg,rgba(15,31,56,.22),transparent 47%)!important
+ }
+}
+@media(min-width:701px) and (max-width:1023px) {
+ html[data-ng-public-home][data-ng-home-locale="ar"] #home.ng-hero-wide .ng-hero-wide-shade {
+  background:linear-gradient(270deg,#0F1F38 0%,rgba(15,31,56,.95) 36%,rgba(15,31,56,.74) 53%,rgba(15,31,56,.26) 79%,rgba(15,31,56,.06) 100%)!important
+ }
 }
 html[data-ng-home-locale="ar"] .ng-market .ng-preview-panorama-shade {transform:scaleX(-1)}
 html[data-ng-home-locale="ar"] .ng-market :is(.fa-arrow-right,.fa-chevron-right,.fa-chevron-left) {transform:scaleX(-1)}
 @media(max-width:700px) {
  html[data-ng-home-locale] .ng-hero-headline{font-size:clamp(2.35rem,10vw,4rem)}
- html[data-ng-home-locale="ar"] .ng-market .ng-hero-wide-shade {
-  background:linear-gradient(0deg,#0F1F38 0%,rgba(15,31,56,.99) 33%,rgba(15,31,56,.95) 57%,rgba(15,31,56,.48) 78%,rgba(15,31,56,.14) 100%)!important
- }
 }
