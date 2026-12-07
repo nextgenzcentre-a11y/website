@@ -1,10 +1,12 @@
 // Headless Shopify Storefront API bridge. Public token is configured in Vercel, never Admin credentials.
 const endpoint = 'https://i8vb-nt4gax-a9.myshopify.com/api/2026-10/graphql.json';
 const operations = {
- Catalogue: "query Catalogue($after:String) @inContext(country:MY){products(first:24,after:$after){pageInfo{hasNextPage endCursor}nodes{id title handle productType description availableForSale featuredImage{url altText} media(first:3){nodes{__typename ... on Video{sources{url mimeType} previewImage{url}} ... on MediaImage{image{url altText}}}} variants(first:10){nodes{id title availableForSale price{amount currencyCode}}}}}}",
+ Catalogue: "query Catalogue($after:String) @inContext(country:MY){products(first:24,after:$after){pageInfo{hasNextPage endCursor}nodes{id title handle onlineStoreUrl productType description availableForSale featuredImage{url altText} media(first:3){nodes{__typename ... on Video{sources{url mimeType} previewImage{url}} ... on MediaImage{image{url altText}}}} variants(first:10){nodes{id title availableForSale price{amount currencyCode}}}}}}",
  SavedBag: "query SavedBag($ids:[ID!]!) @inContext(country:MY){nodes(ids:$ids){... on ProductVariant{id title availableForSale price{amount currencyCode} product{title handle featuredImage{url altText}}}}}",
  Checkout: "mutation Checkout($input:CartInput!){cartCreate(input:$input){cart{checkoutUrl totalQuantity} userErrors{message}}}"
 };
+// Accept the previous cached catalogue client without widening the operation allowlist.
+const legacyCatalogue=operations.Catalogue.replace('handle onlineStoreUrl productType','handle productType');
 const validId = id => typeof id === 'string' && /^gid:\/\/shopify\/ProductVariant\/\d+$/.test(id);
 module.exports = async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
@@ -14,7 +16,7 @@ module.exports = async function handler(req,res){
  try{if(typeof b==='string')b=JSON.parse(b)}catch{return res.status(400).json({errors:[{message:'Invalid JSON'}]})}
  if(!b||typeof b.query!=='string'||b.query.length>3000)return res.status(400).json({errors:[{message:'Invalid request'}]});
  const op=b.query.match(/^(query|mutation) (Catalogue|SavedBag|Checkout)\b/)?.[2];
- if(!op||b.query!==operations[op])return res.status(400).json({errors:[{message:'Unsupported operation'}]});
+ if(!op||(b.query!==operations[op]&&!(op==='Catalogue'&&b.query===legacyCatalogue)))return res.status(400).json({errors:[{message:'Unsupported operation'}]});
  const v=b.variables||{};let variables;
  if(op==='Catalogue'){if(v.after!=null&&(typeof v.after!=='string'||v.after.length>2000))return res.status(400).json({errors:[{message:'Invalid cursor'}]});variables={after:v.after||null};}
  if(op==='SavedBag'){if(!Array.isArray(v.ids)||v.ids.length>20||!v.ids.every(validId))return res.status(400).json({errors:[{message:'Invalid variants'}]});variables={ids:v.ids};}
