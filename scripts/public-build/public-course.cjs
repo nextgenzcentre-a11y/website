@@ -7,6 +7,14 @@ const labels = {
  ar:['الرسوم الدراسية المرجعية','المدة','نمط الدراسة','مواعيد الالتحاق','نبذة عن البرنامج','محتوى البرنامج','شروط القبول','الفرص المهنية','التقديم وتأشيرة الطالب','برامج ذات صلة','مصادر الجامعة وملاحظات البرنامج','أسئلة خاصة بالبرنامج','رسم توضيحي للتعلم الجامعي','قبل التقديم','كيفية التقديم للدراسة في ماليزيا','دليل تأشيرة الطالب وEMGS','استكشف برامج الجامعة','جميع البرامج','استشارة عبر واتساب','قدّم الآن','البحث عن البرامج','قائمة متطلبات القبول والتأشيرة','قد تختلف الرسوم حسب دفعة الالتحاق. استفسر عن فترة السداد والضرائب والرسوم الإضافية.','تفاصيل البرنامج','الرئيسية','معلومات البرنامج الجامعي'],
  zh:['学费参考','学制','学习形式','入学时间','课程概览','课程内容','入学要求','职业发展','入学申请与学生签证','相关课程','院校资料与课程说明','课程申请常见问题','大学学习场景示意图','申请前须知','如何申请到马来西亚留学','学生签证与 EMGS 指南','查看该大学的课程','所有课程','通过 WhatsApp 咨询','立即申请','查找课程','入学与签证清单','参考学费可能随入学批次变化。请确认计费周期、税费和其他费用。','课程详情','首页','大学课程资料']
 };
+// Do not present generic catalogue prompts as a university’s curriculum,
+// admission requirements or career outcomes. Actual evidence remains visible;
+// legacy facts and useful application guidance are preserved below.
+const pendingCopy = {
+  en: 'Programme-specific information not shown here should be confirmed with the university for your intake.',
+  ar: 'تحقّق مع الجامعة من التفاصيل الخاصة بالبرنامج التي لا تظهر هنا قبل اختيار دفعة الالتحاق.',
+  zh: '此页未列出的课程具体信息，请按计划入学批次向校方确认。'
+};
 function coursePage($, pathname, lang, entry, record) {
   const l=labels[lang], e=courseEvidence(pathname,lang);
   if(!e||!l) throw Error('Missing programme data '+pathname);
@@ -27,16 +35,18 @@ function coursePage($, pathname, lang, entry, record) {
   const grouped=main.find('[class*="grouped"],[class*="group-note"]').first();
   const note=official.length?official.toString():'';
   const details=(id,title,body)=>`<section id="${id}" class="nz-course-block"><h2>${title}</h2><p>${esc(body)}</p></section>`;
+  const reviewedDetails=(id,label,key)=>e.basis[key]==='official'?details(id,label,e[key]):'';
   const check=main.find('section.catalog-wide').not('[id]').find('ol').first();
   const makeLink=(url,name)=>`<a href="${esc(url)}">${esc(name)}</a>`;
   const links=[...oldLinks].filter(([href])=>/\/(?:courses|universities|topics|levels|subjects)\//.test(href) && href!==uni);
   const remaining=[...oldLinks].filter(([href])=>!href.startsWith('#') && !href.includes('wa.me') && !href.includes('registerasstudent') && href!==uni && !links.some(([u])=>u===href));
-  const realDetails=`<div class="nz-sources">${note}${special.map((_,n)=>$.html(n)).get().join('')}${remaining.map(([href,v])=>makeLink(href,translateText(v.name,lang))).join(' ')}${e.sourceUrl?makeLink(e.sourceUrl,l[25]):''}</div>`;
+  const realDetails=`<div class="nz-sources">${note}${special.not(grouped).map((_,n)=>$.html(n)).get().join('')}${remaining.map(([href,v])=>makeLink(href,translateText(v.name,lang))).join(' ')}${e.sourceUrl&&!remaining.some(([href])=>href===e.sourceUrl)?makeLink(e.sourceUrl,l[25]):''}</div>`;
   const editions=main.find('#ng-language-editions').toString();
   const content=`<article class="nz-course"><header class="nz-course-hero"><div class="nz-course-intro"><nav class="nz-crumb" aria-label="${l[23]}">${makeLink(home,l[24])} › ${makeLink(cataloguePath('/programmes/',lang),l[17])}</nav><a class="nz-institution" href="${esc(uni)}">${esc(institution)}</a><h1>${esc(title)}</h1>${cta}</div><figure>${media(entry,lang,'(max-width: 710px) 94vw, (max-width: 1200px) 45vw, 525px',true)}<figcaption>${l[12]}</figcaption></figure></header>
 <div class="nz-course-body"><dl class="nz-course-facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="nz-fee-note">${l[22]}</p>
-${details('overview',l[4],e.overview)}${grouped.length?grouped.toString():''}
-${details('course-content',l[5],e.curriculum)}${details('entry-requirements',l[6],e.entry)}${details('careers',l[7],e.careers)}
+${reviewedDetails('overview',l[4],'overview')}${grouped.length?grouped.toString():''}
+${reviewedDetails('course-content',l[5],'curriculum')}${reviewedDetails('entry-requirements',l[6],'entry')}${reviewedDetails('careers',l[7],'careers')}
+${e.basis.curriculum!=='official'||e.basis.entry!=='official'?'<p class="nz-fee-note" data-course-information="confirm">'+esc(pendingCopy[lang])+'</p>':''}
 <section id="programme-applicant-guidance" class="nz-course-block"><h2>${l[8]}</h2><nav class="nz-card-links">${makeLink(['ar','zh'].includes(lang)?'/'+lang+'/study-in-malaysia.html':'/guides/how-to-study-in-malaysia.html',l[14])}${makeLink('/guides/malaysia-student-visa-emgs-guide.html',l[15])}</nav>
 ${check.length?`<details><summary>${l[21]}</summary>${check.toString()}</details>`:''}
 ${question.length?`<details id="course-application-questions"><summary>${l[11]}</summary>${question.toString()}</details>`:''}
