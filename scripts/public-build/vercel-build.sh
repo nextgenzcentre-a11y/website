@@ -7,6 +7,12 @@ if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai"
  node scripts/public-build/nexora-cj-native-option-retry.mjs || echo '[NEXORA-CJ] native option retry stopped'
 fi
 
+
+# Authorized, bounded NEXORA catalogue expansion. Normal builds do not source products.
+if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_TREND_EXPANSION_20261207* ]]; then
+ node scripts/public-build/nexora-cj-trend-expansion.mjs || echo '[NEXORA-CJ] expansion stopped'
+fi
+
 npm ci --prefix scripts/public-build --no-audit --no-fund
 npm install --prefix scripts/public-image-build --no-package-lock --no-audit --no-fund
 npm run --prefix scripts/public-build build
