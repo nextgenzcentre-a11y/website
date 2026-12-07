@@ -2917,6 +2917,38 @@ const NG_VISUALS = NG_LOCAL_ART.visuals;
 const NG_ARTICLE_VISUALS = NG_LOCAL_ART.articles;
 
 
+// Optional decoration on the public landing page. The finder keeps its own controls.
+const NexoMascot: React.FC = () => {
+  const toggle = useRef<HTMLButtonElement>(null);
+  const bird = useRef<HTMLDivElement>(null);
+  const [styled, setStyled] = useState(false);
+  useEffect(() => {
+    const main = toggle.current?.closest('main.ng-route-home');
+    if (!styled || !main || !bird.current || !toggle.current) return;
+    const controller = new AbortController();
+    const overlay = bird.current, button = toggle.current;
+    import('/assets/nexo/nexo-perch.js').then(({mountNexo}) => {
+      if (!controller.signal.aborted) mountNexo(main, overlay, button, controller.signal);
+    }).catch(() => { /* Keep the decoration hidden if the optional asset is unavailable. */ });
+    return () => controller.abort();
+  }, [styled]);
+  return <>
+    {ReactDOM.createPortal(<link rel="stylesheet" href="/assets/nexo/nexo.css" onLoad={() => setStyled(true)} />, document.head)}
+    <button ref={toggle} className="nexo-switch" type="button" aria-pressed="true" hidden>Nexo mascot</button>
+    {ReactDOM.createPortal(<div ref={bird} className="nexo-mascot" aria-hidden="true" hidden>
+      <svg className="nexo-shape" viewBox="0 0 100 82" focusable="false">
+        <path fill="#0F1F38" stroke="#C5A059" strokeWidth="1.4" d="M46 46c-12 1-25 8-32 16 8 2 16 1 23-1-5 4-7 7-8 11 14-1 29-9 36-21z"/>
+        <path fill="#0F1F38" d="M40 54c-2-12 8-23 21-22 12 0 17 10 12 20-4 10-17 14-27 11-4-2-6-5-6-9z"/>
+        <g className="nexo-head"><image href="/assets/nexo/nexo.webp" x="30" y="-7" width="74" height="74"/></g>
+        <g className="nexo-flap">
+          <path fill="#0F1F38" stroke="#C5A059" strokeWidth="1.5" strokeLinejoin="round" d="M57 48c-11-14-20-20-38-22 2 6 6 11 10 15l-8-2c3 7 9 12 16 15l-7 1c9 8 21 10 30 2z"/>
+          <path fill="none" stroke="#C5A059" strokeWidth="1.5" strokeLinecap="round" d="M31 36c8 2 17 9 21 15"/>
+        </g>
+      </svg>
+    </div>, document.body)}
+  </>;
+};
+
 const HeroSection: React.FC = () => {
 const [adminMode, setAdminMode] = useState(__adminModeActive);
 const [posterUrl, setPosterUrl] = useState(
@@ -2963,7 +2995,7 @@ return (
   <div className="ng-hero-wide-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div className="ng-hero-wide-content">
       <span className="ng-gold-eyebrow"><i className="fa-solid fa-sparkles"></i> NEXTGENZ CENTRE · YOUR FUTURE STARTS HERE</span>
-      <h1 className="ng-hero-headline text-white mt-6 mb-5">DREAM BIG.<br/><span className="ng-pop-accent">STUDY IN <span className="ng-brand-yellow">MALAYSIA.</span></span></h1>
+      <h1 data-perch={NG_PUBLIC_HOME ? '' : undefined} className="ng-hero-headline text-white mt-6 mb-5">DREAM BIG.<br/><span className="ng-pop-accent">STUDY IN <span className="ng-brand-yellow">MALAYSIA.</span></span></h1>
       <p className="ng-hero-subtitle text-slate-100 text-base sm:text-lg leading-relaxed max-w-xl mb-6">Study in Malaysia for international students with FREE university placement, English language admissions and guided EMGS student visa support—from your first question to campus arrival.</p>
       <div className="ng-hero-badges flex flex-wrap gap-2.5 mb-7">
         <span className="ng-hero-trust"><i className="fa-solid fa-shield-halved text-[#C5A059]"></i> SSM Registered</span>
@@ -2975,10 +3007,12 @@ return (
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3"><span className="font-heading font-extrabold text-sm sm:text-base"><i className="fa-solid fa-sliders mr-2 text-[#8B6B32]"></i>Find your study pathway</span><span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">QUICK PROGRAMME MATCHER</span></div>
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2.5">
           <label className="ng-field-label">Study level<select contentEditable={false} suppressContentEditableWarning aria-label="Choose a study level" value={quickLevel} onChange={e => setQuickLevel(e.target.value)} className="ng-matcher-select"><option value="">Any level</option><option value="Foundation">Foundation</option><option value="Diploma">Diploma</option><option value="Bachelor">Bachelor</option><option value="Master">Master</option><option value="PhD">PhD</option></select></label>
-          <label className="ng-field-label">Field / keyword<input contentEditable={false} suppressContentEditableWarning value={quickField} onChange={e => setQuickField(e.target.value)} className="ng-matcher-select" type="search" placeholder="e.g. Computer Science" /></label>
+          <label data-perch={NG_PUBLIC_HOME ? '' : undefined} className="ng-field-label">Field / keyword<input contentEditable={false} suppressContentEditableWarning value={quickField} onChange={e => setQuickField(e.target.value)} className="ng-matcher-select" type="search" placeholder="e.g. Computer Science" /></label>
           <button contentEditable={false} suppressContentEditableWarning type="button" onClick={startQuickMatch} className="ng-match-action self-end bg-[#C5A059] hover:bg-[#D4AF37] text-[#0A1633] font-bold rounded-xl px-5 h-[46px] whitespace-nowrap">Find matches <i className="fa-solid fa-arrow-right ml-1"></i></button>
         </div>
-        <div className="ng-hero-matcher-foot mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600"><span><i className="fa-solid fa-graduation-cap text-[#8B6B32] mr-1"></i> Explore the programme catalogue</span><WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like a free study consultation in Malaysia." className="text-[#0A1633] font-extrabold hover:underline">Free Consultation on WhatsApp <i className="fa-solid fa-arrow-up-right-from-square ml-1"></i></WhatsAppLink></div>
+        <div className="ng-hero-matcher-foot mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600"><span><i className="fa-solid fa-graduation-cap text-[#8B6B32] mr-1"></i> Explore the programme catalogue</span><WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like a free study consultation in Malaysia." className="text-[#0A1633] font-extrabold hover:underline">Free Consultation on WhatsApp <i className="fa-solid fa-arrow-up-right-from-square ml-1"></i></WhatsAppLink>
+          {NG_PUBLIC_HOME && <NexoMascot />}
+        </div>
       </div>
       <div className="ng-hero-bottom-actions mt-5 flex gap-5 flex-wrap text-sm font-semibold"><button contentEditable={false} suppressContentEditableWarning type="button" onClick={startQuickMatch} className="text-white hover:text-[#C5A059]">Browse programmes <i className="fa-solid fa-arrow-right ml-1"></i></button><a href="/programmes/" className="text-white hover:text-[#C5A059]">Explore all Malaysia programmes <i className="fa-solid fa-arrow-right ml-1"></i></a><a href="/programmes/subjects/" className="text-[#C5A059] hover:text-white">Search Bachelor & Master subjects <i className="fa-solid fa-arrow-right ml-1"></i></a><a className="text-[#C5A059] hover:text-white" href={registrationHref()}>Apply Now <i className="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div>
       {adminMode && <button contentEditable={false} suppressContentEditableWarning type="button" onClick={handleEditPoster} className="ng-hero-admin-edit mt-6 bg-[#C5A059] text-[#0A1633] px-4 py-2.5 rounded-lg text-xs font-bold" disabled={isSaving}><i className="fa-solid fa-pen mr-1"></i> Edit hero image</button>}
@@ -3201,7 +3235,7 @@ const TrustStatsAndMarquee: React.FC<{directoryMode?:boolean}> = ({directoryMode
         ].map(([icon,value,label])=><div key={label} className="ng-kpi text-center p-5 lg:p-6"><i className={`fa-solid ${icon} text-[#C5A059] text-lg mb-2`}></i><strong className="block font-heading font-extrabold text-[#0A1633] text-2xl sm:text-3xl">{value}</strong><span className="block text-slate-500 text-[11px] sm:text-xs font-medium mt-1">{label}</span></div>)}
       </div>}
       <div className="ng-section-heading flex flex-col md:flex-row md:items-end justify-between gap-5 pt-7 pb-7">
-        <div className="max-w-3xl"><span className="ng-eyebrow">{directoryMode?'UNIVERSITIES':'STUDY IN MALAYSIA'}</span><h2 className="font-heading font-extrabold text-[#0A1633] text-3xl sm:text-4xl lg:text-5xl tracking-tight mt-3">{directoryMode?'Explore universities in Malaysia':'Our partner institutions'}</h2><p className="text-slate-600 mt-3 leading-relaxed">Browse university programmes and English courses by institution.</p></div>
+        <div className="max-w-3xl"><span className="ng-eyebrow">{directoryMode?'UNIVERSITIES':'STUDY IN MALAYSIA'}</span><h2 data-perch={NG_PUBLIC_HOME && !directoryMode ? '' : undefined} className="font-heading font-extrabold text-[#0A1633] text-3xl sm:text-4xl lg:text-5xl tracking-tight mt-3">{directoryMode?'Explore universities in Malaysia':'Our partner institutions'}</h2><p className="text-slate-600 mt-3 leading-relaxed">Browse university programmes and English courses by institution.</p></div>
         {!directoryMode&&<a contentEditable={false} suppressContentEditableWarning href="/programmes/#ng-university-directory" className="ng-solid-button bg-[#0A1633] text-white font-bold rounded-xl px-6 py-3.5 text-sm shrink-0">University directory <i className="fa-solid fa-arrow-right ml-2 text-[#C5A059]"></i></a>}
       </div>
       <div className="ng-tabs flex flex-wrap gap-2 mb-5" role="group" aria-label="Filter university slideshow">{[
@@ -9185,6 +9219,7 @@ onUpdateDocLink(item.key, item.label, e.target.value.trim());
 // ==== App.tsx ====
 function App() {
 const [ngPublicPage,setNgPublicPage]=useState<string>(()=>ngReadPageFromHash());
+const RouteContent = NG_PUBLIC_HOME && ngPublicPage === 'home' ? 'main' : 'div';
 useEffect(()=>{const onRoute=()=>{const next=ngReadPageFromHash();setNgPublicPage(next);window.requestAnimationFrame(()=>{if(location.hash==='#student-life')document.getElementById('student-life')?.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'});});};if(location.hash==='#student-life')onRoute();window.addEventListener('hashchange',onRoute);return()=>window.removeEventListener('hashchange',onRoute);},[]);
 // Live Firebase-backed states (replaces old localStorage persistence).
 // Each collection loads from Firebase Realtime Database on mount, stays in sync via
@@ -10281,7 +10316,7 @@ className="ng-market font-sans text-gray-800 antialiased bg-[#F5F7FA] overflow-x
 {/* Home keeps the admin-configured section order, but uses concise marketplace
     previews instead of placing six full interior pages on the landing page.
     All original detail components remain untouched and accessible via the navbar. */}
-<div className={'ng-route-'+ngPublicPage}>
+<RouteContent className={'ng-route-'+ngPublicPage}>
 {ngPublicPage==='home' ? <>
   {sectionOrder.filter((id)=>!hiddenSections.includes(id)).map((id)=>{
     switch(id){
@@ -10292,7 +10327,7 @@ className="ng-market font-sans text-gray-800 antialiased bg-[#F5F7FA] overflow-x
     }
   })}
   <NGOnlineArticles/>
-  <div className="ng-home-signoff bg-[#0A1633] py-16 sm:py-20 text-white"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_auto] items-center gap-7"><div><span className="text-[#C5A059] font-extrabold text-xs tracking-widest uppercase">YOUR NEXT STEP</span><h2 className="font-heading font-extrabold text-3xl sm:text-4xl mt-3">Ready to discover your options?</h2><p className="text-slate-300 mt-3 max-w-2xl">From selecting your programme to understanding the admission process, our experts will guide you through the next steps.</p></div><WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like free university placement guidance in Malaysia." className="bg-[#C5A059] text-[#0A1633] font-extrabold rounded-xl py-4 px-6 text-sm whitespace-nowrap">Start FREE advisory <i className="fa-solid fa-arrow-right ml-2"></i></WhatsAppLink></div></div>
+  <div className="ng-home-signoff bg-[#0A1633] py-16 sm:py-20 text-white"><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_auto] items-center gap-7"><div><span className="text-[#C5A059] font-extrabold text-xs tracking-widest uppercase">YOUR NEXT STEP</span><h2 data-perch={NG_PUBLIC_HOME ? '' : undefined} className="font-heading font-extrabold text-3xl sm:text-4xl mt-3">Ready to discover your options?</h2><p className="text-slate-300 mt-3 max-w-2xl">From selecting your programme to understanding the admission process, our experts will guide you through the next steps.</p></div><WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like free university placement guidance in Malaysia." className="bg-[#C5A059] text-[#0A1633] font-extrabold rounded-xl py-4 px-6 text-sm whitespace-nowrap">Start FREE advisory <i className="fa-solid fa-arrow-right ml-2"></i></WhatsAppLink></div></div>
 </> : <>
   <NGRouteTitle page={ngPublicPage}/>
   {ngPublicPage==='universities' && <TrustStatsAndMarquee directoryMode/>}
@@ -10302,7 +10337,7 @@ className="ng-market font-sans text-gray-800 antialiased bg-[#F5F7FA] overflow-x
   {(ngPublicPage==='faq'||ngPublicPage==='contact') && <FaqAndContact onRequestAccess={handleRequestAccess}/>}
   {ngPublicPage==='articles' && <NGOnlineArticles full/>}
 </>}
-</div>
+</RouteContent>
 
 {/* Public university explorer is independent of admin-controlled section order. */}
 <PublicFinderController />
@@ -10495,7 +10530,7 @@ const NGHomeSpotlight:React.FC = () => <section id="student-life" className="ng-
       <div className="ng-immersive-gradient"></div>
       <div className="ng-immersive-content relative z-10 text-white">
         <span className="ng-gold-eyebrow"><i className="fa-solid fa-globe-asia"></i> DISCOVER MALAYSIA WITH NEXTGENZ</span>
-        <h2 className="ng-immersive-heading mt-5">Your future has <span className="ng-pop-accent ng-brand-yellow">NO LIMITS.</span></h2>
+        <h2 data-perch={NG_PUBLIC_HOME ? '' : undefined} className="ng-immersive-heading mt-5">Your future has <span className="ng-pop-accent ng-brand-yellow">NO LIMITS.</span></h2>
         <p className="text-slate-100 leading-relaxed mt-5 max-w-xl">Meet inspiring international students, discover a new culture and explore universities across Malaysia with a team guiding your next step.</p>
         <div className="ng-immersive-points mt-7 grid grid-cols-3 gap-2.5 max-w-[480px]">{[[String(rawData.length),'University listings'],['100%','FREE placement'],['24/7','Portals']].map(([value,label])=><div key={label} className="ng-immersive-point"><strong>{value}</strong><small>{label}</small></div>)}</div>
         <a contentEditable={false} suppressContentEditableWarning href="/why-malaysia.html" className="ng-immersive-cta mt-7 inline-flex items-center gap-2 rounded-xl bg-[#C5A059] text-[#0A1633] font-extrabold px-5 py-3.5 text-sm">Discover the Malaysia advantage <i className="fa-solid fa-arrow-right"></i></a>
