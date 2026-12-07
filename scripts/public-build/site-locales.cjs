@@ -168,4 +168,7 @@ function localize(html, lang, pathname='') {
     return source && source!==text ? token.replace(/\S[\s\S]*?\S(?=\s*$)|\S(?=\s*$)/,()=>escapeText(text)) : token;
   });
 }
-module.exports={label, localize};
+function browserLabels(lang) {
+  return Object.fromEntries([...tables].map(([key, copies]) => [key, copies[lang] || key]));
+}
+module.exports={label, localize, browserLabels};

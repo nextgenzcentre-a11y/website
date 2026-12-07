@@ -8,7 +8,7 @@ const postcss = require('postcss');
 const tailwind = require('tailwindcss');
 process.chdir(path.resolve(__dirname, '../..'));
 const html = fs.readFileSync('index.html','utf8');
-const source = html.match(/<script type="text\/plain" id="app-source">([\s\S]*?)<\/script>/)[1];
+const source = html.match(/<script type="text\/plain" id="app-source">([\s\S]*?)<\/script>/)[1].replace(/(['"`])assets\//g,'$1/assets/');
 const compile = code => transformSync(code, {loader:'tsx', target:'es2019', minify:true}).code;
 fs.writeFileSync('programmes/site-assets/react-runtime.js', ['react/umd/react.production.min.js','react-dom/umd/react-dom.production.min.js'].map(file=>fs.readFileSync(path.join(__dirname,'node_modules',file),'utf8')).join('\n'));
 const hooks = 'const {useState,useEffect,useRef,useMemo,useCallback,useContext,Fragment}=React;';
