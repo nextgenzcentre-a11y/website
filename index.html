@@ -1031,6 +1031,38 @@ display: none !important;
 @media(max-width:640px){.ng-market .ng-trust-section{padding-top:22px!important}.ng-market .ng-kpi{min-height:110px;padding:12px!important}.ng-market .ng-kpi>strong{font-size:23px!important}.ng-market .ng-kpi>span{font-size:10px!important}.ng-market .ng-hero-wide-media img{object-position:65% center!important;animation:none!important}.ng-market .ng-v7-uni-visual{height:215px}.ng-market .ng-v7-uni-compact{height:200px}.ng-market .ng-v7-uni-overlay strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.ng-market .ng-hero-wide-media img,.ng-market .ng-v7-live-glow,.ng-market .ng-v7-sparkles span{animation:none!important}.ng-market .ng-logo-ribbon-track{animation:none!important}}
 
+
+/* Approved English homepage banner: preserve the existing photo and controls. */
+html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-media img {
+  object-position:72% 50%!important;
+  animation:none!important;
+  transform:none!important;
+  will-change:auto;
+}
+html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-shade {
+  background:linear-gradient(90deg,#0F1F38 0%,rgba(15,31,56,.95) 16%,rgba(15,31,56,.86) 29%,rgba(15,31,56,.54) 42%,rgba(15,31,56,.13) 56%,transparent 68%),linear-gradient(0deg,rgba(15,31,56,.22),transparent 47%)!important;
+}
+@media(min-width:1024px) {
+  html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-inner {
+    width:100%;
+    max-width:1760px;
+    padding-inline:clamp(42px,4.7vw,88px);
+  }
+}
+@media(min-width:701px) and (max-width:1023px) {
+  html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-shade {
+    background:linear-gradient(90deg,#0F1F38 0%,rgba(15,31,56,.95) 36%,rgba(15,31,56,.74) 53%,rgba(15,31,56,.26) 79%,rgba(15,31,56,.06) 100%)!important;
+  }
+}
+@media(max-width:700px) {
+  html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-media img {
+    object-position:63% 22%!important;
+  }
+  html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-shade {
+    background:linear-gradient(0deg,#0F1F38 0%,rgba(15,31,56,.99) 33%,rgba(15,31,56,.95) 57%,rgba(15,31,56,.48) 78%,rgba(15,31,56,.14) 100%)!important;
+  }
+}
+
 </style>
 <script type="application/ld+json">
 {
