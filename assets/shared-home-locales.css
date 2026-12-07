@@ -8,8 +8,8 @@ html[data-ng-home-locale="ar"] .ng-market :is(h1,h2,h3,.font-heading) {font-fami
 html[data-ng-home-locale="ar"] .ng-market :is(.ng-hero-wide-content,.ng-preview-panorama-content,.ng-language-panel button) {text-align:start}
 html[data-ng-home-locale="ar"] .ng-market .ng-language-panel {inset-inline-end:0;inset-inline-start:auto}
 /* Reflect only the photo, not the Arabic text or the finder controls. */
-html[data-ng-public-home][data-ng-home-locale="ar"] #home.ng-hero-wide .ng-hero-wide-media {
- transform:scaleX(-1)
+html[data-ng-public-home][data-ng-home-locale="ar"] #home.ng-hero-wide .ng-hero-wide-media > img {
+ transform:scaleX(-1)!important
 }
 /* Mirror the English desktop and tablet scrims; retain the vertical mobile scrim. */
 @media(min-width:1024px) {
