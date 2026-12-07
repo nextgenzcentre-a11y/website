@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+
+# Targeted retry before the public-site build. Only an explicitly named production commit runs it.
+if [[ "${VERCEL_ENV:-}" == "production" && "${VERCEL_GIT_COMMIT_REF:-}" == "mai" && "${VERCEL_GIT_COMMIT_MESSAGE:-}" == NEXORA_CJ_NATIVE_OPTION_RETRY_20261207* ]]; then
+ node scripts/public-build/nexora-cj-native-option-retry.mjs || echo '[NEXORA-CJ] native option retry stopped'
+fi
+
 npm ci --prefix scripts/public-build --no-audit --no-fund
 npm install --prefix scripts/public-image-build --no-package-lock --no-audit --no-fund
 npm run --prefix scripts/public-build build
