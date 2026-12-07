@@ -31,7 +31,7 @@ function sharedHome(landingDocument, localFallback, lang, availablePaths) {
   const localizedRoutes=Array.from(availablePaths).filter(p=>p.startsWith('/programmes/'+lang+'/'));
   const payload={version:1,lang,labels:browserLabels(lang), routes:localizedRoutes};
   $('head').append('<script type="application/json" id="ng-shared-home-dictionary">'+textBlock(payload)+'</script>');
-  $('head').append('<link rel="stylesheet" href="/assets/shared-home-locales.css?v=1"><script src="/assets/shared-home-locales.js?v=1" defer></script>');
+  $('head').append('<link rel="stylesheet" href="/assets/shared-home-locales.css?v=2"><script src="/assets/shared-home-locales.js?v=1" defer></script>');
   const output=$.html();
   if(!output.includes('data-ng-public-home') || !output.includes('/programmes/site-assets/public-app.js') ||
      /<script[^>]+src=["'][^"']*firebase-(?:app|auth|database)-compat\.js/i.test(output) ||
