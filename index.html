@@ -1063,6 +1063,34 @@ html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-shade {
   }
 }
 
+
+/* Ask Nexo is separate from the decorative mascot switch. */
+.ng-nexo-guide-trigger{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:4px 11px;border:1px solid #0F1F38;border-radius:9px;background:#0F1F38;color:#F0E3D2;font-weight:800;white-space:nowrap;cursor:pointer}
+.ng-nexo-guide-trigger img,.ng-nexo-guide-top img{object-fit:contain;flex:none}
+.ng-nexo-guide-trigger img{filter:drop-shadow(0 0 2px #C5A059)}
+.ng-nexo-guide{position:fixed;inset:0;margin:auto;width:min(calc(100% - 24px),480px);max-height:min(88vh,640px);max-height:min(88dvh,640px);padding:20px;overflow:auto;overscroll-behavior:contain;border:1px solid #C5A059;border-radius:17px;background:#F0E3D2;color:#0F1F38;box-shadow:0 16px 65px #08112080;line-height:1.5}
+.ng-nexo-guide:not([open]){display:none}
+.ng-nexo-guide::backdrop{background:#081120a8}
+.ng-nexo-guide-top{display:flex;align-items:center;gap:10px;border-bottom:1px solid #BFA882;padding-bottom:13px;margin-bottom:14px}
+.ng-nexo-guide h2{font-size:1.4rem;line-height:1.18;font-weight:800;margin:3px 0 0}
+.ng-nexo-guide h2:focus{outline:none}
+.ng-nexo-guide-kicker{font-size:.69rem;letter-spacing:.07em;font-weight:800;color:#755119;margin:0!important}
+.ng-nexo-guide-close{margin-inline-start:auto;align-self:flex-start;width:38px;min-width:38px;height:38px;border:1px solid #A18556;border-radius:8px;font-size:1.5rem;line-height:1;cursor:pointer}
+.ng-nexo-guide p{margin:0 0 12px;color:#283B56}
+.ng-nexo-guide-choices,.ng-nexo-guide-fields{display:grid;gap:9px}
+.ng-nexo-guide-choices p{margin-bottom:1px}
+.ng-nexo-guide-choices button{display:grid;gap:2px;text-align:left;padding:10px 12px;background:#E6D5BB;border:1px solid #AD936A;border-radius:8px;cursor:pointer;color:#0F1F38}
+.ng-nexo-guide-choices button span{font-size:.875rem;color:#283B56}
+.ng-nexo-guide-fields label{display:grid;gap:4px;font-weight:700}
+.ng-nexo-guide-fields input,.ng-nexo-guide-fields select{width:100%;min-width:0;min-height:42px;background:#F8EFDF;color:#0F1F38;border:1px solid #9C8059;border-radius:7px;padding:7px 9px;font:inherit;font-weight:400}
+.ng-nexo-guide ul{margin:0 0 12px 20px;list-style:disc}
+.ng-nexo-guide-actions{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.ng-nexo-guide .ng-nexo-guide-primary{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:42px;padding:8px 13px;border:1px solid #8F6B35;border-radius:8px;background:#C5A059;color:#0F1F38;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
+.ng-nexo-guide .ng-nexo-guide-back{color:#573C17;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ng-nexo-guide-home{margin-top:15px;min-height:32px}
+.ng-nexo-guide-draft{margin:0;padding:10px 12px;border-inline-start:3px solid #A47B3E;background:#E6D5BB;overflow-wrap:anywhere}
+.ng-nexo-guide-trigger:focus-visible,.ng-nexo-guide :is(button,a,input,select):focus-visible{outline:2px solid #755119;outline-offset:2px}
+
 </style>
 <script type="application/ld+json">
 {
@@ -2981,6 +3009,86 @@ const NexoMascot: React.FC = () => {
   </>;
 };
 
+// Public orientation only: the catalogue, registrar and advisor remain the sources of truth.
+const NexoGuide: React.FC<{matcherField: string; matcherLevel: string}> = ({matcherField, matcherLevel}) => {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const panelHeading = useRef<HTMLHeadingElement>(null);
+  const [step, setStep] = useState<'menu' | 'find' | 'apply' | 'advisor'>('menu');
+  const [subject, setSubject] = useState('');
+  const [level, setLevel] = useState('');
+  const topic = subject.trim();
+  const stageName = {menu:'Ask Nexo',find:'Find my programme',apply:'Help me apply',advisor:'Talk to an advisor'}[step];
+  const draft = 'Hello NEXTGENZ CENTRE, I’d like advice on studying in Malaysia.' +
+    (topic ? ' I’m interested in ' + topic + '.' : '') +
+    (level ? ' My study level is ' + (level === 'Doctorate' ? 'PhD / doctorate' : level) + '.' : '');
+
+  const showGuide = () => {
+    if (!dialog.current || dialog.current.open) return;
+    if (!subject && matcherField) setSubject(matcherField.trim().slice(0,100));
+    if (!level && matcherLevel) setLevel(matcherLevel === 'PhD' ? 'Doctorate' : matcherLevel);
+    setStep('menu');
+    dialog.current.showModal();
+    panelHeading.current?.focus();
+  };
+  const closeGuide = () => dialog.current?.close();
+  useEffect(() => {
+    if (dialog.current?.open) {
+      dialog.current.scrollTop = 0;
+      panelHeading.current?.focus();
+    }
+  }, [step]);
+
+  return <>
+    <button ref={trigger} type="button" contentEditable={false} className="ng-nexo-guide-trigger" onClick={showGuide}
+      aria-haspopup="dialog" aria-controls="ng-nexo-guide">
+      <img src="/assets/nexo/nexo.webp" alt="" width="23" height="23" loading="lazy" />Ask Nexo
+    </button>
+    {ReactDOM.createPortal(
+      <dialog ref={dialog} id="ng-nexo-guide" className="ng-nexo-guide" aria-labelledby="ng-nexo-guide-title"
+        onClose={() => trigger.current?.focus()}>
+        <div className="ng-nexo-guide-top">
+          <img src="/assets/nexo/nexo.webp" alt="" width="48" height="48" loading="lazy" />
+          <div><p className="ng-nexo-guide-kicker">NEXTGENZ CENTRE · STUDENT GUIDE</p>
+          <h2 id="ng-nexo-guide-title" ref={panelHeading} tabIndex={-1}>{stageName}</h2></div>
+          <button type="button" className="ng-nexo-guide-close" aria-label="Close Ask Nexo" onClick={closeGuide}>×</button>
+        </div>
+        {step === 'menu' && <div className="ng-nexo-guide-choices">
+          <p>What would you like help with?</p>
+          <button type="button" onClick={() => setStep('find')}><strong>Find my programme</strong><span>Search by subject and study level.</span></button>
+          <button type="button" onClick={() => setStep('apply')}><strong>Help me apply</strong><span>Check what to prepare and open student registration.</span></button>
+          <button type="button" onClick={() => setStep('advisor')}><strong>Talk to an advisor</strong><span>Draft a WhatsApp message for the NextGenz team.</span></button>
+        </div>}
+        {step === 'find' && <>
+          <p>Open a result to check its course details and published entry requirements.</p>
+          <form className="ng-nexo-guide-fields" action="/programmes/find/" method="get">
+            <label>Subject or programme<input name="q" type="search" value={subject} onChange={e => setSubject(e.target.value)} maxLength={100} placeholder="e.g. Computer Science" /></label>
+            <label>Study level<select name="level" value={level} onChange={e => setLevel(e.target.value)}>
+              <option value="">Any level</option><option value="Foundation">Foundation</option><option value="Diploma">Diploma</option>
+              <option value="Bachelor">Bachelor’s</option><option value="Master">Master’s</option><option value="Doctorate">PhD / doctorate</option>
+            </select></label>
+            <button type="submit" className="ng-nexo-guide-primary">Show matching programmes</button>
+          </form>
+        </>}
+        {step === 'apply' && <>
+          <p>Check the university’s requirements for your course and intake. Start by preparing:</p>
+          <ul><li>Your passport.</li><li>Academic transcripts and certificates.</li><li>An English test result, if your programme requires one.</li></ul>
+          <p>Use the registration portal to apply. Don’t share documents here.</p>
+          <div className="ng-nexo-guide-actions"><a className="ng-nexo-guide-primary" href={registrationHref(topic)}>Open student registration</a><a className="ng-nexo-guide-back" href="/guides/how-to-study-in-malaysia.html">Read the application guide</a></div>
+        </>}
+        {step === 'advisor' && <>
+          <p>Add the programme you’re interested in. You’ll review and send the message in WhatsApp.</p>
+          <div className="ng-nexo-guide-fields"><label>Programme or subject (optional)<input value={subject}
+            onChange={e => setSubject(e.target.value)} maxLength={100} placeholder="e.g. MBA at Universiti Malaya" /></label>
+            <blockquote className="ng-nexo-guide-draft">{draft}</blockquote>
+            <WhatsAppLink className="ng-nexo-guide-primary" message={draft}>Open WhatsApp draft</WhatsAppLink>
+          </div>
+        </>}
+        {step !== 'menu' && <button type="button" className="ng-nexo-guide-back ng-nexo-guide-home" onClick={() => setStep('menu')}>Back to choices</button>}
+      </dialog>, document.body)}
+  </>;
+};
+
 const HeroSection: React.FC = () => {
 const [adminMode, setAdminMode] = useState(__adminModeActive);
 const [posterUrl, setPosterUrl] = useState(
@@ -3043,7 +3151,7 @@ return (
           <button contentEditable={false} suppressContentEditableWarning type="button" onClick={startQuickMatch} className="ng-match-action self-end bg-[#C5A059] hover:bg-[#D4AF37] text-[#0A1633] font-bold rounded-xl px-5 h-[46px] whitespace-nowrap">Find matches <i className="fa-solid fa-arrow-right ml-1"></i></button>
         </div>
         <div className="ng-hero-matcher-foot mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600"><span><i className="fa-solid fa-graduation-cap text-[#8B6B32] mr-1"></i> Explore the programme catalogue</span><WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like a free study consultation in Malaysia." className="text-[#0A1633] font-extrabold hover:underline">Free Consultation on WhatsApp <i className="fa-solid fa-arrow-up-right-from-square ml-1"></i></WhatsAppLink>
-          {NG_PUBLIC_HOME && <NexoMascot />}
+          {NG_PUBLIC_HOME && <><NexoGuide matcherField={quickField} matcherLevel={quickLevel} /><NexoMascot /></>}
         </div>
       </div>
       <div className="ng-hero-bottom-actions mt-5 flex gap-5 flex-wrap text-sm font-semibold"><button contentEditable={false} suppressContentEditableWarning type="button" onClick={startQuickMatch} className="text-white hover:text-[#C5A059]">Browse programmes <i className="fa-solid fa-arrow-right ml-1"></i></button><a href="/programmes/" className="text-white hover:text-[#C5A059]">Explore all Malaysia programmes <i className="fa-solid fa-arrow-right ml-1"></i></a><a href="/programmes/subjects/" className="text-[#C5A059] hover:text-white">Search Bachelor & Master subjects <i className="fa-solid fa-arrow-right ml-1"></i></a><a className="text-[#C5A059] hover:text-white" href={registrationHref()}>Apply Now <i className="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div>
