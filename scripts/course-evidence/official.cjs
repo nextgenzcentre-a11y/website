@@ -20,6 +20,64 @@ const ukmHealthIntake = ['September (listed by UKM)', 'سبتمبر بحسب ا�
 
 module.exports = {
   IMU: {
+    "Master of Science Public Health (Conventional)": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/public-health-msc/",
+      duration: ["1 year full-time; 2–6 years part-time (IMU’s published degree duration)","سنة بدوام كامل أو سنتان إلى ست بدوام جزئي بحسب مدة الدرجة المنشورة","校方公布的学制为全日制1年、非全日制2至6年"],
+      mode: ["Conventional; campus-based teaching","دراسة تقليدية في الحرم الجامعي","常规校内授课"],
+      intake: ["March and September","مارس وسبتمبر","3月和9月"],
+      curriculum: ["The MSc covers epidemiology, occupational and environmental health, and health service management. The required research project accounts for nine of the minimum 40 credits. This listing is for the campus route, rather than distance learning.","تتناول الدرجة علم الوبائيات والصحة المهنية والبيئية وإدارة الخدمات الصحية. ويشكّل المشروع البحثي الإلزامي تسع وحدات من الحد الأدنى البالغ 40 وحدة. هذا المسار للدراسة في الحرم وليس للتعلّم عن بُعد.","课程涵盖流行病学、职业与环境卫生及医疗服务管理。必修研究项目占最低40学分中的9学分。本条目为校内学习路径，并非远程班。"],
+      entry: ["IMU normally requires a relevant bachelor’s degree with CGPA 2.50. It may assess applicants from 2.00 to below 2.50 individually. IELTS 6.0 is one listed international English route.","تطلب IMU عادةً بكالوريوس ذا صلة بمعدل 2.50. وقد تقيّم الطلبات ذات المعدل من 2.00 إلى أقل من 2.50 حالةً بحالة. آيلتس 6.0 أحد خيارات الإنجليزية للطلبة الدوليين.","IMU通常要求相关本科及CGPA 2.50。CGPA在2.00至低于2.50的申请者可接受个别评估。国际生英语证明可选择雅思6.0。"],
+    },
+    "Master of Science Public Health (ODL)": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/public-health-msc/",
+      duration: ["1 year full-time; 2–6 years part-time (IMU’s published degree duration)","سنة بدوام كامل أو سنتان إلى ست بدوام جزئي بحسب مدة الدرجة المنشورة","校方公布的学制为全日制1年、非全日制2至6年"],
+      mode: ["Open and distance learning (ODL)","تعلّم مفتوح وعن بُعد","开放与远程学习（ODL）"],
+      intake: ["March, September and December (published for part-time ODL)","مارس وسبتمبر وديسمبر للتعلّم عن بُعد بدوام جزئي بحسب الجامعة","校方公布的非全日制远程班为3月、9月和12月入学"],
+      curriculum: ["The MSc covers epidemiology, occupational and environmental health, and health service management. The required research project accounts for nine of the minimum 40 credits. Confirm the timetable and any in-person requirements with IMU before applying.","تتناول الدرجة علم الوبائيات والصحة المهنية والبيئية وإدارة الخدمات الصحية. ويشكّل المشروع البحثي الإلزامي تسع وحدات من الحد الأدنى البالغ 40 وحدة. قبل التقديم، تحقّق من الجدول وأي متطلبات للحضور مع الجامعة.","课程涵盖流行病学、职业与环境卫生及医疗服务管理。必修研究项目占最低40学分中的9学分。申请前请向校方确认课表及是否须到校。"],
+      entry: ["IMU normally requires a relevant bachelor’s degree with CGPA 2.50. It may assess applicants from 2.00 to below 2.50 individually. IELTS 6.0 is one listed international English route.","تطلب IMU عادةً بكالوريوس ذا صلة بمعدل 2.50. وقد تقيّم الطلبات ذات المعدل من 2.00 إلى أقل من 2.50 حالةً بحالة. آيلتس 6.0 أحد خيارات الإنجليزية للطلبة الدوليين.","IMU通常要求相关本科及CGPA 2.50。CGPA在2.00至低于2.50的申请者可接受个别评估。国际生英语证明可选择雅思6.0。"],
+    },
+    "Master of Science Analytical & Pharmaceutical Chemistry (Conventional)": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/analytical-and-pharmaceutical-chemistry-msc/",
+      duration: ["1 year full-time; 2–6 years part-time (IMU’s published degree duration)","سنة بدوام كامل أو سنتان إلى ست بدوام جزئي بحسب مدة الدرجة المنشورة","校方公布的学制为全日制1年、非全日制2至6年"],
+      mode: ["Conventional; campus-based teaching","دراسة تقليدية في الحرم الجامعي","常规校内授课"],
+      intake: ["March, September and November","مارس وسبتمبر ونوفمبر","3月、9月和11月"],
+      curriculum: ["IMU combines qualitative and quantitative analysis coursework with pharmaceutical chemistry and two research modules. Research accounts for 22 of the 43 required credits. This listing is for the campus route, rather than distance learning.","تجمع الدراسة بين مقررات التحليل النوعي والكمي والكيمياء الصيدلانية ومقررين بحثيين. ويشكّل البحث 22 من أصل 43 وحدة مطلوبة. هذا المسار للدراسة في الحرم وليس للتعلّم عن بُعد.","课程结合定性与定量分析、药物化学及两门研究模块。研究占毕业所需43学分中的22学分。本条目为校内学习路径，并非远程班。"],
+    },
+    "Master of Science Analytical & Pharmaceutical Chemistry (ODL)": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/analytical-and-pharmaceutical-chemistry-msc/",
+      duration: ["1 year full-time; 2–6 years part-time (IMU’s published degree duration)","سنة بدوام كامل أو سنتان إلى ست بدوام جزئي بحسب مدة الدرجة المنشورة","校方公布的学制为全日制1年、非全日制2至6年"],
+      mode: ["Open and distance learning (ODL)","تعلّم مفتوح وعن بُعد","开放与远程学习（ODL）"],
+      intake: ["March, September and November","مارس وسبتمبر ونوفمبر","3月、9月和11月"],
+      curriculum: ["IMU combines qualitative and quantitative analysis coursework with pharmaceutical chemistry and two research modules. Research accounts for 22 of the 43 required credits. Confirm the timetable and any in-person requirements with IMU before applying.","تجمع الدراسة بين مقررات التحليل النوعي والكمي والكيمياء الصيدلانية ومقررين بحثيين. ويشكّل البحث 22 من أصل 43 وحدة مطلوبة. قبل التقديم، تحقّق من الجدول وأي متطلبات للحضور مع الجامعة.","课程结合定性与定量分析、药物化学及两门研究模块。研究占毕业所需43学分中的22学分。申请前请向校方确认课表及是否须到校。"],
+    },
+    "Master of Science Molecular Medicine (Conventional)": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/molecular-medicine-msc/",
+      duration: ["1 year full-time; 2–6 years part-time (IMU’s published degree duration)","سنة بدوام كامل أو سنتان إلى ست بدوام جزئي بحسب مدة الدرجة المنشورة","校方公布的学制为全日制1年、非全日制2至6年"],
+      mode: ["Conventional; campus-based teaching","دراسة تقليدية في الحرم الجامعي","常规校内授课"],
+      intake: ["March and September","مارس وسبتمبر","3月和9月"],
+      curriculum: ["IMU’s MSc combines modules on the molecular basis of disease with an individual research project. The university assesses the research through a dissertation, presentations and an oral examination. This listing is for the campus route, rather than distance learning.","يجمع الماجستير بين مقررات الأساس الجزيئي للأمراض ومشروع بحثي فردي. وتقيّم الجامعة البحث برسالة وعروض ومناقشة شفوية. هذا المسار للدراسة في الحرم وليس للتعلّم عن بُعد.","硕士课程结合疾病分子基础模块和个人研究项目。校方通过论文、报告和口试评估研究成果。本条目为校内学习路径，并非远程班。"],
+    },
+    "Master of Science Molecular Medicine (ODL)": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/molecular-medicine-msc/",
+      duration: ["1 year full-time; 2–6 years part-time (IMU’s published degree duration)","سنة بدوام كامل أو سنتان إلى ست بدوام جزئي بحسب مدة الدرجة المنشورة","校方公布的学制为全日制1年、非全日制2至6年"],
+      mode: ["Open and distance learning (ODL)","تعلّم مفتوح وعن بُعد","开放与远程学习（ODL）"],
+      intake: ["March and September","مارس وسبتمبر","3月和9月"],
+      curriculum: ["IMU’s MSc combines modules on the molecular basis of disease with an individual research project. The university assesses the research through a dissertation, presentations and an oral examination. Confirm the timetable and any in-person requirements with IMU before applying.","يجمع الماجستير بين مقررات الأساس الجزيئي للأمراض ومشروع بحثي فردي. وتقيّم الجامعة البحث برسالة وعروض ومناقشة شفوية. قبل التقديم، تحقّق من الجدول وأي متطلبات للحضور مع الجامعة.","硕士课程结合疾病分子基础模块和个人研究项目。校方通过论文、报告和口试评估研究成果。申请前请向校方确认课表及是否须到校。"],
+    },
+    "Master of Counselling": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/counselling-master/",
+      duration: ["2–5 years full-time; 4–8 years part-time","سنتان إلى خمس بدوام كامل، أو أربع إلى ثماني سنوات بدوام جزئي","全日制2至5年，非全日制4至8年"],
+      mode: ["Conventional; campus-based teaching","دراسة تقليدية في الحرم الجامعي","常规校内授课"],
+      intake: ["September","سبتمبر","9月"],
+      curriculum: ["Training includes a counselling practicum, an internship and a research project. Electives may cover family counselling, crisis and grief, or expressive arts therapy.","يشمل التدريب ممارسةً ميدانية في الإرشاد وتدريباً عملياً ومشروعاً بحثياً. وقد تتاح مقررات في الإرشاد الأسري أو الأزمات والحزن أو العلاج بالفنون التعبيرية.","课程包含辅导实务、实习和研究项目。选修方向可能包括家庭辅导、危机与哀伤辅导或表达性艺术治疗。"],
+      entry: ["IMU lists a bachelor’s degree with CGPA 2.75 or equivalent. It may consider 2.00–2.74 after internal assessment. Shortlisted candidates must pass an interview.","تشترط الجامعة بكالوريوس بمعدل 2.75 أو ما يعادله، وقد تنظر في معدلات 2.00 إلى 2.74 بعد تقييم داخلي. وعلى المرشحين في القائمة المختصرة اجتياز مقابلة.","IMU要求本科CGPA 2.75或同等资格；2.00至2.74可经校内评估。进入候选名单的申请者须通过面试。"],
+    },
+    "Master of Pharmacy Practice": {
+      sourceUrl: "https://imu.edu.my/academics/postgraduates/pharmacy-practice-master/",
+      duration: ["1 year full-time; confirm the part-time limit with IMU","سنة بدوام كامل؛ تحقّق من الحد الأقصى للدوام الجزئي مع الجامعة","全日制1年；非全日制最长修读期限请向校方确认"],
+      intake: ["March and September","مارس وسبتمبر","3月和9月"],
+      curriculum: ["This postgraduate degree is for pharmacy graduates. IMU offers four streams: clinical pharmacy, social and administrative pharmacy, pharmacy management, and clinical research. Each combines taught modules and a research project.","تستهدف هذه الدرجة خريجي الصيدلة. تقدّم IMU أربعة مسارات: الصيدلة السريرية، والصيدلة الاجتماعية والإدارية، وإدارة الصيدلة، والبحوث السريرية. ويجمع كل مسار بين مقررات ومشروع بحثي.","此研究生课程面向药学毕业生。IMU提供临床药学、社会与管理药学、药学管理及临床研究四个方向，均包含授课模块和研究项目。"],
+    },
     "Bachelor of Science (Hons) in Biomedical Science": {
       sourceUrl: "https://imu.edu.my/academics/undergraduate/biomedical-science/",
       duration: ["3 years (IMU award)","ثلاث سنوات لدرجة IMU","3年（IMU本校学位）"],
