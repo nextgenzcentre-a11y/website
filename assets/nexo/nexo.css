@@ -24,3 +24,4 @@ body:has(#public-mobile-menu, #navbar [aria-expanded="true"], [role="dialog"][ar
   opacity:0;
 }
 .nexo-mascot[hidden], .nexo-switch[hidden] {display:none!important}
+body:has([data-site-header] details[open]) #public-nexo-mascot {visibility:hidden;opacity:0}
