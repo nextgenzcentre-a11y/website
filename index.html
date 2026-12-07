@@ -2287,7 +2287,8 @@ const LANGUAGES: LanguageOption[] = [
 ];
 const LanguageSelector: React.FC = () => {
 const [isOpen, setIsOpen] = useState(false);
-const [currentLang, setCurrentLang] = useState<LanguageOption>(LANGUAGES[0]);
+const siteEdition = NG_PUBLIC_HOME ? document.documentElement.lang.split('-')[0] : 'en';
+const [currentLang, setCurrentLang] = useState<LanguageOption>(() => LANGUAGES.find(l=>l.code.split('-')[0]===siteEdition) || LANGUAGES[0]);
 const dropdownRef = useRef<HTMLDivElement>(null);
 // Close dropdown on click outside
 useEffect(() => {
@@ -2311,6 +2312,7 @@ console.warn('Google Translate mount trigger:', err);
 }, []);
 // Detect current language from google cookie on load
 useEffect(() => {
+if (NG_PUBLIC_HOME && siteEdition !== 'en') return;
 const cookies = document.cookie.split(';');
 const googCookie = cookies.find((c) => c.trim().startsWith('googtrans='));
 if (googCookie) {
@@ -2331,8 +2333,15 @@ document.documentElement.setAttribute('dir', 'rtl');
 const changeLanguage = (lang: LanguageOption) => {
 const edition = lang.code.split('-')[0];
 try { localStorage.setItem("nextgenz-language", edition); } catch {}
-if (NG_PUBLIC_HOME && ['ar','zh','fr','ms'].includes(edition)) {
-  window.location.assign('/' + edition + '/');
+if (NG_PUBLIC_HOME && ['en','ar','zh','fr','ms'].includes(edition)) {
+  if (edition === 'en') {
+    document.cookie = "googtrans=; Max-Age=0; path=/;";
+    document.cookie = "googtrans=; Max-Age=0; path=/; domain=" + location.hostname;
+  }
+  const section = /^#(?:universities|services|process|faq|contact|articles|student-life)$/.test(location.hash) ? location.hash : '';
+  const destination = (edition === 'en' ? '/' : '/' + edition + '/') + section;
+  if (destination !== location.pathname + location.hash) window.location.assign(destination);
+  else setIsOpen(false);
   return;
 }
 setCurrentLang(lang);
@@ -2359,6 +2368,7 @@ document.cookie = `googtrans=/auto/${lang.code}; path=/; domain=${domain}`;
 document.cookie = `googtrans=/en/${lang.code}; path=/; domain=${domain}`;
 }
 }
+if (NG_PUBLIC_HOME && siteEdition !== 'en') { window.location.assign('/'); return; }
 // Attempt to trigger select element directly if loaded
 const triggerTranslate = () => {
 const selectElem = document.querySelector('.goog-te-combo') as HTMLSelectElement;
@@ -2387,7 +2397,7 @@ className="bg-[#0A1633] hover:bg-[#1a2f50] text-white border border-[#C5A059]/60
 aria-expanded={isOpen} aria-label="Select Language"
 >
 <span className="text-sm">{currentLang.flag}</span>
-<span className="hidden sm:inline-block font-semibold">{currentLang.name}</span>
+<span className="hidden sm:inline-block font-semibold">{currentLang.nativeName}</span>
 <i className={`fa-solid fa-chevron-down text-[10px] text-[#C5A059] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}></i>
 </button>
 {isOpen && (
