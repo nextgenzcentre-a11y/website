@@ -18,7 +18,47 @@ const ukmHealthEntry = [
 ];
 const ukmHealthIntake = ['September (listed by UKM)', 'سبتمبر بحسب الجامعة', '9月（校方公布）'];
 
+const klustCivilIntake = ['March, June/July and September/October', 'مارس، يونيو/يوليو، وسبتمبر/أكتوبر', '3月、6月/7月和9月/10月'];
+
 module.exports = {
+  IUKL: {
+    'Diploma in Civil Engineering': {
+      sourceUrl: 'https://klust.edu.my/programme/diploma-in-civil-engineering/',
+      overview: ['KLUST, formerly IUKL, offers this 98-credit diploma for students who want practical civil engineering training after secondary school. It can also be a route to further study; check credit transfer separately.', 'تقدم جامعة KLUST، المعروفة سابقاً باسم IUKL، هذا الدبلوم من 98 ساعة معتمدة للتدريب العملي في الهندسة المدنية بعد الثانوية. ويمكن متابعة الدراسة بعده، مع التحقق من معادلة الساعات بشكل منفصل.', 'KLUST（原IUKL）的土木工程文凭为98学分，适合中学毕业后希望接受实务训练的学生，也可作为升学途径；学分转换须另行确认。'],
+      duration: ['2.5 years', 'سنتان ونصف', '2.5年'],
+      mode: fullTime,
+      intake: klustCivilIntake,
+      curriculum: ['Surveying and engineering drawing lead into soil, concrete and structures labs. The study plan includes industrial training and a final project.', 'تلي المساحة والرسم الهندسي مختبرات التربة والخرسانة والمنشآت. وتشمل الخطة تدريباً صناعياً ومشروعاً نهائياً.', '课程从测量与工程制图开始，随后学习土力、混凝土及结构实验，并包含行业实习和毕业项目。'],
+      entry: ['For O-level applicants, KLUST lists three C grades including Mathematics and a science, technical or vocational subject, plus a pass in English. IELTS 5.0 is one listed way to meet the English-language requirement.', 'تدرج KLUST لحملة O-Level ثلاث درجات C تشمل الرياضيات ومادة علمية أو تقنية أو مهنية، مع النجاح في الإنجليزية. وآيلتس 5.0 أحد الخيارات المدرجة لإثبات إجادة الإنجليزية.', 'KLUST列明O-Level须取得三个C，其中包括数学及一门科学、技术或职业科目，且英语及格。雅思5.0是校方列出的英语语言证明选项之一。'],
+    },
+    'Bachelor of Civil Engineering with Honours': {
+      sourceUrl: 'https://klust.edu.my/programme/bachelor-of-civil-engineering-hons/',
+      overview: ['KLUST, formerly IUKL, offers this 140-credit honours degree for students who want to design and analyse infrastructure. Unlike the diploma, the degree includes final-year infrastructure and high-rise design projects.', 'تقدم جامعة KLUST، المعروفة سابقاً باسم IUKL، هذه الدرجة مع مرتبة الشرف من 140 ساعة معتمدة للراغبين في تصميم البنية التحتية وتحليلها. وبخلاف الدبلوم، تشمل السنة الأخيرة مشاريع لتصميم البنية التحتية والمباني الشاهقة.', 'KLUST（原IUKL）的土木工程荣誉学士为140学分，面向希望学习基础设施设计与分析的学生。与文凭课程不同，学位最后一年包括基础设施与高层建筑设计项目。'],
+      duration: ['4 years', 'أربع سنوات', '4年'],
+      mode: fullTime,
+      intake: klustCivilIntake,
+      curriculum: ['After surveying and materials, the degree progresses into structural design, soil and water engineering. KLUST lists industrial training in year three and a two-part thesis in year four.', 'بعد دراسة المساحة والمواد، ينتقل الطالب إلى التصميم الإنشائي وهندسة التربة والمياه. وتدرج KLUST التدريب الصناعي في السنة الثالثة وأطروحة من جزأين في السنة الرابعة.', '学生先学习测量与材料，再进入结构设计、岩土与水工程。校方列明第三年安排行业实习，第四年完成分两阶段的论文。'],
+      entry: ['KLUST lists two A-level passes at grade D or higher, including Mathematics and either Physics or Chemistry. For a diploma or HND, it lists CGPA 2.00; IELTS 5.0 is one published English option.', 'تذكر KLUST النجاح في مادتين من A-Level بدرجة D أو أعلى، تشمل الرياضيات والفيزياء أو الكيمياء. وتذكر معدل 2.00 للدبلوم أو HND، وآيلتس 5.0 كأحد خيارات اللغة الإنجليزية.', 'KLUST列明A-Level须两科达到D或以上，包括数学及物理或化学。文凭或HND途径列出的CGPA为2.00，英语证明选项之一为雅思5.0。'],
+    },
+    'Master of Civil Engineering (By Research)': {
+      sourceUrl: 'https://klust.edu.my/programme/master-civil-engineering/',
+      overview: ['This is KLUST’s supervised research master’s in civil engineering, not a taught civil engineering degree. Water resources is one possible research area, alongside structures, geotechnics, transport and environmental engineering.', 'هذا ماجستير بحثي في الهندسة المدنية تحت الإشراف في جامعة KLUST، وليس ماجستيراً بنظام المقررات. وتعد الموارد المائية أحد مجالات البحث إلى جانب المنشآت والجيوتكنيك والنقل والهندسة البيئية.', '这是KLUST的导师指导型土木工程研究硕士，并非授课型。水资源是研究方向之一，其他方向包括结构、岩土、交通和环境工程。'],
+      duration: ['2–4 years full-time', 'سنتان إلى أربع سنوات بدوام كامل', '全日制2至4年'],
+      mode: ['By research (Structure A)', 'بحثي (المسار A)', '研究型（Structure A）'],
+      intake: klustCivilIntake,
+      curriculum: ['Students work with an appointed supervisor, attend seminars and defend a research proposal. Progress reports and a final thesis defence are part of the published route.', 'يعمل الطالب مع مشرف معيّن ويحضر ندوات ويناقش مقترح البحث. ويتضمن المسار المنشور تقارير تقدم ومناقشة نهائية للأطروحة.', '学生在指定导师指导下开展研究，参加研讨并进行开题答辩。校方公布的培养环节还包括进度报告和最终论文答辩。'],
+      entry: ['KLUST lists a relevant bachelor’s degree with CGPA 2.75. It describes internal assessment for 2.50 to below 2.75; the 2.00 to below 2.50 route also requires at least five years’ relevant experience. IELTS 5.0 is one English option.', 'تذكر KLUST درجة بكالوريوس ذات صلة بمعدل 2.75. ويخضع معدل 2.50 إلى أقل من 2.75 لتقييم داخلي، فيما يتطلب مسار 2.00 إلى أقل من 2.50 خمس سنوات على الأقل من الخبرة ذات الصلة أيضاً. وآيلتس 5.0 أحد خيارات اللغة.', 'KLUST列出的相关本科CGPA门槛为2.75。2.50至低于2.75须参加校内评估；2.00至低于2.50还须至少五年相关经验。雅思5.0是英语选项之一。'],
+    },
+    'Doctor of Philosophy in Civil Engineering': {
+      sourceUrl: 'https://klust.edu.my/programme/doctor-philosophy-civil-engineering/',
+      overview: ['KLUST’s civil engineering doctorate is a supervised research route. Applicants can plan a specialist project in areas such as pavement, structural design or water and wastewater engineering.', 'دكتوراه الهندسة المدنية في KLUST مسار بحثي تحت الإشراف. ويمكن للمتقدمين التخطيط لمشروع متخصص في مجالات مثل رصف الطرق أو التصميم الإنشائي أو هندسة المياه والصرف الصحي.', 'KLUST土木工程博士采用导师指导的研究模式，可围绕路面工程、结构设计或给排水工程等方向开展专题研究。'],
+      duration: ['3–6 years full-time; 4–6 years part-time', 'ثلاث إلى ست سنوات بدوام كامل؛ أربع إلى ست بدوام جزئي', '全日制3至6年；非全日制4至6年'],
+      mode: ['Supervised research', 'بحث تحت الإشراف', '导师指导研究'],
+      intake: klustCivilIntake,
+      curriculum: ['Alongside the proposal and final thesis defences, KLUST lists a research dissemination requirement: publish a paper in an international journal or present at a conference.', 'إلى جانب مناقشة المقترح والأطروحة النهائية، تذكر KLUST شرطاً لنشر البحث: نشر ورقة في مجلة دولية أو تقديمها في مؤتمر.', '除开题与最终论文答辩外，校方还列出成果传播要求：在国际期刊发表论文，或在会议上作报告。'],
+      entry: ['KLUST lists a relevant master’s degree or recognised equivalent; prerequisite courses may apply to applicants without a relevant background. IELTS 5.0 is one published English option.', 'تذكر KLUST درجة ماجستير ذات صلة أو ما يعادلها من مؤهل معترف به، وقد تفرض مقررات تمهيدية على من ليست لديهم خلفية ذات صلة. وآيلتس 5.0 أحد الخيارات المنشورة لإثبات اللغة.', 'KLUST列出相关硕士学位或获认可的同等学历；缺乏相关背景的申请者可能须修先修课程。雅思5.0是校方公布的英语选项之一。'],
+    },
+  },
   IMU: {
     "Master of Science Public Health (Conventional)": {
       sourceUrl: "https://imu.edu.my/academics/postgraduates/public-health-msc/",
