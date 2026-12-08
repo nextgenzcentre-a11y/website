@@ -49,6 +49,15 @@ ${e.basis.curriculum!=='official'||e.basis.entry!=='official'?'<p class="nz-fee-
 <details id="university-sources"><summary id="${official.length?'course-sources':'verified-facts-heading'}">${l[10]}</summary>${realDetails}</details></section>
 <section class="nz-course-block"><h2>${l[9]}</h2><nav class="nz-card-links">${links.map(([href,v])=>makeLink(href,translateText(v.name,lang))).join('')}${makeLink(uni,l[16])}</nav></section>${cta}${editions}</div></article>`;
   main.html(content);
+  // Search-intent may have copied the finder intake into the English snippet.
+  // Do not leave a conflicting date when the course has a reviewed source.
+  if (lang==='en' && e.intake && e.intake!==oldIntake) {
+    const oldSnippet='Intake reference: '+oldIntake.trim()+'. ';
+    $('meta[name="description"],meta[property="og:description"]').each((_,el)=>{
+      const tag=$(el), desc=tag.attr('content');
+      if (desc?.includes(oldSnippet)) tag.attr('content',desc.replace(oldSnippet,''));
+    });
+  }
   if(lang!=='en'){
     // The award name is in the selected language in the visible H1 and all social/search metadata.
     const headline=title+' | '+institution;
