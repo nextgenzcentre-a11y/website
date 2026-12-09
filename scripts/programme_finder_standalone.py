@@ -84,7 +84,8 @@ JS = r"""
     titleLink.href=p.d;
     title.append(titleLink);
     const fee=el('div','ng-find-fee');
-    fee.append(el('strong','',p.f),el('span','', 'Tuition reference · confirm fees for your intake'));
+    if(p.historical)fee.append(el('strong','','Historical listing'));
+    else fee.append(el('strong','',p.f),el('span','', 'Tuition reference · confirm fees for your intake'));
     const actions=el('div','ng-find-card-actions');
     const detail=el('a','','View programme details');
     detail.href=p.d;
@@ -94,7 +95,8 @@ JS = r"""
     consult.target='_blank';consult.rel='noopener noreferrer';
     const apply=el('a','','Apply Now');
     apply.href='/?programme='+encodeURIComponent(context)+'#/registerasstudent';
-    actions.append(detail,consult,apply);
+    actions.append(detail);
+    if(!p.historical)actions.append(consult,apply);
     card.append(universityRow,badge,title,fee,actions);
     if(/[(/,]/.test(p.n))card.append(el('p','ng-find-notice','Check the exact course title and specialisation before applying.'));
     return card;

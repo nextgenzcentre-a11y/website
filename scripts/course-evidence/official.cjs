@@ -22,6 +22,24 @@ const klustCivilIntake = ['March, June/July and September/October', 'مارس، 
 
 module.exports = {
   IUKL: {
+    'Master in Electronics Engineering (By Research)': {
+      sourceUrl: 'https://klust.edu.my/programme/master-electronics-engineering/',
+      overview: ['This KLUST master’s is a research degree. Compare potential projects in electronics communications, microelectronics or industrial robotics before choosing a supervisor.', 'هذا الماجستير في KLUST درجة بحثية. قارن مشاريع بحوث اتصالات الإلكترونيات والإلكترونيات الدقيقة والروبوتات الصناعية قبل اختيار المشرف.', '这是KLUST的研究型硕士。选择导师前，可比较电子通信、微电子与工业机器人方向的研究课题。'],
+      duration: ['2–4 years full-time', 'سنتان إلى أربع سنوات بدوام كامل', '全日制2至4年'],
+      mode: ['By research', 'بحثي', '研究型'],
+      intake: klustCivilIntake,
+      curriculum: ['Research methods and postgraduate English support the thesis work. Students must pass a proposal defence before proceeding to data collection and analysis, then complete a dissertation and oral examination.', 'تدعم مقررات مناهج البحث والإنجليزية للدراسات العليا إعداد الأطروحة. يجب اجتياز مناقشة المقترح قبل جمع البيانات وتحليلها، ثم إتمام الأطروحة والامتحان الشفهي.', '研究方法和研究生英语为论文研究打基础。学生通过开题答辩后开展数据收集与分析，最后提交论文并参加口试。'],
+      entry: ['KLUST lists a related bachelor’s degree with CGPA 2.75. Applicants with 2.50 to below 2.75 may be assessed internally; those with 2.00 to below 2.50 also need at least five years’ relevant experience. IELTS 5.0 is one listed English option.', 'تشترط KLUST بكالوريوس ذا صلة بمعدل 2.75. وقد يخضع أصحاب معدل 2.50 إلى أقل من 2.75 لتقييم داخلي. ويحتاج أصحاب معدل 2.00 إلى أقل من 2.50 أيضاً إلى خبرة ذات صلة لا تقل عن خمس سنوات. وآيلتس 5.0 أحد خيارات إثبات الإنجليزية.', 'KLUST列出的相关本科CGPA门槛为2.75。2.50至低于2.75可经校内评估；2.00至低于2.50还须具备至少五年相关经验。雅思5.0是校方列出的英语选项之一。'],
+    },
+    'Bachelor of Mechanical Engineering with Honours': {
+      sourceUrl: 'https://klust.edu.my/programme/bachelor-of-mechanical-engineering-hons/',
+      overview: ['This 135-credit KLUST degree moves from engineering drawing and materials to designing and testing mechanical systems.', 'ينتقل هذا البرنامج في KLUST، المؤلف من 135 ساعة معتمدة، من الرسم الهندسي والمواد إلى تصميم الأنظمة الميكانيكية واختبارها.', 'KLUST的机械工程荣誉学士共135学分，从工程制图与材料基础进阶到机械系统设计与测试。'],
+      duration: ['4 years', 'أربع سنوات', '4年'],
+      mode: fullTime,
+      intake: klustCivilIntake,
+      curriculum: ['Students study fluid mechanics and thermodynamics before taking manufacturing and control engineering. The published plan puts industrial training in year three and system design and a two-part thesis project in year four.', 'يدرس الطلاب ميكانيكا الموائع والديناميكا الحرارية قبل التصنيع وهندسة التحكم. وتضع الخطة المنشورة التدريب الصناعي في السنة الثالثة، وتصميم الأنظمة ومشروع الأطروحة من جزأين في السنة الرابعة.', '学生先学习流体力学和热力学，再修读制造工艺与控制工程。公开培养方案在第三年安排行业实习，第四年安排系统设计和两阶段毕业论文项目。'],
+      entry: ['For A-level applicants, KLUST specifies two D grades or higher, in Mathematics and either Physics or Chemistry. The IB route lists at least 26 points with at least 4 in Mathematics and Physics or Chemistry. IELTS 5.0 is one listed English option.', 'تحدد KLUST لحملة A-Level درجتي D أو أعلى في الرياضيات والفيزياء أو الكيمياء. ويتطلب مسار البكالوريا الدولية 26 نقطة على الأقل ودرجة 4 على الأقل في الرياضيات والفيزياء أو الكيمياء. وآيلتس 5.0 أحد خيارات الإنجليزية.', 'KLUST列明A-Level须在数学及物理或化学取得两科D或以上。IB要求总分至少26分，数学及物理或化学至少4分。校方列出的英语选项之一是雅思5.0。'],
+    },
     'Diploma in Civil Engineering': {
       sourceUrl: 'https://klust.edu.my/programme/diploma-in-civil-engineering/',
       overview: ['KLUST, formerly IUKL, offers this 98-credit diploma for students who want practical civil engineering training after secondary school. It can also be a route to further study; check credit transfer separately.', 'تقدم جامعة KLUST، المعروفة سابقاً باسم IUKL، هذا الدبلوم من 98 ساعة معتمدة للتدريب العملي في الهندسة المدنية بعد الثانوية. ويمكن متابعة الدراسة بعده، مع التحقق من معادلة الساعات بشكل منفصل.', 'KLUST（原IUKL）的土木工程文凭为98学分，适合中学毕业后希望接受实务训练的学生，也可作为升学途径；学分转换须另行确认。'],
