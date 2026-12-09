@@ -19,7 +19,7 @@ function links(items) {
 }
 function header(lang,alternates){return require('./public-header.cjs').get(lang,alternates);}
 const footerStyles='<link rel="stylesheet" href="/programmes/site-assets/site-footer.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">';
-const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261209-english-options"><link rel="stylesheet" href="/assets/nextgenz-shared-header.css?v=1">';
+const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261209-english-options"><link rel="stylesheet" href="/assets/nextgenz-shared-header.css?v=2">';
 function samePageLanguages($) {
  const list={};
  $('head link[hreflang]').each((_,n)=>{const lang=($(n).attr('hreflang')||'').split('-')[0].toLowerCase(); if(!languageNames[lang])return; const dest=new URL($(n).attr('href'),origin);if(dest.origin===origin) list[lang]=dest.pathname;});

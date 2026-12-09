@@ -85,3 +85,7 @@
 .stay-collection .collection-intro .actions .btn{border-radius:.75rem}
 .stay-collection .collection-hero .collection-photos{background:transparent;box-shadow:none;min-width:0}
 @media(max-width:850px){.stay-collection .collection-hero .collection-grid{grid-template-columns:minmax(0,1fr)}.stay-collection .collection-intro h1{font-size:clamp(2.25rem,8vw,3.5rem)}.stay-collection .collection-intro .intro{max-width:46ch}}
+
+.stay-collection{font-family:var(--nz-font,Montserrat,Arial,sans-serif)}
+.stay-collection .section :is(h2,h3){font-family:inherit;font-weight:800;letter-spacing:-.035em;line-height:1.14}
+.stay-collection .section h2{font-size:clamp(1.65rem,3vw,2.65rem)}

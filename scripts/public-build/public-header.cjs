@@ -54,7 +54,29 @@ async function generate(html,source){
  sheet.walkAtRules(rule=>{if(!rule.nodes?.length||rule.name==='font-face'||/keyframes$/.test(rule.name))rule.remove();});
  const base=`#${prefix}{position:sticky;top:0;z-index:70;font-family:var(--nz-font,NextGenz,Montserrat,Arial,sans-serif);line-height:1.5}#${prefix},#${prefix} *{box-sizing:border-box;border-style:solid;border-width:0}#${prefix} a{text-decoration:none}#${prefix} .ng-brand img{display:block;max-width:100%}#${prefix} .ng-brand .font-heading{font-family:inherit!important}#${prefix} summary{list-style:none}#${prefix} summary::-webkit-details-marker{display:none}#${prefix} summary:not([open]){cursor:pointer}#${prefix} .ng-shared-mobile .ng-mobile-drawer{position:absolute;inset-inline:0;inset-block-start:100%;top:100%;background:#0a1633}#${prefix} .ng-shared-mobile-action{display:block;text-align:center}#${prefix} .ng-shared-language .ng-language-panel{inset-inline-end:0}#${prefix} .ng-shared-language [aria-current]{color:#E8C989;font-weight:800}#${prefix} .ng-shared-language>summary:focus-visible,#${prefix} .ng-shared-mobile>summary:focus-visible{outline:2px solid #E8C989;outline-offset:3px}`;
  const r=await postcss([tailwind({content:[{raw:Object.values(variants).join(''),extension:'html'}],important:'#'+prefix,corePlugins:{preflight:false}})]).process('@tailwind utilities;',{from:undefined});
- fs.writeFileSync(path.join(root,'assets/nextgenz-shared-header.css'),base+'\n'+r.css+'\n'+sheet.toString());
+ // The homepage CSS itself wins over Tailwind utilities on the homepage.
+ // Our scoped static utilities have stronger specificity: preserve the same
+ // desktop grid, widths and contrast explicitly against legacy page CSS.
+ const parity=`
+#${prefix} #navbar .ng-desktop-nav>a:not([href="/shop/"]){color:rgba(255,255,255,.8)!important}
+#${prefix} #navbar .ng-desktop-nav>a[href="/shop/"]{color:#C5A059!important}
+#${prefix} #navbar .ng-desktop-nav>a:hover{color:#C5A059!important}
+#${prefix} #navbar .ng-desktop-nav a,#${prefix} #navbar .ng-desktop-dropdown>summary{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#${prefix} #navbar .ng-desktop-dropdown>div>a{color:#F7EBD9!important}
+#${prefix} #navbar .ng-desktop-dropdown>div>a:is(:hover,:focus-visible){color:#0F1F38!important}
+@media(min-width:1024px){
+ #${prefix} #navbar .ng-nav-frame{max-width:96rem!important;padding-inline:clamp(1rem,2vw,2rem)!important}
+ #${prefix} #navbar .ng-nav-shell{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(15px,1.4vw,24px)!important}
+ #${prefix} #navbar .ng-desktop-nav{justify-content:center}
+ #${prefix} #navbar .ng-nav-actions{gap:clamp(10px,1vw,16px)!important}
+}
+@media(min-width:1024px) and (max-width:1199px){
+ #${prefix} #navbar .ng-nav-shell>.ng-brand>span{font-size:.875rem!important}
+ #${prefix} #navbar .ng-nav-actions :is(.ng-nav-program-btn,.ng-nav-cta){padding-inline:.65rem!important;min-height:44px}
+ #${prefix} #navbar .ng-nav-actions .ng-nav-language-current,#${prefix} #navbar .ng-nav-actions .ng-nav-cta>i{display:none!important}
+}
+`;
+ fs.writeFileSync(path.join(root,'assets/nextgenz-shared-header.css'),base+'\n'+r.css+'\n'+sheet.toString()+'\n'+parity);
 }
 function get(lang,alternates){
  const variants=require('../../programmes/site-assets/header-fragments.json'),$=load(variants[lang]||variants.en,null,false);
