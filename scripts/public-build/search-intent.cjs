@@ -68,18 +68,7 @@ edit(priority.law,s=>{
 for(const p of ['programmes/index.html','programmes/subjects/index.html','programmes/levels/bachelor.html','programmes/universities/um.html']){
  if(exists(p))edit(p,s=>addLink(s,priority.law,'Compare Bachelor of Law (LLB) programmes in Malaysia'),false);
 }
-// Target 2: retain the indexed camp guide and put the winter decision first.
-// Provider dates and ages are drawn from its existing, dated source section.
-edit(priority.camp,s=>{
- const title='Winter Camp Malaysia 2026–2027: English Camps in Kuala Lumpur';
- const desc='Compare winter English camps in Malaysia for children and teens: ACE and Sheffield dates, ages, duration, supervision and package costs. Summer camp advice included.';
- s=meta(s,title,desc);
- s=s.replace(/<h1>[^<]+<\/h1>/,()=>'<h1>'+esc(title)+'</h1>')
-    .replace(/<p class="intro">[^<]+<\/p>/,()=>'<p class="intro">Compare winter holiday English programmes in Kuala Lumpur, their advertised dates, age groups, supervision and the costs to confirm before booking. Summer camp guidance is included below.</p>');
- s=schema(s,d=>{if(d['@type']==='BlogPosting'){d.headline=title;d.description=desc;d.dateModified='2026-11-25';}});
- return insert(s,'<h2>Winter English camps in Kuala Lumpur:',section('Winter camp in Malaysia: December 2026 and early 2027',
-  '<p>Start with your child’s age and travel dates. The provider listings reviewed on 22 November below describe ACE’s December–February windows and Sheffield’s usual December–January season. Exact start dates, vacancies and prices must be confirmed with the provider.</p><p>Request a written package covering lessons, activities, accommodation (if needed), supervision, airport transfers and any additional costs. Do not assume these are included in the advertised tuition.</p>','winter-camp-malaysia'));
-});
+// The winter camp page owns its editorial copy and metadata in the source HTML.
 for(const p of ['guides/index.html','guides/english-courses-in-malaysia.html'])if(exists(p))edit(p,s=>addLink(s,priority.camp,'Winter Camp Malaysia 2026–2027: English camps, ages and dates'),false);
 // Target 3: exact Malay search terminology plus official faculty source.
 // Retain the original finder amount as an indicative reference.

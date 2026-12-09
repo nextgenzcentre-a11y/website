@@ -28,22 +28,7 @@ function insert($,id,selector,html,after=false){
  $('#'+id).remove();const el=$(selector).first();if(!el.length)throw Error('Missing SEO anchor: '+selector);if(after)el.after(html);else el.before(html);
 }
 function edit(url,fn){const $=load(url);fn($);if($('h1').length!==1||$('link[rel="canonical"]').attr('href')!==origin+url)throw Error('SEO H1/canonical validation: '+url);save(url,$);}
-edit(camp,$=>{
- const title='Winter Camp Malaysia 2026–2027 | Dates, Ages & Fees';
- const desc='Compare English winter camps in Malaysia for children aged 6–16, including Kuala Lumpur day camps and residential programmes, published prices, dates and booking guidance.';
- meta($,title,desc);$('h1').text('Winter Camp Malaysia 2026–2027: Compare Dates, Ages and Fees');
- $('p.intro').first().text('Compare winter English day camps in Kuala Lumpur and residential camps near Kuala Lumpur airport. NextGenz Centre helps families assess suitable dates, age requirements and full quotations.');
- $('script[type="application/ld+json"]').each((_,el)=>{try{const d=JSON.parse($(el).text());if(d['@type']==='BlogPosting'){d.headline=$('h1').text();d.description=desc;d.dateModified=date;$(el).text(JSON.stringify(d));}}catch(e){}});
- const html=section('ng-winter-compare','Winter camp packages: dates, prices and activities',
- '<p>Published provider offers checked 7 December 2026. Prices are per student in MYR, not confirmed NextGenz package prices or live seat availability.</p>'+
- table(['Camp / location','Age and dates','Duration / price','Activities and inclusions'],[
- ['<a href="https://www.acelanguagecentre.edu.my/courses/winter-camp">ACE English Winter Camp · Mont Kiara, Kuala Lumpur</a>','7–16; 2 Dec 2026–3 Jan 2027 or 3 Jan–28 Feb 2027','1 week from RM900; 2 weeks RM1,600; 3 weeks RM2,300; 4 weeks RM3,000 (calculated minimum incl. RM200 registration)','4 or 5 hours per weekday, English skills and certificate; Saturday tours, meals, transport and accommodation optional'],
- ['<a href="https://camps.stratford-education.com/holiday-program/summer-winter-holiday-camp/">Stratford Junior Holiday Camp · Kuala Lumpur</a>','6–14; 28 Dec 2026–26 Feb 2027','1 week RM1,650; 2 weeks RM2,400; 3 weeks RM3,150; 4 weeks RM3,900; up to 8 weeks RM6,900','Weekday 9:30 am–3:30 pm, English communication, games, materials and certificate; excursions and airport transfers separate. Under-13s need a guardian on excursions.'],
- ['<a href="https://camps.epsomcollege.edu.my/winter-camp">Epsom Discovery Camp · Bandar Enstek</a>','9–14; 10–22 Jan or 22 Jan–3 Feb 2027','12 nights: RM10,000 residential or RM9,100 day camp; 24 nights: RM20,000 residential or RM18,200 day camp','Morning English, afternoon sport and excursions; residential meals and supervised boarding. Flights, visas and insurance separate. Booking deadlines: 26 Dec or 7 Jan respectively.']
- ])+'<h3>Which winter camp fits your budget?</h3><p>For a four-week weekday English course, the ACE minimum tuition plus registration is RM3,000 before extras; Stratford publishes RM3,900 for 20 learning days. For supervised boarding, compare the Epsom residential rates. These options differ in age, lesson hours, accommodation and inclusions.</p><p><a class="button" href="https://wa.me/601167701210?text=Please%20send%20winter%20camp%20options%20and%20fees%20for%20my%20child">Check dates and request a winter camp quotation</a> · <a href="'+stays+'">Arrange family accommodation</a> · <a href="'+summer+'">Summer camp Malaysia 2027</a></p>');
- insert($,'ng-winter-compare','article h1',html,true);
-
-});
+// The winter route only presents NextGenz package options; do not inject third-party offers.
 edit(summer,$=>{
  const title='Summer Camp Malaysia 2027 | English Camps, Dates & Fees';
  meta($,title,'Compare summer camps in Malaysia for ages 6–16, including Kuala Lumpur English day programmes and July–August residential camps. View published dates, fees and activities.');
