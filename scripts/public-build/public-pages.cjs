@@ -58,6 +58,28 @@ for(const tag of homeSource('script[type="application/ld+json"]').toArray()){
 const oldLinks=new Map();
 homeSource('.ng-crawl-first main a[href]').each((_,n)=>{const url=homeSource(n).attr('href');if(url.startsWith('/') && !url.includes('?') && !oldLinks.has(url))oldLinks.set(url,homeSource(n).text().trim());});
 let sitemap=read(sitemapFile);
+// Editorial guide language editions. Wire the picker before rendering the shared
+// header, without changing the English body or sending users to unrelated pages.
+for(const name of ['english-courses-in-malaysia.html','summer-winter-camps-malaysia.html']){
+  const routes={en:'/guides/'+name,ar:'/guides/ar/'+name,'zh-Hans':'/guides/zh/'+name};
+  const defaultRoute=routes.en;
+  const cluster={...routes,'x-default':defaultRoute};
+  const headers=Object.entries(cluster).map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('');
+  const sitemapLinks=Object.entries(cluster).map(([lang,url])=>'<xhtml:link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'" />').join('');
+  if(!/xmlns:xhtml=/.test(sitemap))sitemap=sitemap.replace(/<urlset\b/,'<urlset xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+  for(const route of Object.values(routes)){
+    const file=fileFor(route), text=read(file);
+    const end=text.indexOf('</head>');
+    if(end<0||!text.slice(0,end).includes('rel="canonical" href="'+origin+route+'"'))throw Error('Unexpected guide canonical '+route);
+    write(file,text.slice(0,end).replace(/<link\b[^>]*\bhreflang=[^>]*>/gi,'')+headers+text.slice(end));
+    const loc='<loc>'+origin+route+'</loc>';
+    if(sitemap.includes(loc)){
+      sitemap=sitemap.replace(/<url>[\s\S]*?<\/url>/g,entry=>entry.includes(loc)?entry.replace(/<xhtml:link\b[^>]*\/>/g,'').replace('</url>',sitemapLinks+'</url>'):entry);
+    }else{
+      sitemap=sitemap.replace('</urlset>','<url>'+loc+sitemapLinks+'</url>\n</urlset>');
+    }
+  }
+}
 const sitemapPaths=new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
 for(const lang of allLangs){
   const p=homePath(lang);
