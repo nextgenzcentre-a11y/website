@@ -1,0 +1,10 @@
+.ng-english-intro,.ng-english-guide{background:#f0e3d2;color:#0f1f38;border-inline-start:4px solid #ad8846;padding:1rem 1.15rem;border-radius:.45rem;margin:1.2rem 0}
+.ng-english-intro{scroll-margin-top:6.5rem}
+.ng-english-intro :is(h2,p){color:#0f1f38;margin-block:.15rem .55rem}
+.ng-english-guide li{margin-block:.48rem}
+.catalog-list li:has(.ng-english-facts){height:auto;align-content:start;min-width:0}
+.ng-english-facts{grid-column:1/-1;flex-basis:100%;margin:.55rem 0 0;padding:.58rem 0 0;border-top:1px solid #a68950;line-height:1.44;color:#0f1f38}
+.ng-english-facts div+div{margin-top:.52rem}
+.ng-english-facts dt{font-size:.87rem;font-weight:800}
+.ng-english-facts dd{font-size:.9rem;margin:.12rem 0 0;overflow-wrap:anywhere}
+@media(max-width:480px){.ng-english-facts dd{font-size:.89rem}}
