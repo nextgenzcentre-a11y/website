@@ -1,0 +1,105 @@
+/* NextGenz public banner: same hierarchy and edge-to-edge frame, route-specific artwork. */
+body.nz-page main [data-ng-full-bleed] {
+  --ng-banner-ink: #0f1f38;
+  --ng-banner-paper: #f7ebd9;
+  --ng-banner-gold: #ebc772;
+  --ng-banner-direction: to right;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  min-height: clamp(28rem, 40vw, 40rem);
+  margin: 0;
+  padding: 0;
+  color: var(--ng-banner-paper);
+  background: var(--ng-banner-ink);
+  font-family: var(--nz-font, Montserrat, Arial, sans-serif);
+}
+html[dir=rtl] body.nz-page main [data-ng-full-bleed] { --ng-banner-direction: to left; }
+
+[data-ng-full-bleed] > .ng-fb-image { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+[data-ng-full-bleed] > .ng-fb-image img {
+  display: block; width: 100%; max-width: none; height: 100%; margin: 0; border-radius: 0;
+  object-fit: cover; object-position: 50% 43%;
+}
+[data-ng-full-bleed] > .ng-fb-image::after {
+  position: absolute; inset: 0; content: "";
+  background: linear-gradient(var(--ng-banner-direction), #0f1f38 0%, #0f1f38f5 20%, #0f1f38d9 37%, #0f1f386b 61%, #0f1f3810 100%);
+}
+[data-ng-full-bleed] > .ng-fb-frame {
+  display: grid; align-content: center; position: relative; width: min(100%, 94rem); min-width: 0;
+  box-sizing: border-box; margin: 0 auto; padding: clamp(2.4rem, 4.8vw, 5.4rem) clamp(1.25rem, 6vw, 6rem);
+}
+[data-ng-full-bleed] .ng-fb-copy { max-width: min(100%, 43rem); min-width: 0; display: flow-root; }
+body.nz-page main [data-ng-full-bleed] h1 {
+  color: var(--ng-banner-paper);
+  margin: .38em 0 .30em; max-width: 100%; width: auto; text-align: start;
+  font: 900 clamp(2.55rem, 4.1vw, 4.95rem)/1.06 var(--nz-font, Montserrat, Arial, sans-serif);
+  letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere;
+}
+body.nz-page main [data-ng-full-bleed] h1 :is(span,em) {
+  font: inherit; letter-spacing: inherit; color: var(--ng-banner-gold);
+  -webkit-text-fill-color: currentColor; background: none;
+}
+body.nz-page main [data-ng-full-bleed] .ng-fb-about-title .accent { display: inline-block; white-space: nowrap; }
+body.nz-page.nz-stays main [data-ng-full-bleed] .actions .btn:not(.outline) {
+  color: #0f1f38; background-color: var(--ng-banner-gold); border-color: var(--ng-banner-gold);
+}
+html:is(:lang(ar),:lang(zh)) body.nz-page main [data-ng-full-bleed] h1 {
+  line-height: 1.2; letter-spacing: normal; font-family: system-ui, sans-serif;
+}
+body.nz-page main [data-ng-full-bleed] .ng-fb-copy > p {
+  color: inherit; font-size: clamp(1rem, 1.45vw, 1.2rem); line-height: 1.58;
+  margin-block: 0 1rem; max-width: 55ch;
+}
+[data-ng-full-bleed] .ng-fb-copy > p :is(a.button, a.btn) { margin-block-end: .4rem; }
+body.nz-page main [data-ng-full-bleed] :is(.eyebrow,.ep-label,.ng-why-eyebrow,.nz-institution,.stay-eyebrow) {
+  color: var(--ng-banner-gold); border-color: currentColor; background: transparent;
+}
+body.nz-page main [data-ng-full-bleed] :is(.crumb,.nz-crumb,.ng-dir-jump,.collection-textlink) { color: var(--ng-banner-paper); }
+body.nz-page main [data-ng-full-bleed] :is(.crumb,.nz-crumb,.ng-dir-jump) a { color: inherit; }
+body.nz-page main [data-ng-full-bleed] :is(.nz-secondary,.ng-why-btn.outline,.outline,.button.secondary,.stay-btn.secondary) {
+  color: var(--ng-banner-paper); background-color: #0f1f38; border-color: var(--ng-banner-gold);
+}
+[data-ng-full-bleed] .ng-fb-caption {
+  position: absolute; inset-inline-end: 1rem; inset-block-end: .8rem;
+  color: var(--ng-banner-paper); background: #0f1f38ed; padding: .22rem .55rem;
+  font-size: .77rem; max-width: 42%; text-align: start;
+}
+.nz-course.ng-fb-course { width: 100%; max-width: none; padding: 0; }
+.ng-fb-course > .nz-course-body { box-sizing: border-box; max-width: 77rem; margin-inline: auto; padding: clamp(1.1rem,3vw,2.7rem) clamp(1rem,3vw,2.5rem); }
+body.nz-page main .collection-photos.ng-fb-featured {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(calc(100% - 2rem), 72rem);
+  box-sizing: border-box; min-height: 0; margin: clamp(1rem,3vw,2rem) auto;
+}
+body.nz-page main .ng-fb-featured .collection-shot { min-height: 0; aspect-ratio: 16 / 9; }
+
+@media (min-width: 761px) and (max-width: 1150px) {
+  [data-ng-full-bleed] .ng-fb-copy { max-width: min(72%, 39rem); }
+}
+@media (max-width: 760px) {
+  body.nz-page main [data-ng-full-bleed] { min-height: 0; }
+  [data-ng-full-bleed] > .ng-fb-image { position: relative; z-index: 0; height: clamp(10.5rem, 52vw, 21rem); }
+  [data-ng-full-bleed] > .ng-fb-image::after { background: linear-gradient(0deg,#0f1f38 0%,#0f1f3810 38%,transparent 65%); }
+  [data-ng-full-bleed] > .ng-fb-frame { padding: .3rem 1rem 1.65rem; }
+  body.nz-page main [data-ng-full-bleed] h1 { font-size: clamp(1.9rem, 7.7vw, 3.05rem); }
+  body.nz-page main [data-ng-full-bleed] .ng-fb-about-title { font-size: clamp(1.55rem, 7.3vw, 3.05rem); }
+  [data-ng-full-bleed] .ng-fb-caption { position: static; margin: .75rem 0 0; max-width: none; padding: 0; opacity: .88; }
+}
+@media (max-width: 425px) {
+  body.nz-page main .collection-photos.ng-fb-featured { grid-template-columns: 1fr; }
+}
+
+/* Editorial and university titles are often longer than marketing headlines. */
+body.nz-page main [data-ng-full-bleed="editorial"] h1,
+body.nz-page.nz-uni main [data-ng-full-bleed] h1 {
+  font-size: clamp(2rem, 3.65vw, 3.65rem);
+}
+@media (max-width: 760px) {
+  body.nz-page main [data-ng-full-bleed="editorial"] h1,
+  body.nz-page.nz-uni main [data-ng-full-bleed] h1 {
+    font-size: clamp(1.75rem, 6.7vw, 2.7rem);
+  }
+}

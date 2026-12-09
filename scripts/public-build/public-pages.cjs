@@ -1,6 +1,7 @@
 // Apply the shared public components after the catalogue, stays and portal/public split are built.
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
 const {root,origin,esc,header,headerStyles,navigationScript,footerStyles,publicStyles,samePageLanguages,media,homePath,stays:stayHub} = require('./public-theme.cjs');
+const { fullBleedHero } = require('./full-bleed-hero.cjs');
 const {homepage} = require('./public-home.cjs');
 const {sharedHome} = require('./shared-home-locales.cjs');
 const {coursePage} = require('./public-course.cjs');
@@ -112,7 +113,7 @@ for(const folder of ['programmes','guides','services','ar','zh','fr','ms']){
     if(f.endsWith('.html'))pages.add('/'+(folder+'/'+f).replace(/index\.html$/,''));
   }
 }
-const stats={documents:5,courses:0,universities:0,stays:0,other:0};
+const stats={documents:5,courses:0,universities:0,stays:0,other:0,fullBleed:0};
 const rootUrls=new Set(allLangs.map(homePath));
 for(const url of pages){
   if(rootUrls.has(url))continue;
@@ -185,6 +186,7 @@ for(const url of pages){
       $('head').append('<link rel="stylesheet" href="/assets/nextgenz-inner-hero.css?v=20261209-1">');
     }
   }
+  if(fullBleedHero($,main,url)) stats.fullBleed++;
   let output=$.html();
   if(catalogue && lang!=='en'){
     output=localizeHtml(output,lang);
