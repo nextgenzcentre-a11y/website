@@ -59,6 +59,81 @@
       "source": "/universities/",
       "destination": "/#universities",
       "permanent": true
+    },
+    {
+      "source": "/guides/summer-winter-camps-malaysia.html",
+      "destination": "/guides/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/summer-winter-camps-malaysia",
+      "destination": "/guides/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/summer-winter-camps-malaysia/",
+      "destination": "/guides/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/english-courses-in-malaysia.html",
+      "destination": "/guides/english-courses-in-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/english-summer-camp-malaysia.html",
+      "destination": "/guides/summer-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/english-summer-camp-malaysia",
+      "destination": "/guides/summer-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/english-summer-camp-malaysia/",
+      "destination": "/guides/summer-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ar/summer-winter-camps-malaysia.html",
+      "destination": "/guides/ar/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ar/summer-winter-camps-malaysia",
+      "destination": "/guides/ar/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ar/summer-winter-camps-malaysia/",
+      "destination": "/guides/ar/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ar/english-courses-in-malaysia.html",
+      "destination": "/guides/ar/english-courses-in-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/zh/summer-winter-camps-malaysia.html",
+      "destination": "/guides/zh/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/zh/summer-winter-camps-malaysia",
+      "destination": "/guides/zh/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/zh/summer-winter-camps-malaysia/",
+      "destination": "/guides/zh/winter-camp-malaysia/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/zh/english-courses-in-malaysia.html",
+      "destination": "/guides/zh/english-courses-in-malaysia/",
+      "permanent": true
     }
   ],
   "rewrites": [
