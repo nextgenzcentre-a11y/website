@@ -25,15 +25,16 @@ function header(lang, alternates) {
   ];
   const langItems=Object.entries(alternates).filter(([code])=>languageNames[code]).map(([code,href])=>
     `<a lang="${code==='zh'?'zh-Hans':code}" hreflang="${code==='zh'?'zh-Hans':code}" dir="${code==='ar'?'rtl':'ltr'}" href="${esc(href)}"${code===lang?' aria-current="page"':''}>${languageNames[code]}</a>`).join('');
+  const englishOptions=[['English courses in Malaysia','/guides/english-courses-in-malaysia.html'],['Winter Camp','/guides/summer-winter-camps-malaysia.html']];
   return `<header class="nz-header" data-site-header><div class="nz-nav-inner">
 <a class="nz-logo" href="${home}" aria-label="NextGenz Centre home"><img src="${crest}" alt="" width="42" height="42"><span dir="ltr">NEXTGENZ <b>CENTRE</b></span></a>
-<nav class="nz-primary" aria-label="Main navigation">${links([nav[0],nav[1],nav[2],nav[3],nav[4]])}</nav>
+<nav class="nz-primary" aria-label="Main navigation">${links([nav[0]])}<span class="nz-primary-secondary">${links([nav[1],nav[2]])}</span>${links([nav[3],nav[4]])}<details class="nz-english"><summary>English programmes</summary><div>${links(englishOptions)}</div></details></nav>
 <div class="nz-tools">${Object.keys(alternates).length>1?`<details class="nz-choose"><summary aria-label="Choose language"><span class="nz-lang-full">${languageNames[lang]}</span><span class="nz-lang-short" aria-hidden="true">${lang.toUpperCase()}</span><span aria-hidden="true">⌄</span></summary><div>${langItems}</div></details>`:''}
 <a class="nz-action nz-nav-apply" href="/registerasstudent">Apply Now</a>
-<details class="nz-menu"><summary aria-label="Open website menu"><i aria-hidden="true"></i><span>Menu</span></summary><nav aria-label="All navigation">${links(nav)}<a href="${cataloguePath('/programmes/',lang)}">Browse programmes</a><a href="https://wa.me/601167701210">Free Advisory</a><a href="/student">Student Login</a><a href="/agent">Agent Login</a></nav></details></div></div></header>`;
+<details class="nz-menu"><summary aria-label="Open website menu"><i aria-hidden="true"></i><span>Menu</span></summary><nav aria-label="All navigation">${links(nav)}${links(englishOptions)}<a href="${cataloguePath('/programmes/',lang)}">Browse programmes</a><a href="https://wa.me/601167701210">Free Advisory</a><a href="/student">Student Login</a><a href="/agent">Agent Login</a></nav></details></div></div></header>`;
 }
 const footerStyles='<link rel="stylesheet" href="/programmes/site-assets/site-footer.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">';
-const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261206-accessibility">';
+const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261209-camp-menu">';
 function samePageLanguages($) {
  const list={};
  $('head link[hreflang]').each((_,n)=>{const lang=($(n).attr('hreflang')||'').split('-')[0].toLowerCase(); if(!languageNames[lang])return; const dest=new URL($(n).attr('href'),origin);if(dest.origin===origin) list[lang]=dest.pathname;});
