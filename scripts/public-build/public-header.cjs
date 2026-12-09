@@ -36,7 +36,7 @@ function render(renderer,lang) {
   if(!href)throw Error('New mobile header control has no link');
   item.replaceWith(`<a class="${escape(item.attr('class'))} ng-shared-mobile-action" href="${href}">${escape(item.text().trim())}</a>`);
  });
- const offHome={'#home':homes[lang],'#agents':'/portal-app.html#agents','#portals':'/portal-app.html#portals','#articles':'/guides/'};
+ const offHome={'#home':homes[lang]};
  nav.find('a[href^="#"]').each((_,node)=>{const a=$(node),href=a.attr('href');a.attr('href',offHome[href]||homes[lang]+href);});
  $('[data-ng-language-slot]').replaceWith(language(lang,{}));
  return `<header id="${prefix}" class="ng-market" data-site-header>${$.html()}</header>`;

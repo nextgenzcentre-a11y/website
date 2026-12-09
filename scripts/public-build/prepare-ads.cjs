@@ -14,7 +14,7 @@ if (!bundle.includes('Reconnecting automatically') || /Could not (?:establish|ve
 if (!index.includes(meta) || /<script[^>]+src=["'][^"']*adsbygoogle\.js/i.test(index)) throw Error('Expected clean source document');
 const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '');
 if (documentHtml.length >= index.length || documentHtml.includes('id="app-source"')) throw Error('Could not strip duplicate app source from deployed HTML');
-const publicSections = '<script>(function(){if(location.search)return;var key=location.hash.slice(1).toLowerCase();if(["services","universities","process","accommodation","contact","student-life"].includes(key))location.replace("/#"+key);})();</script>';
+const publicSections = '<script>(function(){function returnToPublic(){if(location.search)return;var key=location.hash.slice(1).toLowerCase();if(key==="home"){location.replace("/");return;}if(["services","universities","process","accommodation","contact","student-life","portals","agents","articles"].includes(key))location.replace("/#"+key);}returnToPublic();window.addEventListener("hashchange",returnToPublic);})();</script>';
 const privateDoc = documentHtml.replace(meta,'').replace('<head>','<head>'+publicSections).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');
 if (!privateDoc.includes('content="noindex,nofollow"')) throw Error('Missing portal robots directive');
 fs.writeFileSync(path.join(root,'portal-app.html'),privateDoc);

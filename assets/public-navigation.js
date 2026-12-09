@@ -29,7 +29,6 @@
     if(query.get('open')==='admin'){location.replace('/portal-app.html'+search+location.hash);return;}
     const portal = {student:'student',studentportal:'student',agent:'agent',agentportal:'agent',registerasstudent:'registerasstudent',registerstudent:'registerasstudent',registerasagent:'registerasagent',registeragent:'registerasagent'};
     if(portal[key]){location.replace('/'+portal[key]+search);return;}
-    if(['portals','agents','articles'].includes(key)){location.replace('/portal-app.html'+search+location.hash);return;}
     if(key==='about')location.replace('/about-nextgenz-centre.html');
     if(key==='contact')document.getElementById('footer')?.scrollIntoView();
   }

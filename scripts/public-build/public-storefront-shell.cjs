@@ -13,7 +13,7 @@ function storefrontShell(sharedFooter) {
   retail.attr('aria-label','Nexora store controls');
   $('body').addClass('ng-nextgenz-storefront');
   support.replaceWith('<aside class="nexora-store-footer" aria-label="Nexora shop and checkout information">'+support.html()+'</aside>'+sharedFooter);
-  $('head').append(footerStyles.replace('site-footer.css','site-footer.css?v=20261209-footer')+publicStyles+'<script src="/assets/public-navigation.js?v=20261209-home" defer></script>');
+  $('head').append(footerStyles.replace('site-footer.css','site-footer.css?v=20261209-footer')+publicStyles+'<script src="/assets/public-navigation.js?v=20261209-public-routes" defer></script>');
   $('head link[href*="/shop/shop.css"]').attr('href',(_,url)=>url.replace(/\?.*$/,'')+'?v=20261209-home');
   fs.writeFileSync(file,$.html());
 }

@@ -29,7 +29,7 @@ const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const write=(f,v)=>fs.writeFileSync(path.join(root,f),v);
 const fileFor=url=>url.replace(/^\//,'')+(url.endsWith('/')?'index.html':'');
 const allLangs=['en','ar','zh','fr','ms'];
-const rawFooter=read('programmes/site-assets/footer.fragment').replace(/href="\/#(portals|agents)"/g, 'href="/portal-app.html#$1"').replace('<footer ', '<span id="contact" aria-hidden="true"></span><footer ');
+const rawFooter=read('programmes/site-assets/footer.fragment').replace('<footer ', '<span id="contact" aria-hidden="true"></span><footer ');
 const footerFor = lang=>rawFooter;
 const getHtml = file => load(read(file));
 const sitemapFile='sitemap.xml';
@@ -159,7 +159,7 @@ for(const url of pages){
   }
   if($('head link[href*="site-footer.css"]').length===0)$('head').append(footerStyles);
   $('head link[href*="site-footer.css"]').attr('href','/programmes/site-assets/site-footer.css?v=20261209-footer');
-  $('head').append(publicStyles+'<script src="/assets/public-navigation.js?v=20261209-home" defer></script>');
+  $('head').append(publicStyles+'<script src="/assets/public-navigation.js?v=20261209-public-routes" defer></script>');
   if(!course && !stays){
     let brandedHero=main.children('.hero,.ng-dir-cover,.ep-hero,.ng-why-hero').first();
     if(!brandedHero.length)brandedHero=main.find('.wc-hero,.sc-hero').first();

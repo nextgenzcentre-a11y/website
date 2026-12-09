@@ -103,8 +103,6 @@ function localDestination(href, lang) {
     if (/^\?open=admin(?:[&#]|$)/.test(suffix)) return '/portal-app.html'+suffix;
     const registration=suffix.match(/^#\/?(registerasstudent|registerasagent|studentportal|agentportal|registerstudent|registeragent|student|agent)$/i);
     if (registration) return '/'+registration[1];
-    const portalSection=suffix.match(/^#(portals|agents|articles)$/i);
-    if (portalSection) return '/portal-app.html'+suffix;
     return '/'+lang+'/'+suffix;
   }
   if (pathname==='/services/free-university-placement-malaysia.html') return '/'+lang+'/free-university-placement-malaysia.html'+suffix;
