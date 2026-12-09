@@ -20,3 +20,93 @@
 @media(max-width:600px){.ng-ep .ep-profile-art img{aspect-ratio:2/1}}
 .ng-ep .ep-short-promo{margin-top:1rem;padding:.65rem .7rem;border:1px solid #bd9a60;border-radius:.35rem;background:#ead3ab}
 .ng-ep .ep-short-promo summary{font-weight:850;color:#513711;cursor:pointer}
+
+/* Side-by-side comparison rows; each centre reads in the same order on every device. */
+.ng-ep.ep-reader #english-packages .ep-profile-grid{grid-template-columns:minmax(0,1fr);gap:1rem}
+.ng-ep.ep-reader .ep-profile-grid>.ep-card{
+ display:grid;grid-template-columns:minmax(12rem,.57fr) minmax(0,2fr);align-items:start;
+ border-radius:.6rem
+}
+.ng-ep.ep-reader .ep-profile-media{min-width:0;padding:.75rem;color:#fff0d4;background:#0f1f38}
+.ng-ep.ep-reader .ep-profile-media header{
+ min-height:0;align-items:start;padding:0 0 .65rem;gap:.6rem;background:transparent;color:inherit
+}
+.ng-ep.ep-reader .ep-profile-grid .ep-profile-mark{width:3.7rem;height:2.4rem;padding:.25rem}
+.ng-ep.ep-reader .ep-profile-media h3{font-size:clamp(.98rem,1.5vw,1.25rem);line-height:1.25;letter-spacing:normal}
+.ng-ep.ep-reader .ep-profile-media .ep-tag{line-height:1.25;letter-spacing:normal;margin-bottom:.22rem}
+.ng-ep.ep-reader .ep-profile-media .ep-profile-art{overflow:hidden;border-radius:.32rem}
+.ng-ep.ep-reader .ep-profile-media .ep-profile-art img{aspect-ratio:16/9}
+.ng-ep.ep-reader .ep-profile-grid .ep-body{
+ display:grid;grid-template-columns:minmax(0,.87fr) minmax(15rem,1.2fr);
+ gap:1rem;align-items:start;padding:clamp(.85rem,1.5vw,1.25rem)
+}
+.ng-ep.ep-reader .ep-profile-summary,.ng-ep.ep-reader .ep-profile-pricing{min-width:0}
+.ng-ep.ep-reader .ep-profile-pricing{border-inline-start:1px solid #c9ad77;padding-inline-start:1rem}
+.ng-ep.ep-reader .ep-profile-facts{border:0;padding:0;gap:.35rem}
+.ng-ep.ep-reader .ep-profile-facts>p{font-size:.94rem}
+.ng-ep.ep-reader .ep-profile-grid .ep-foot{margin-top:.85rem;padding-top:0}
+.ng-ep.ep-reader .ep-profile-grid .ep-foot a{min-height:44px;padding:.58rem .75rem;text-align:center}
+.ng-ep.ep-reader .ep-profile-grid .ep-price{font-size:clamp(1rem,1.6vw,1.45rem);letter-spacing:normal;overflow-wrap:normal}
+.ng-ep.ep-reader .ep-profile-grid .ep-table{font-size:.88rem;margin-block:.45rem .55rem}
+.ng-ep.ep-reader .ep-profile-grid .ep-table :is(th,td){padding:.35rem .4rem;line-height:1.4}
+.ng-ep.ep-reader .ep-profile-grid .ep-table tbody tr:nth-child(even){background:#f0dfc3}
+.ng-ep.ep-reader .ep-profile-grid .ep-table bdi{white-space:nowrap}
+.ng-ep.ep-reader .ep-jump .ep-wrap{gap:.3rem 1.25rem}
+.ng-ep.ep-reader .ep-jump a{min-height:44px}
+.ng-ep.ep-reader .ep-section{padding-block:clamp(1.65rem,3.5vw,3rem)}
+.ng-ep.ep-reader .ep-contact{margin-bottom:0}
+.ng-ep.ep-reader .ep-print-footer{display:none}
+@media(max-width:1000px){
+ .ng-ep.ep-reader .ep-profile-grid .ep-body{grid-template-columns:minmax(0,1fr);gap:.8rem}
+ .ng-ep.ep-reader .ep-profile-pricing{border-inline-start:0;padding-inline-start:0;border-block-start:1px solid #c9ad77;padding-block-start:.65rem}
+}
+@media(max-width:600px){
+ .ng-ep.ep-reader .ep-profile-grid>.ep-card{grid-template-columns:minmax(0,1fr)}
+ .ng-ep.ep-reader .ep-profile-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);align-items:center;gap:.55rem}
+ .ng-ep.ep-reader .ep-profile-media header{padding:0}
+ .ng-ep.ep-reader .ep-profile-grid .ep-profile-mark{width:2.85rem;height:2rem}
+ .ng-ep.ep-reader .ep-profile-media .ep-profile-art img{aspect-ratio:1.85}
+ .ng-ep.ep-reader .ep-profile-media figcaption{font-size:.67rem}
+ .ng-ep.ep-reader .ep-profile-grid .ep-table{font-size:.81rem}
+}
+@media print{
+ @page{margin:12mm}
+ body:has(.ep-reader)>:is(header,.nz-header,#ng-site-footer,footer),body:has(.ep-reader) #ng-site-footer,
+ body:has(.ep-reader) :is(.nexo-motion,.ng-pet-controls,[data-nexo-flight]){display:none!important}
+ .ng-ep.ep-reader{background:none!important;color:#0f1f38!important;font:10pt/1.4 Arial,sans-serif}
+ .ng-ep.ep-reader .ep-wrap{width:100%;max-width:none;margin:0;padding-inline:0!important}
+ .ng-ep.ep-reader .ep-hero,.ng-ep.ep-reader #english-class-times,.ng-ep.ep-reader .ep-contact{
+  display:block!important;min-height:0;background:none!important;color:#0f1f38!important;border:0
+ }
+ .ng-ep.ep-reader .ep-hero::after,.ng-ep.ep-reader .ep-photo,.ng-ep.ep-reader .ep-jump,
+ .ng-ep.ep-reader .ng-class-visual,.ng-ep.ep-reader .ep-holiday-grid>article>img{display:none!important}
+ .ng-ep.ep-reader .ep-hero .ep-wrap,.ng-ep.ep-reader .ep-section,.ng-ep.ep-reader .ep-start{padding-block:7pt!important}
+ .ng-ep.ep-reader :is(h1,h2,h3),.ng-ep.ep-reader .ep-hero :is(h1 span,p,.ep-label),
+ .ng-ep.ep-reader #english-class-times :is(h2,p,b){color:#0f1f38!important}
+ .ng-ep.ep-reader .ep-hero h1{font-size:24pt!important;line-height:1.06;letter-spacing:normal;margin:4pt 0}
+ .ng-ep.ep-reader .ep-hero h1 span{display:inline}
+ .ng-ep.ep-reader .ep-hero p{max-width:none;margin:0}
+ .ng-ep.ep-reader h2{font-size:16pt!important;line-height:1.15;letter-spacing:normal;break-after:avoid;margin:4pt 0}
+ .ng-ep.ep-reader :is(p,li){font-size:9.5pt;line-height:1.35}
+ .ng-ep.ep-reader .ep-profile-grid>.ep-card{
+  display:grid;grid-template-columns:26% minmax(0,1fr);break-inside:avoid;
+  page-break-inside:avoid;box-shadow:none;border:1px solid #b79b70
+ }
+ .ng-ep.ep-reader .ep-profile-grid .ep-body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8pt;padding:7pt}
+ .ng-ep.ep-reader .ep-profile-media{display:block;padding:6pt;background:none;color:#0f1f38}
+ .ng-ep.ep-reader .ep-profile-media header{display:block}
+ .ng-ep.ep-reader .ep-profile-media .ep-tag{color:#594317}
+ .ng-ep.ep-reader .ep-profile-media .ep-profile-art{display:none}
+ .ng-ep.ep-reader .ep-profile-pricing{border-block-start:0;border-inline-start:1px solid #c9ad77;padding:0;padding-inline-start:7pt}
+ .ng-ep.ep-reader .ep-profile-grid .ep-table,:is(.ng-ep.ep-reader .ep-profile-grid) .ep-profile-facts>p{font-size:8.5pt}
+ .ng-ep.ep-reader .ep-profile-grid .ep-table :is(th,td){padding:2pt 3pt}
+ .ng-ep.ep-reader .ep-profile-grid .ep-foot a,.ng-ep.ep-reader a.ep-btn{min-height:0;padding:3pt 5pt;font-size:8pt}
+ .ng-ep.ep-reader :is(#english-class-times,.ep-day,.ep-holiday-grid,.ep-contact,.ep-print-footer){break-inside:avoid;page-break-inside:avoid}
+ .ng-ep.ep-reader .ep-day{grid-template-columns:repeat(3,minmax(0,1fr));gap:5pt}
+ .ng-ep.ep-reader .ep-holiday-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5pt}
+ .ng-ep.ep-reader #english-class-times .ep-day article,
+ .ng-ep.ep-reader .ep-holiday-grid .ep-card header{background:none;border-color:#c9ad77;color:#0f1f38}
+ .ng-ep.ep-reader .ep-holiday-grid .ep-tag{color:#594317}
+ .ng-ep.ep-reader .ep-print-footer{display:block;border-top:1px solid #b79b70;padding-top:5pt;margin-top:6pt;font-size:8pt}
+ .ng-ep.ep-reader [hidden]{display:none!important}
+}
