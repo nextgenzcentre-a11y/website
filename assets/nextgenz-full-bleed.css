@@ -91,3 +91,15 @@ body.nz-page main .ng-fb-featured .collection-shot { min-height: 0; aspect-ratio
 @media (max-width: 425px) {
   body.nz-page main .collection-photos.ng-fb-featured { grid-template-columns: 1fr; }
 }
+
+/* Editorial and university titles are often longer than marketing headlines. */
+body.nz-page main [data-ng-full-bleed="editorial"] h1,
+body.nz-page.nz-uni main [data-ng-full-bleed] h1 {
+  font-size: clamp(2rem, 3.65vw, 3.65rem);
+}
+@media (max-width: 760px) {
+  body.nz-page main [data-ng-full-bleed="editorial"] h1,
+  body.nz-page.nz-uni main [data-ng-full-bleed] h1 {
+    font-size: clamp(1.75rem, 6.7vw, 2.7rem);
+  }
+}
