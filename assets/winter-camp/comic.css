@@ -102,3 +102,41 @@
 .wc .wc-day time{min-width:120px}
 .wc .wc-route{font-size:.82rem}
 }
+/* Cinematic art and no-JS-safe entrance motion. */
+.wc .wc-scene img{object-position:60% 50%}
+.wc .wc-hero::after{background:linear-gradient(90deg,#081120ee 0%,#081120d9 24%,#08112045 56%,transparent 81%),linear-gradient(0deg,#081120b8 0%,transparent 33%)}
+.wc .wc-cover-copy>h1{max-width:10ch}
+.wc .wc-activity,.wc .wc-stay{overflow:hidden;background:var(--ink);color:#fff0d4;border:1px solid #bd9b57;box-shadow:0 10px 22px #0f1f3829}
+.wc .wc-activity img{aspect-ratio:3/2;object-position:50% 48%;border-color:#bd9b57}
+.wc .wc-study-art{object-position:center}
+.wc .wc-activity .wc-label{background:var(--gold)}
+.wc .wc-stay img{aspect-ratio:16/10;object-position:50% 55%;border-color:#bd9b57}
+.wc .wc-stay .wc-stay-body{padding:clamp(16px,2.5vw,25px)}
+.wc .wc-stay b{font-size:.875rem;color:var(--gold)}
+.wc .wc-stay-links a{padding:7px 10px;min-height:43px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid #bd9b57;color:#fff0d4!important}
+.wc .wc-stay-links a:first-child{background:var(--gold);color:var(--ink)!important}
+.wc .wc-route{padding:19px;gap:16px;box-shadow:0 4px 0 #b5914d}
+.wc .wc-route .wc-route-dot{display:grid;place-items:center;margin:0 auto 7px;background:var(--gold);color:var(--ink);font-weight:900;border-radius:50%;width:30px;height:30px}
+.wc .wc-route-line{position:relative}
+.wc .wc-route-line::after{content:"";height:7px;width:7px;position:absolute;right:0;top:-4.5px;border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+@media(max-width:760px){
+.wc .wc-scene img{object-position:58% 41%}
+.wc .wc-hero::after{background:linear-gradient(0deg,var(--night),transparent 36%)}
+.wc .wc-cover-copy>h1{max-width:none}
+}
+@media(prefers-reduced-motion:no-preference){
+.wc .wc-cover-copy{animation:wc-rise .72s cubic-bezier(.21,.7,.28,1) both}
+.wc .wc-scene img{animation:wc-settle 1.7s cubic-bezier(.21,.7,.28,1) both}
+.wc [data-wc-arrived]{animation:wc-rise .62s cubic-bezier(.21,.7,.28,1) both;animation-delay:var(--wc-entrance-delay,0ms)}
+.wc .wc-stay,.wc .wc-activity{transition:transform .23s ease,box-shadow .23s ease}
+.wc .wc-action{transition:transform .2s ease,background-color .2s ease}
+.wc .wc-faq details[open] p{animation:wc-rise .27s ease-out both}
+.wc .wc-route[data-wc-arrived] .wc-route-dot{animation:wc-pin .47s ease-out both;animation-delay:.15s}
+@media(hover:hover){
+.wc :is(.wc-stay,.wc-activity):hover{transform:translateY(-5px);box-shadow:0 15px 24px #0f1f3841}
+.wc .wc-action:hover{transform:translateY(-2px)}
+}
+}
+@keyframes wc-rise{from{opacity:.55;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wc-settle{from{transform:scale(1.035)}to{transform:scale(1)}}
+@keyframes wc-pin{0%{transform:scale(.85)}65%{transform:scale(1.1)}100%{transform:scale(1)}}

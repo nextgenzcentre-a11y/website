@@ -47,15 +47,16 @@ edit(summer,$=>{
 edit(stays,$=>{
  const title='Student Accommodation Malaysia | Apartments & Short Stays';
  meta($,title,'Find furnished student accommodation in Malaysia for arrivals, campus visits and short stays. Compare Kuala Lumpur and Bandar Sunway apartment locations, room types and booking costs.');
- $('h1').text('Student Accommodation in Malaysia');
- const html=section('ng-student-housing-compare','Find student accommodation by campus and budget',
- '<p>International students can choose campus residences, private rooms or furnished apartments. NextGenz currently assists with partner short-stay apartments; semester and annual leases must be confirmed individually. We are not a university residence operator.</p>'+
+ const html='<section class="section collection-planner" id="ng-student-housing-compare"><div class="wrap"><p class="section-kicker">Campus visits and student arrivals</p><h2>Find accommodation by campus and budget</h2><p class="section-lead">NextGenz helps with furnished short stays. Check semester or annual leases with the relevant provider.</p><div class="collection-planner-grid">'+
+ '<article><h3>Visiting a campus?</h3><p>Start with Bandar Sunway for Sunway University or Monash University Malaysia, or browse central Kuala Lumpur for campus visits in the city. Confirm the route to the exact campus before booking.</p><a href="/services/stays/yolo-signature-suites.html">Compare Bandar Sunway stays</a></article>'+
+ '<article><h3>Staying for a few weeks?</h3><p>Look beyond the nightly rate. Compare the full cost including cleaning, taxes and transport, as well as sleeping arrangements and guest limits.</p><a href="https://wa.me/601167701210?text=I%20need%20student%20accommodation.%20My%20campus%2C%20dates%20and%20budget%20are%3A">Request an itemised quote</a></article>'+
+ '</div><details><summary>Compare campus residences, shared rooms and furnished apartments</summary>'+
  table(['Housing option','Best for','Costs to check'],[
  ['University residence','Students seeking campus facilities','Monthly or semester rent, deposit and meals'],
- ['Private shared room','Students sharing rent near campus','Monthly rent, deposit, utilities and lease terms'],
- ['Furnished studio or apartment','New arrivals, family visits and temporary stays','Nightly or monthly quote, cleaning, applicable taxes and transport']
- ])+'<h3>Accommodation near Malaysian universities</h3><p>For Sunway University and Monash Malaysia, start with Bandar Sunway and check the exact campus route. For APU, compare Bukit Jalil and campus shuttle access. For Universiti Malaya, consider the Pantai and Petaling Jaya area; for UCSI, check Cheras. These are location-planning suggestions, not guaranteed available apartments.</p><p><a href="/services/stays/yolo-signature-suites.html">Yolo Signature Suites in Bandar Sunway</a> · <a href="/services/stays/agile-bukit-bintang.html">Agile Bukit Bintang</a> · <a href="/services/stays/regalia-residence.html">Regalia Residence</a></p><h3>How much does student accommodation cost?</h3><p>Compare the full monthly cost rather than a nightly headline rate. For an apartment quote, send your campus, check-in and check-out dates, number of guests and room preference. We will confirm the current rate and charges for that stay. For official campus guidance, see <a href="https://educationmalaysia.gov.my/living-in-malaysia/tips-on-everyday-life/accomodation-for-students">Education Malaysia’s accommodation guide</a>.</p><p><a href="https://wa.me/601167701210?text=I%20need%20student%20accommodation.%20My%20campus%2C%20dates%20and%20budget%20are%3A">Request accommodation prices</a> · <a href="'+finder+'">Find your university programme</a></p>');
- insert($,'ng-student-housing-compare','main > *',html);
+ ['Private shared room','Students seeking a shared neighbourhood stay','Monthly rent, deposit and utilities'],
+ ['Furnished apartment','New arrivals, family visits and temporary stays','Full quote, cleaning, applicable taxes and transport']
+ ])+'<p>For campus guidance, see <a href="https://educationmalaysia.gov.my/living-in-malaysia/tips-on-everyday-life/accomodation-for-students">Education Malaysia’s accommodation guide</a>.</p></details></div></section>';
+ insert($,'ng-student-housing-compare','#apartments',html,true);
 });
 edit(finder,$=>{
  meta($,'University Programme Finder Malaysia | Courses & Tuition Fees','Search 1,182 listed programmes across 25 Malaysian universities. Compare foundation, diploma, bachelor, master and PhD options, tuition references and admissions.');

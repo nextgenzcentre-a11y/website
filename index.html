@@ -636,6 +636,21 @@ display: none !important;
 .ng-market-nav.ng-nav-scrolled .ng-nav-shell{min-height:66px;}
 .ng-market-nav .ng-desktop-nav a{transition:color .2s;white-space:nowrap;}
 .ng-market-nav .ng-desktop-nav a:hover{color:#C5A059;}
+.ng-market-nav .ng-desktop-nav{min-width:0;gap:clamp(9px,1.03vw,15px)}
+.ng-market-nav .ng-desktop-dropdown{position:relative;flex:none}
+.ng-market-nav .ng-desktop-dropdown>summary{display:flex;align-items:center;gap:.38rem;list-style:none;cursor:pointer;white-space:nowrap;padding:.7rem .1rem}
+.ng-market-nav .ng-desktop-dropdown>summary::-webkit-details-marker,.ng-market-nav .ng-mobile-english>summary::-webkit-details-marker{display:none}
+.ng-market-nav .ng-desktop-dropdown>summary::after,.ng-market-nav .ng-mobile-english>summary::after{content:"";display:inline-block;width:.44rem;height:.44rem;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-.12rem) rotate(45deg);margin-inline-start:.25rem}
+.ng-market-nav .ng-desktop-dropdown[open]>summary,.ng-market-nav .ng-mobile-english[open]>summary{color:#E8C989}
+.ng-market-nav .ng-desktop-dropdown>div{position:absolute;inset-inline-start:0;inset-block-start:100%;background:#0F1F38;min-width:12rem;color:#F7EBD9;border:1px solid #C5A059;padding:.35rem;border-radius:.55rem;box-shadow:0 .65rem 1.5rem #08112099;z-index:2}
+.ng-market-nav .ng-desktop-dropdown>div>a{display:block;padding:.65rem .75rem;border-radius:.3rem}
+.ng-market-nav .ng-desktop-dropdown>div>a:hover,.ng-market-nav .ng-desktop-dropdown>div>a:focus-visible{background:#E8C989;color:#0F1F38}
+.ng-market-nav .ng-desktop-nav :is(a,summary):focus-visible,.ng-market-nav .ng-mobile-english :is(a,summary):focus-visible{outline:2px solid #E8C989;outline-offset:3px}
+.ng-market-nav .ng-mobile-english>summary{cursor:pointer;list-style:none}
+.ng-market-nav .ng-mobile-english a{display:block;padding:.55rem .2rem;text-decoration:underline;text-underline-offset:.2em}
+.ng-market-nav .ng-desktop-dropdown .ng-nav-compact-only{display:none}
+@media(max-width:1199px){.ng-market-nav .ng-desktop-nav>.ng-nav-wide-only{display:none}.ng-market-nav .ng-desktop-dropdown .ng-nav-compact-only{display:block}}
+
 .ng-market-nav .ng-mobile-drawer{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;}
 .ng-market-nav .ng-nav-cta,.ng-market .ng-solid-button,.ng-market .ng-gold-button {transition:transform .24s ease,box-shadow .24s ease,background .24s ease;}
 .ng-market-nav .ng-nav-cta:hover,.ng-market .ng-solid-button:hover,.ng-market .ng-gold-button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,31,56,.18);}
@@ -1278,7 +1293,7 @@ if (sweeps > 40) clearInterval(interval);
 })();
 </script>
 <div id="root"><div id="ng-start"><img src="/assets/brand/nextgenz-official-crest-fallback.png" width="76" height="76" alt=""><strong>NEXTGENZ <span style="color:#c5a059">CENTRE</span></strong></div><div class="ng-crawl-first">
-<header class="nav-first"><a href="/" class="brand-first">NEXTGENZ CENTRE</a><nav class="links-first" aria-label="Main navigation"><a href="/services/free-university-placement-malaysia.html">Free university placement</a><a href="/programmes/">University programmes</a><a href="/services/education-consultant-malaysia.html">Education consultant</a><a href="/guides/">Study guides</a><a href="/guides/malaysia-student-visa-emgs-guide.html">EMGS visa guide</a><a href="/guides/english-courses-in-malaysia.html">English courses</a><a href="/services/student-accommodation-malaysia/">Student accommodation</a></nav></header>
+<header class="nav-first"><a href="/" class="brand-first">NEXTGENZ CENTRE</a><nav class="links-first" aria-label="Main navigation"><a href="/services/free-university-placement-malaysia.html">Free university placement</a><a href="/programmes/">University programmes</a><a href="/services/education-consultant-malaysia.html">Education consultant</a><a href="/guides/">Study guides</a><a href="/guides/malaysia-student-visa-emgs-guide.html">EMGS visa guide</a><a href="/guides/english-courses-in-malaysia.html">English courses</a><a href="/guides/summer-winter-camps-malaysia.html">Winter Camp</a><a href="/services/student-accommodation-malaysia/">Student accommodation</a></nav></header>
 <main><p><a lang="ar" href="/programmes/ar/">دليل التخصصات بالعربية</a> · <a lang="zh-CN" href="/programmes/zh/">简体中文专业目录</a></p>
 <section class="hero-first"><p style="color:#edc675;font-size:12px;letter-spacing:.15em;font-weight:800">NEXTGENZ CENTRE · STUDY IN MALAYSIA</p><h1>Study in Malaysia for international students</h1>
 <p class="lead-first">NextGenz Centre helps international students choose Malaysian universities and programmes, prepare admission applications, explore English language courses, and understand the EMGS student visa process. Our core university placement advice is free; official university and third-party charges still apply.</p>
@@ -2441,6 +2456,28 @@ onOpenPortal: (type: 'student' | 'agent') => void;
 onOpenEmailAlerts?: () => void;
 emailAlertCount?: number;
 }
+const NG_WINTER_CAMP_HREF = '/guides/summer-winter-camps-malaysia.html';
+const NG_ENGLISH_GUIDE_HREF = '/guides/english-courses-in-malaysia.html';
+const NavDropdown: React.FC<{title: string; children: React.ReactNode; mobile?: boolean}> = ({ title, children, mobile }) => {
+  const details = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const dismiss = (event: PointerEvent) => {
+      const menu = details.current;
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false;
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, []);
+  return <details ref={details} className={mobile ? 'ng-mobile-english col-span-2 rounded-xl border border-white/10 bg-white/5 px-3 py-3' : 'ng-desktop-dropdown'}
+    onKeyDown={event => {
+      const menu = details.current;
+      if (event.key === 'Escape' && menu?.open) { event.stopPropagation(); menu.open = false; menu.querySelector('summary')?.focus(); }
+    }}>
+    <summary>{title}</summary><div onClick={event => {
+      if ((event.target as Element).closest('a') && details.current) details.current.open = false;
+    }}>{children}</div>
+  </details>;
+};
 const HeaderNavbar: React.FC<HeaderNavbarProps> = ({ onOpenPortal, onOpenEmailAlerts, emailAlertCount = 0 }) => {
 const [isScrolled, setIsScrolled] = useState(false);
 const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -2469,17 +2506,27 @@ return (
         <EditableImage id="logo-header" wrapperClassName="h-10 md:h-11 w-auto shrink-0" imgClassName="h-full w-auto object-contain" src="/assets/brand/nextgenz-official-crest-fallback.png?v=drive-original-20261115" alt="NEXTGENZ CENTRE Logo" />
         <span className="text-white font-heading font-extrabold tracking-tight leading-none text-sm sm:text-base lg:text-lg">NEXTGENZ <span className="text-[#C5A059]">CENTRE</span></span>
       </a>
-      <div className="ng-desktop-nav hidden xl:flex items-center gap-6 text-xs font-bold text-white/80">
-        <a contentEditable={false} suppressContentEditableWarning href="#universities">Universities</a>
-        <a contentEditable={false} suppressContentEditableWarning href="/why-malaysia.html">Why Malaysia</a>
-        <a href="/about-nextgenz-centre.html">About Us</a>
-        <a contentEditable={false} suppressContentEditableWarning href="#services">Services</a>
-        <a contentEditable={false} suppressContentEditableWarning href="#portals">Portals</a>
-        <a contentEditable={false} suppressContentEditableWarning href="#process">How it works</a>
-        <a contentEditable={false} suppressContentEditableWarning href="#agents">Agents</a>
-        <a contentEditable={false} suppressContentEditableWarning href="#faq">FAQ</a>
-        <a contentEditable={false} suppressContentEditableWarning href="#articles">Journal</a>
-        <a href="/shop/" className="text-[#C5A059] whitespace-nowrap">Shop</a>
+      <div className="ng-desktop-nav hidden lg:flex items-center text-xs font-bold text-white/80">
+        <a className="ng-nav-wide-only" contentEditable={false} suppressContentEditableWarning href="#universities">Universities</a>
+        <a className="ng-nav-wide-only" contentEditable={false} suppressContentEditableWarning href="#services">Services</a>
+        <a href={NG_ACCOMMODATION_HREF}>Accommodation</a>
+        <NavDropdown title="English programmes">
+          <a href={NG_ENGLISH_GUIDE_HREF}>English courses in Malaysia</a>
+          <a href={NG_WINTER_CAMP_HREF}>Winter Camp</a>
+        </NavDropdown>
+        <a href="/shop/" className="ng-nav-wide-only text-[#C5A059] whitespace-nowrap">Shop</a>
+        <NavDropdown title="More">
+          <a className="ng-nav-compact-only" href="#universities">Universities</a>
+          <a className="ng-nav-compact-only" href="#services">Services</a>
+          <a className="ng-nav-compact-only" href="/shop/">Shop</a>
+          <a href="/why-malaysia.html">Why Malaysia</a>
+          <a href="/about-nextgenz-centre.html">About Us</a>
+          <a href="#portals">Portals</a>
+          <a href="#process">How it works</a>
+          <a href="#agents">Agents</a>
+          <a href="#faq">FAQ</a>
+          <a href="#articles">Journal</a>
+        </NavDropdown>
       </div>
       <div className="hidden lg:flex items-center gap-3 shrink-0">
         <a contentEditable={false} suppressContentEditableWarning href="/programmes/find/" className="ng-nav-program-btn text-white text-xs font-bold px-4 py-3 rounded-xl border border-white/20 hover:border-[#C5A059] transition"><i className="fa-solid fa-magnifying-glass mr-2"></i>Explore Programs</a>
@@ -2500,6 +2547,10 @@ return (
         ].map(([label,href]) => <a key={href} contentEditable={false} suppressContentEditableWarning href={href} onClick={() => setMobileMenuOpen(false)} className={href === NG_ACCOMMODATION_HREF
           ? 'col-span-2 flex items-center justify-between gap-3 rounded-xl border border-[#C5A059]/60 bg-white/5 px-3 py-3 hover:text-[#C5A059]'
           : 'rounded-xl border border-white/10 bg-white/5 px-3 py-3 hover:text-[#C5A059]'}>{label}{href === NG_ACCOMMODATION_HREF && <span className="text-xs font-semibold text-[#E8C989]">30% nightly offer</span>}</a>)}
+        <NavDropdown title="English programmes" mobile>
+          <a href={NG_ENGLISH_GUIDE_HREF} onClick={() => setMobileMenuOpen(false)}>English courses in Malaysia</a>
+          <a href={NG_WINTER_CAMP_HREF} onClick={() => setMobileMenuOpen(false)}>Winter Camp</a>
+        </NavDropdown>
         <button contentEditable={false} suppressContentEditableWarning onClick={() => {setMobileMenuOpen(false);window.dispatchEvent(new CustomEvent('ng-open-program-finder', {detail:{}}));}} className="col-span-2 text-[#0A1633] bg-[#C5A059] rounded-xl font-bold py-3">Browse Programs</button>
         <button contentEditable={false} suppressContentEditableWarning onClick={() => {setMobileMenuOpen(false);onOpenPortal('student');}} className="bg-white/10 border border-white/15 rounded-xl py-3">Student Login</button>
         <button contentEditable={false} suppressContentEditableWarning onClick={() => {setMobileMenuOpen(false);onOpenPortal('agent');}} className="bg-white/10 border border-white/15 rounded-xl py-3">Agent Login</button>
