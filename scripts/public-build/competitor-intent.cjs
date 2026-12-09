@@ -5,6 +5,7 @@ const cheerio=require('cheerio');
 const root=path.resolve(__dirname,'../..');
 const origin='https://www.nextgenzcentre.space';
 const date='2026-12-07';
+const summerUpdated='2026-12-09';
 const camp='/guides/summer-winter-camps-malaysia.html';
 const stays='/services/student-accommodation-malaysia/';
 const finder='/programmes/find/';
@@ -29,21 +30,7 @@ function insert($,id,selector,html,after=false){
 }
 function edit(url,fn){const $=load(url);fn($);if($('h1').length!==1||$('link[rel="canonical"]').attr('href')!==origin+url)throw Error('SEO H1/canonical validation: '+url);save(url,$);}
 // The winter route only presents NextGenz package options; do not inject third-party offers.
-edit(summer,$=>{
- const title='Summer Camp Malaysia 2027 | English Camps, Dates & Fees';
- meta($,title,'Compare summer camps in Malaysia for ages 6–16, including Kuala Lumpur English day programmes and July–August residential camps. View published dates, fees and activities.');
- $('h1').text('Summer Camp Malaysia 2027: Compare Dates, Ages and Fees');
- $('p.intro').first().text('Choose a summer English day camp or a residential holiday programme in Kuala Lumpur. Compare published dates, age requirements, programme costs and activities before requesting a quotation.');
- const html=section('ng-summer-packages','Summer camp packages for June–August 2027',
- '<p>Provider information checked 7 December 2026. Prices are per student in MYR. Published rates are not a NextGenz invoice or a guarantee of places.</p>'+
- table(['Camp / location','Age and dates','Duration / price','Activities and inclusions'],[
- ['<a href="https://www.ucsiinternationalschool.edu.my/kl/summer-camp/">UCSI International School · Kuala Lumpur</a>','7–14; 18 Jul–1 Aug or 1–15 Aug 2027','15 days / 14 nights; RM7,800 early bird by 28 Feb 2027; RM8,300 normal','English leadership and innovation, cultural activities, adventure sessions; confirm full travel and accommodation terms'],
- ['<a href="https://camps.stratford-education.com/holiday-program/summer-winter-holiday-camp/">Stratford Junior Holiday Camp · Kuala Lumpur</a>','6–14; advertised summer start 28 Jun 2027','2027 summer price not confirmed; current holiday programme reference RM1,650 for 1 week to RM3,900 for 4 weeks','Weekday English, games and projects; paid excursions and transfers separate'],
- ['<a href="https://www.acelanguagecentre.edu.my/courses/summer-camp">ACE English Summer Camp · Kuala Lumpur</a>','Age and precise 2027 dates to confirm; typical season June–August','1–4 weeks; request the 2027 summer fee sheet','English immersion and activities; optional services priced separately']
- ])+'<h3>Compare day camp versus residential summer camp</h3><p>Day camps can suit families staying together in Kuala Lumpur, while a residential programme can suit children needing arranged overnight care. Compare total programme fees, accommodation, meals, insurance, transfers and supervision rather than tuition alone.</p><p><a class="button" href="https://wa.me/601167701210?text=Please%20send%20summer%20camp%202027%20dates%20and%20fees%20for%20my%20child">Check summer camp dates and request a quotation</a> · <a href="'+stays+'">Family accommodation</a> · <a href="'+camp+'">Winter camp Malaysia 2026–2027</a></p>');
- insert($,'ng-summer-packages','article h1',html,true);
- $('script[type="application/ld+json"]').each((_,el)=>{try{const d=JSON.parse($(el).text());if(['WebPage','BlogPosting'].includes(d['@type'])){d.name=title;if(d.headline)d.headline=title;d.description=$('meta[name="description"]').attr('content');d.dateModified=date;$(el).text(JSON.stringify(d));}}catch(e){}});
-});
+// The summer route is an enquiry page. Never inject third-party camp offers.
 edit(stays,$=>{
  const title='Student Accommodation Malaysia | Apartments & Short Stays';
  meta($,title,'Find furnished student accommodation in Malaysia for arrivals, campus visits and short stays. Compare Kuala Lumpur and Bandar Sunway apartment locations, room types and booking costs.');
@@ -66,7 +53,13 @@ edit(finder,$=>{
  insert($,'ng-finder-browse','#ng-find-form',html,true);
  $('script[type="application/ld+json"]').each((_,el)=>{try{const d=JSON.parse($(el).text());if(d['@type']==='CollectionPage'){d.name='University Programme Finder Malaysia';$(el).text(JSON.stringify(d));}}catch(e){}});
 });
-// Validate internal links introduced by these three sections; preserve all existing app scripts.
+// The controlled summer page must never promote an unapproved provider.
+{
+ const $=load(summer);const main=$('main.ng-summer-camp');
+ if(main.length!==1||$('h1').length!==1||$('link[rel="canonical"]').attr('href')!==origin+summer)throw Error('Unexpected summer enquiry page');
+ main.find('a[href]').each((_,el)=>{const href=$(el).attr('href');const link=new URL(href,origin+summer);if(link.origin!==origin&&(link.origin!=='https://wa.me'||link.pathname!=='/601167701210'))throw Error('Unapproved summer camp link '+href);});
+}
+// Validate preserved public section anchors and internal links.
 for(const [url,id] of [[camp,'ng-winter-compare'],[summer,'ng-summer-packages'],[stays,'ng-student-housing-compare'],[finder,'ng-finder-browse']]){
  const $=load(url);if($('#'+id).length!==1)throw Error('Missing section '+id);
  $('#'+id+' a[href^="/"]').each((_,el)=>{const u=$(el).attr('href');if(!fs.existsSync(file(u)))throw Error('Missing SEO link '+u);});
@@ -76,7 +69,7 @@ let xml=fs.readFileSync(sitemap,'utf8');
 for(const url of [camp,summer,stays,finder]){
  const loc='<loc>'+origin+url+'</loc>';
  if(!xml.includes(loc))throw Error('Missing sitemap canonical '+url);
- xml=xml.replace(/<url>[\s\S]*?<\/url>/g,s=>s.includes(loc)?s.replace(/<lastmod>[^<]*<\/lastmod>/g,'').replace(loc,loc+'<lastmod>'+date+'</lastmod>'):s);
+ xml=xml.replace(/<url>[\s\S]*?<\/url>/g,s=>s.includes(loc)?s.replace(/<lastmod>[^<]*<\/lastmod>/g,'').replace(loc,loc+'<lastmod>'+(url===summer?summerUpdated:date)+'</lastmod>'):s);
 }
 fs.writeFileSync(sitemap,xml);
 console.log('Competitor SEO: winter and summer camps, student housing, programme finder; canonical and internal-link checks passed.');

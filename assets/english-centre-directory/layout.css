@@ -1,0 +1,36 @@
+.ng-english-directory .ecd-section{background:#f0e3d2;color:#0f1f38;padding:clamp(2rem,5vw,4.5rem) 0;scroll-margin-top:5.2rem}
+.ng-english-directory .ecd-wrap{width:min(74rem,calc(100% - 2.5rem));margin-inline:auto}
+.ng-english-directory .ecd-intro{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(1.5rem,5vw,4.5rem);margin-bottom:clamp(1.5rem,4vw,2.6rem)}
+.ng-english-directory .ecd-kicker{margin:0;color:#68481b;font-weight:850;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.ng-english-directory .ecd-intro h2{font-size:clamp(2rem,4.4vw,3.75rem);line-height:1.07;color:#0f1f38;margin:.5rem 0 .8rem}
+.ng-english-directory .ecd-intro p:not(.ecd-kicker),.ng-english-directory .ecd-next p{font-size:1rem;line-height:1.6;max-width:63ch;margin:.65rem 0 0}
+.ng-english-directory .ecd-scene{margin:0}
+.ng-english-directory .ecd-scene img{display:block;width:100%;height:auto;aspect-ratio:2.35;object-fit:cover;object-position:50% 44%;border-radius:12px}
+.ng-english-directory .ecd-scene figcaption{display:block;color:#5e4527;font-size:.8rem;margin-top:.42rem;text-align:end}
+.ng-english-directory .ecd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,1.75rem)}
+.ng-english-directory .ecd-card{display:flex;flex-direction:column;min-width:0;border:1px solid #b49662;border-radius:14px;overflow:hidden;background:#f8ecd7;box-shadow:0 10px 24px #11203913;scroll-margin-top:6rem}
+.ng-english-directory .ecd-head{display:flex;align-items:center;gap:1rem;padding:clamp(.9rem,2.7vw,1.45rem);background:#0f1f38}
+.ng-english-directory .ecd-card:nth-child(2) .ecd-head{background:#273b54}
+.ng-english-directory .ecd-logo{width:clamp(5.6rem,12vw,9.7rem);aspect-ratio:2.35;box-sizing:border-box;flex:none;border-radius:8px;background:#efe0c8;padding:.52rem;display:grid;place-items:center}
+.ng-english-directory .ecd-logo img{display:block!important;width:100%!important;height:100%!important;max-height:3rem;aspect-ratio:auto!important;object-fit:contain}
+.ng-english-directory .ecd-head h3{color:#fff0d6;font-size:clamp(1.16rem,2vw,1.63rem);line-height:1.18;margin:0}
+.ng-english-directory .ecd-head p{color:#f5d286!important;font-size:.91rem;margin:.4rem 0 0;line-height:1.35}
+.ng-english-directory .ecd-card-body,.ng-english-directory .ecd-card-end{padding:clamp(.9rem,2.7vw,1.45rem)}
+.ng-english-directory .ecd-card-end{margin-top:auto;padding-top:0}
+.ng-english-directory .ecd-hours{display:inline-block;margin:0;background:#e7cf9e;color:#102039;border:1px solid #c6a364;border-radius:6px;font-weight:850;padding:.45rem .7rem}
+.ng-english-directory .ecd-facts{margin:1rem 0 0}
+.ng-english-directory .ecd-facts>div{padding:.8rem 0;border-block-start:1px solid #ceb68e}
+.ng-english-directory .ecd-facts dt{margin:0 0 .22rem;font-weight:850;color:#0f1f38}
+.ng-english-directory .ecd-facts dd{margin:0;line-height:1.6;color:#28354a}
+.ng-english-directory .ecd-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;border:1px solid #967137;background:#edc77d;color:#0f1f38!important;border-radius:7px;padding:.55rem .95rem;font-weight:850;text-decoration:none;text-align:center}
+.ng-english-directory .ecd-button:hover{background:#d9ab50}
+.ng-english-directory .ecd-button:focus-visible{outline:3px solid #926116;outline-offset:3px}
+.ng-english-directory .ecd-next{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;background:#dfc297;border:1px solid #b5945d;border-radius:12px;padding:clamp(1rem,3vw,2rem);margin-top:1.6rem}
+.ng-english-directory .ecd-next h2{margin:0;color:#0f1f38;font-size:clamp(1.35rem,2.65vw,2.15rem)}
+.ng-english-directory .ecd-next a{flex:none}
+[dir=rtl] .ng-english-directory .ecd-kicker{letter-spacing:normal}
+@media(max-width:760px){
+ .ng-english-directory .ecd-wrap{width:calc(100% - 1.5rem)}
+ .ng-english-directory .ecd-intro,.ng-english-directory .ecd-grid{grid-template-columns:minmax(0,1fr)}
+ .ng-english-directory .ecd-next{display:block}.ng-english-directory .ecd-next a{margin-top:1rem}
+}

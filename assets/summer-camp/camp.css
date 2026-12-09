@@ -1,0 +1,47 @@
+.ng-summer-camp{--sc-ink:#0f1f38;--sc-night:#0b1830;--sc-paper:#f9ecd6;--sc-nude:#f0e3d2;--sc-gold:#f7c957;--sc-border:#cbb080;background:var(--sc-nude);color:var(--sc-ink);padding:0 0 2.2rem;font-family:Montserrat,Arial,sans-serif}
+.ng-summer-camp *{box-sizing:border-box}
+.ng-summer-camp :is(h1,h2,h3,p,figure){margin:0;color:inherit}
+.ng-summer-camp a{color:inherit}
+.ng-summer-camp .sc-wrap{width:min(calc(100% - 2rem),1200px);margin:0 auto}
+.ng-summer-camp .sc-crumb{display:flex;flex-wrap:wrap;gap:.48rem;align-items:center;min-height:3.2rem;font-size:.82rem}
+.ng-summer-camp .sc-crumb a{text-underline-offset:.2em}
+.ng-summer-camp .sc-hero{display:grid;grid-template-columns:47% 53%;background:var(--sc-night);color:var(--sc-paper);align-items:stretch;overflow:hidden;border-radius:18px;border:1px solid var(--sc-border);box-shadow:0 10px 28px #12213b1c}
+.ng-summer-camp .sc-hero-copy{padding:clamp(1.25rem,3.9vw,3.25rem)}
+.ng-summer-camp .sc-eyebrow,.ng-summer-camp .sc-kicker{font-size:.75rem;font-weight:850;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+.ng-summer-camp .sc-hero .sc-eyebrow{color:var(--sc-gold)}
+.ng-summer-camp h1{font-family:inherit;font-size:clamp(2.1rem,4.65vw,4.45rem);line-height:.99;letter-spacing:-.045em;font-weight:900}
+.ng-summer-camp h1 em{display:block;color:var(--sc-gold);font-style:normal}
+.ng-summer-camp .sc-intro{max-width:42ch;font-size:clamp(.95rem,1.25vw,1.1rem);line-height:1.6;margin:1.05rem 0}
+.ng-summer-camp .sc-status{border:1px solid #e1bf6d90;border-inline-start:4px solid var(--sc-gold);background:#172940;padding:.7rem .8rem;margin:0 0 1.05rem;border-radius:7px;line-height:1.38}
+.ng-summer-camp .sc-status strong{display:block;color:var(--sc-gold);font-size:.83rem}
+.ng-summer-camp .sc-status span{font-size:.87rem}
+.ng-summer-camp .sc-actions{display:flex;flex-wrap:wrap;gap:.58rem}
+.ng-summer-camp a.sc-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem .88rem;color:var(--sc-ink)!important;background:var(--sc-gold);border:1px solid var(--sc-gold);border-radius:8px;text-decoration:none;text-align:center;font-size:.86rem;font-weight:850;line-height:1.3}
+.ng-summer-camp a.sc-button-outline{color:var(--sc-paper)!important;background:transparent;border-color:#e1bf6d90}
+.ng-summer-camp a.sc-button:focus-visible,.ng-summer-camp .sc-crumb a:focus-visible{outline:3px solid #c86533;outline-offset:3px}
+.ng-summer-camp .sc-cover{position:relative;isolation:isolate;min-height:320px;display:grid;align-items:end}
+.ng-summer-camp .sc-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.ng-summer-camp .sc-cover:after{content:"";z-index:-1;position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#0b1830db)}
+.ng-summer-camp .sc-cover figcaption{color:#fff8e4;font-size:.78rem;line-height:1.4;margin:.8rem 1rem;text-shadow:0 1px 3px #000}
+.ng-summer-camp .sc-section{scroll-margin-top:110px;margin:clamp(1.6rem,4.2vw,3.3rem) 0 0}
+.ng-summer-camp h2{font-family:inherit;font-weight:900;font-size:clamp(1.65rem,3.3vw,2.8rem);line-height:1.1;letter-spacing:-.03em}
+.ng-summer-camp h3{font-family:inherit;font-weight:850;font-size:1.15rem;line-height:1.25}
+.ng-summer-camp .sc-section-lead{margin:.68rem 0 1rem;line-height:1.58;max-width:64ch}
+.ng-summer-camp .sc-kicker{color:#784b21}
+.ng-summer-camp .sc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.ng-summer-camp .sc-card{min-width:0;border:1px solid var(--sc-border);border-radius:14px;background:var(--sc-paper);overflow:hidden}
+.ng-summer-camp .sc-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ng-summer-camp .sc-card div{padding:1rem}
+.ng-summer-camp .sc-card p,.ng-summer-camp .sc-plan p,.ng-summer-camp .sc-enquiry p{font-size:.92rem;line-height:1.6;margin-top:.45rem}
+.ng-summer-camp .sc-caption{font-size:.78rem;line-height:1.45;margin-top:.66rem;color:#5d4930}
+.ng-summer-camp .sc-plan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.ng-summer-camp .sc-checklist{margin:.9rem 0 0;padding-left:1.15rem}
+.ng-summer-camp .sc-checklist li{margin:.32rem 0;line-height:1.55}
+.ng-summer-camp :is(.sc-stays,.sc-enquiry){background:var(--sc-night);color:var(--sc-paper);border:1px solid var(--sc-border);border-radius:15px;padding:clamp(1.15rem,2.8vw,2rem)}
+.ng-summer-camp :is(.sc-stays,.sc-enquiry) .sc-kicker{color:var(--sc-gold);margin:0 0 .65rem;font-size:.75rem}
+.ng-summer-camp .sc-stays a.sc-button{margin-top:.85rem}
+.ng-summer-camp .sc-enquiry{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem;align-items:center}
+@media(hover:hover){.ng-summer-camp a.sc-button:hover{filter:brightness(1.1)}}
+@media(max-width:780px){.ng-summer-camp .sc-hero,.ng-summer-camp .sc-plan,.ng-summer-camp .sc-enquiry{grid-template-columns:1fr}.ng-summer-camp .sc-cover{min-height:0;aspect-ratio:3/2}.ng-summer-camp .sc-wrap{width:calc(100% - 1.4rem)}}
+@media(max-width:650px){.ng-summer-camp .sc-cards{grid-template-columns:1fr}.ng-summer-camp .sc-card img{aspect-ratio:2/1}}
+@media(prefers-reduced-motion:reduce){.ng-summer-camp *{scroll-behavior:auto!important}}
