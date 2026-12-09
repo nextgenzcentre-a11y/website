@@ -110,3 +110,7 @@
  .ng-ep.ep-reader .ep-print-footer{display:block;border-top:1px solid #b79b70;padding-top:5pt;margin-top:6pt;font-size:8pt}
  .ng-ep.ep-reader [hidden]{display:none!important}
 }
+
+@media print {
+ .ng-ep.ep-reader #english-packages .ep-profile-grid .ep-profile-media header { background: transparent !important; color: #0f1f38 !important; }
+}
