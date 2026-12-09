@@ -19,7 +19,7 @@ function links(items) {
 }
 function header(lang,alternates,home=false){return require('./public-header.cjs').get(lang,alternates,home);}
 const footerStyles='<link rel="stylesheet" href="/programmes/site-assets/site-footer.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">';
-const headerStyles='<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/nextgenz-shared-header.css?v=3">';
+const headerStyles='<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/nextgenz-shared-header.css?v=4">';
 const navigationScript='<script src="/assets/public-navigation.js?v=20261209-one-header" defer></script>';
 const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261209-english-options">'+headerStyles;
 function samePageLanguages($) {

@@ -99,6 +99,19 @@ html[data-ng-public-home] #root #navbar{display:none!important}
  #${prefix} #navbar .ng-brand>span:first-child{width:38px!important;height:38px!important}
 }
 @media(max-width:390px){#${prefix} #navbar .ng-brand>span:last-child{font-size:11px!important}}
+/* Keep the browser's old paint until the next public document is ready.
+   Swap the page in place, without animating either the content or header. */
+@view-transition{navigation:auto}
+html:has(>body>#ng-shared-header){scrollbar-gutter:stable}
+#ng-shared-header{view-transition-name:nextgenz-public-header}
+::view-transition-group(root),::view-transition-group(nextgenz-public-header){animation:none}
+::view-transition-old(root),::view-transition-old(nextgenz-public-header){
+ animation:none;opacity:0;mix-blend-mode:normal
+}
+::view-transition-new(root),::view-transition-new(nextgenz-public-header){
+ animation:none;opacity:1;mix-blend-mode:normal
+}
+
 `;
  fs.writeFileSync(path.join(root,'assets/nextgenz-shared-header.css'),base+'\n'+r.css+'\n'+sheet.toString()+'\n'+parity+'\n'+stable);
 }
