@@ -86,3 +86,10 @@
  .ng-class-visual img{aspect-ratio:1.8}
  .ng-winter-full>.section>.wrap>.crumb,.ng-winter-full .wc>.wc-section{width:calc(100% - 1.5rem)}
 }
+/* The catalogue stylesheet also sets a fixed hero image aspect ratio. */
+.ng-english-directory .ng-dir-cover>.wrap{
+ width:min(calc(100% - 2.5rem),43rem)!important;max-width:none!important
+}
+.ng-english-directory .ng-dir-cover .ng-hero-media img{
+ width:100%!important;height:100%!important;aspect-ratio:auto!important
+}
