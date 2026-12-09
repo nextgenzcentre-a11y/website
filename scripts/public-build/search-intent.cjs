@@ -69,7 +69,7 @@ for(const p of ['programmes/index.html','programmes/subjects/index.html','progra
  if(exists(p))edit(p,s=>addLink(s,priority.law,'Compare Bachelor of Law (LLB) programmes in Malaysia'),false);
 }
 // The winter camp page owns its editorial copy and metadata in the source HTML.
-for(const p of ['guides/index.html','guides/english-courses-in-malaysia.html'])if(exists(p))edit(p,s=>addLink(s,priority.camp,'Winter Camp Malaysia 2026–2027: English camps, ages and dates'),false);
+for(const p of ['guides/index.html'])if(exists(p))edit(p,s=>addLink(s,priority.camp,'Winter Camp Malaysia 2026–2027: English camps, ages and dates'),false);
 // Target 3: exact Malay search terminology plus official faculty source.
 // Retain the original finder amount as an indicative reference.
 edit(priority.pharmacy,s=>{
