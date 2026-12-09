@@ -1,0 +1,88 @@
+/* These three page families share the same edge-to-edge banner treatment. */
+.ng-ep .ep-hero,.ng-dir-cover,.ng-winter-full .wc-hero{
+ position:relative;isolation:isolate;display:grid;align-items:center;overflow:hidden;
+ min-height:clamp(27rem,44vw,42rem);color:#fff0d6;background:#0f1f38;
+ border:0;border-block-end:4px solid #c5a059;box-shadow:none
+}
+.ng-ep .ep-hero::after,.ng-dir-cover::after,.ng-winter-full .wc-hero::after{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#081120f5 0%,#081120df 32%,#0811208c 57%,#08112005 90%),linear-gradient(0deg,#08112069,transparent 65%)
+}
+[dir=rtl] .ng-dir-cover::after,.ng-ep[dir=rtl] .ep-hero::after,[dir=rtl] .ng-winter-full .wc-hero::after{
+ background:linear-gradient(270deg,#081120f5 0%,#081120df 32%,#0811208c 57%,#08112005 90%),linear-gradient(0deg,#08112069,transparent 65%)
+}
+.ng-ep .ep-hero .ep-wrap{display:block;padding-block:clamp(2.8rem,7vw,6rem)}
+.ng-ep .ep-cover-copy,.ng-dir-cover>.wrap{max-width:42rem}
+.ng-ep .ep-hero .ep-photo,.ng-dir-cover .ng-hero-media,.ng-winter-full .wc-hero .wc-scene{
+ position:absolute;inset:0;z-index:-2;margin:0;border:0;border-radius:0;padding:0;min-height:0;width:100%;height:100%;box-shadow:none
+}
+.ng-ep .ep-hero .ep-photo img,.ng-dir-cover .ng-hero-media img,.ng-winter-full .wc-hero .wc-scene img{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 48%;border-radius:0;box-shadow:none
+}
+.ng-dir-cover .ng-hero-media::before,.ng-dir-cover .ng-hero-media::after{display:none}
+.ng-ep .ep-photo figcaption{display:none}
+.ng-dir-cover>.wrap{
+ width:min(calc(100% - 2.5rem),42rem);
+ margin-inline-start:max(1.25rem,calc((100% - 74rem)/2));margin-inline-end:0;padding-block:3.25rem
+}
+.ng-english-directory .ng-dir-cover h1,.ng-ep .ep-cover-copy h1,.ng-winter-full .wc-cover-copy h1{
+ font-size:clamp(2.65rem,5.1vw,5rem);line-height:1.03;letter-spacing:-.045em;
+ margin:.65rem 0 .85rem;max-width:none;color:#fff0d6;text-wrap:initial;font-weight:900
+}
+.ng-english-directory .ng-dir-cover h1 span,.ng-ep .ep-cover-copy h1 span,.ng-winter-full .wc-cover-copy h1 span{
+ display:block;color:#f6cf76;font-size:inherit;line-height:inherit;letter-spacing:inherit
+}
+[dir=rtl] .ng-dir-cover h1,.ng-ep[dir=rtl] .ep-cover-copy h1,[dir=rtl] .ng-winter-full .wc-cover-copy h1{letter-spacing:normal;line-height:1.29}
+.ng-dir-cover .lead{max-width:50ch;color:#fff0d6;margin-block:0 1rem}
+.ng-dir-cover .ng-dir-jump{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin-block-start:1.05rem}
+.ng-dir-cover .ng-dir-jump a{color:#f8d689!important;font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.25em}
+.ng-winter-full>.section{padding-block-start:0}
+.ng-winter-full>.section>.wrap,.ng-winter-full [data-winter-comic]{width:100%;max-width:none;padding-inline:0}
+.ng-winter-full>.section>.wrap>.crumb,.ng-winter-full .wc>.wc-section{width:min(calc(100% - 2.5rem),74rem);margin-inline:auto}
+.ng-winter-full>.section>.wrap>.crumb{padding-block:.7rem}
+.ng-winter-full .wc-hero .wc-cover-copy{
+ width:min(calc(100% - 2.5rem),74rem);max-width:none;margin-inline:auto;
+ padding:clamp(7rem,12vw,9.5rem) 0 2.7rem
+}
+.ng-winter-full .wc-cover-copy h1{max-width:47rem}
+.ng-winter-full .wc .wc-crest{left:auto;inset-inline-start:max(1.25rem,calc((100% - 74rem)/2))}
+.ng-winter-full .wc .wc-badge{right:auto;inset-inline-end:max(1.25rem,calc((100% - 74rem)/2))}
+.ng-winter-full .wc .wc-scene img{object-position:63% 44%}
+
+.ng-ep .ep-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch;gap:1.25rem}
+.ng-ep .ep-card-art{display:block;width:100%;height:auto;aspect-ratio:3.1;object-fit:cover;object-position:center 44%}
+.ng-ep .ep-stack .ep-card:first-child header{background:#65451d}
+.ng-ep .ep-stack .ep-card:nth-child(2) header{background:#21364d}
+.ng-ep .ep-section+.ep-section{border-top:0}
+.ng-ep #english-class-times{
+ width:100%;padding-inline:max(1.25rem,calc((100% - 74rem)/2));
+ background:#0f1f38;color:#fff0d6;border-block:3px solid #c5a059
+}
+.ng-ep #english-class-times .ep-label,.ng-ep #english-class-times .ep-day b{color:#f8d689}
+.ng-ep #english-class-times .ep-label b{background:#f3c975;color:#11203b}
+.ng-ep #english-class-times .ep-day article{background:#1c3049;border:1px solid #9b8056;border-top:3px solid #c5a059}
+.ng-ep .ep-contact{background:#e0c598;color:#0f1f38;border:1px solid #aa8756}
+.ng-ep .ep-contact .ep-label{color:#624618}
+.ng-class-visual{position:relative;margin:1.2rem 0;border-radius:.65rem;overflow:hidden;background:#102039}
+.ng-class-visual img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;object-position:center 46%}
+.ng-class-visual figcaption{position:absolute;inset:auto auto .6rem .6rem;background:#081120ee;color:#fff0d6;padding:.4rem .65rem;border-radius:.28rem;font-size:.78rem}
+[dir=rtl] .ng-class-visual figcaption{left:auto;right:.6rem}
+.ng-english-directory .catalog-wide:nth-of-type(even){background:#e8d4b5}
+.ng-english-directory .catalog-wide:nth-of-type(3n){background:#192d47;color:#fff0d6}
+.ng-english-directory .catalog-wide:nth-of-type(3n)>:is(h2,p){color:#fff0d6!important}
+.ng-english-directory .catalog-wide:nth-of-type(3n)>p a{color:#f8d689!important}
+.ng-english-directory .catalog-wide .catalog-list li{color:#0f1f38}
+@media(max-width:760px){
+ .ng-ep .ep-hero,.ng-dir-cover,.ng-winter-full .wc-hero{align-items:end;min-height:33rem;grid-template-rows:none}
+ .ng-ep .ep-hero::after,.ng-dir-cover::after,.ng-winter-full .wc-hero::after,
+ .ng-ep[dir=rtl] .ep-hero::after,[dir=rtl] .ng-dir-cover::after,[dir=rtl] .ng-winter-full .wc-hero::after{
+  inset:0;height:auto;background:linear-gradient(0deg,#081120 2%,#081120ef 38%,#0811208a 65%,#0811200b 100%)
+ }
+ .ng-ep .ep-hero .ep-wrap,.ng-dir-cover>.wrap{padding-block:10rem 1.75rem}
+ .ng-winter-full .wc-hero .wc-cover-copy{grid-row:1;padding-block:12rem 1.75rem}
+ .ng-winter-full .wc-hero .wc-scene{grid-row:auto}
+ .ng-english-directory .ng-dir-cover h1,.ng-ep .ep-cover-copy h1,.ng-winter-full .wc-cover-copy h1{font-size:clamp(2rem,8vw,3.3rem)}
+ .ng-ep .ep-grid{grid-template-columns:minmax(0,1fr)}
+ .ng-class-visual img{aspect-ratio:1.8}
+ .ng-winter-full>.section>.wrap>.crumb,.ng-winter-full .wc>.wc-section{width:calc(100% - 1.5rem)}
+}
