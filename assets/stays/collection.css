@@ -74,3 +74,14 @@
 }
 @media(max-width:340px){.collection-photos{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.collection-shot img,.stay-collection #property-cards img{transition:none!important;transform:none!important}}
+
+/* Align the accommodation landing hero with the NextGenz homepage design. */
+.stay-collection .wrap{width:min(76rem,calc(100% - clamp(2rem,7vw,7rem)))}
+.stay-collection .collection-hero{background:var(--nz-navy,#0f1f38);color:var(--nz-nude,#f0e3d2);font-family:var(--nz-font,Montserrat,Arial,sans-serif);padding-block:clamp(.85rem,2vw,1.35rem) clamp(1.65rem,4vw,3rem);border-bottom:1px solid #c5a05980}
+.stay-collection .collection-hero .collection-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(1.2rem,3vw,3rem)}
+.stay-collection .collection-intro h1{font-family:inherit;font-size:clamp(2.6rem,4vw,3.875rem);font-weight:780;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.stay-collection .collection-intro h1 em{font-style:normal;font-weight:inherit;color:var(--nz-gold,#c5a059)}
+.stay-collection .collection-intro .intro{max-width:42ch;color:var(--nz-nude,#f0e3d2);font-size:clamp(1rem,1.5vw,1.15rem);margin-block:.85rem 1.15rem}
+.stay-collection .collection-intro .actions .btn{border-radius:.75rem}
+.stay-collection .collection-hero .collection-photos{background:transparent;box-shadow:none;min-width:0}
+@media(max-width:850px){.stay-collection .collection-hero .collection-grid{grid-template-columns:minmax(0,1fr)}.stay-collection .collection-intro h1{font-size:clamp(2.25rem,8vw,3.5rem)}.stay-collection .collection-intro .intro{max-width:46ch}}

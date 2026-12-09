@@ -1,0 +1,8 @@
+/* Shared inner-page hero typography; retain each page's content and artwork. */
+body.nz-legacy main [data-ng-public-hero]{background-color:var(--nz-navy,#0F1F38)!important;color:var(--nz-nude,#F0E3D2)}
+body.nz-legacy main [data-ng-public-hero] h1{font-family:var(--nz-font,Montserrat,Arial,sans-serif)!important;font-size:clamp(2.15rem,5vw,4.45rem)!important;font-weight:900!important;line-height:1.05!important;letter-spacing:-.055em!important;color:var(--nz-nude,#F0E3D2)!important;text-wrap:balance}
+body.nz-legacy main [data-ng-public-hero] h1 :is(.accent,.ng-why-gold,em),body.nz-legacy main :is(.ng-dir-cover,.ep-hero,.wc-hero)[data-ng-public-hero] h1 span{font:inherit!important;font-style:normal!important;color:var(--nz-gold,#C5A059)!important;-webkit-text-fill-color:currentColor!important;background:none!important}
+body.nz-legacy main [data-ng-public-hero] :is(p.lead,.ep-cover-copy>p,.wc-cover-copy>p,.sc-intro,.ng-why-hero-lead,.ng-why-hero-support){font-family:var(--nz-font,Montserrat,Arial,sans-serif)!important;font-size:clamp(1rem,1.6vw,1.2rem)!important;line-height:1.6!important;color:var(--nz-nude,#F0E3D2)!important}
+html:is(:lang(ar),:lang(zh)) body.nz-legacy main [data-ng-public-hero] h1{letter-spacing:normal!important;line-height:1.22!important}
+body.nz-page.nz-legacy.nz-split main>.hero[data-ng-public-hero]{padding-block:clamp(1.75rem,3.5vw,3.25rem)!important}
+@media(max-width:710px){body.nz-legacy main [data-ng-public-hero] h1{font-size:clamp(2rem,8.2vw,3.05rem)!important}body.nz-page.nz-legacy.nz-split main>.hero[data-ng-public-hero]{padding-block:1.5rem 1.75rem!important}}

@@ -158,7 +158,16 @@ for(const url of pages){
     const editorial=main.find('img[src*="vibrant_university_campus_walkway"]').first();if(editorial.length)editorial.replaceWith(media(assets.editorial.library,lang,'(max-width: 700px) 94vw, 540px'));
   }
   if($('head link[href*="site-footer.css"]').length===0)$('head').append(footerStyles);
-  $('head').append(publicStyles+'<script src="/assets/public-navigation.js" defer></script>');
+  $('head link[href*="site-footer.css"]').attr('href','/programmes/site-assets/site-footer.css?v=20261209-footer');
+  $('head').append(publicStyles+'<script src="/assets/public-navigation.js?v=20261209-home" defer></script>');
+  if(!course && !stays){
+    let brandedHero=main.children('.hero,.ng-dir-cover,.ep-hero,.ng-why-hero').first();
+    if(!brandedHero.length)brandedHero=main.find('.wc-hero,.sc-hero').first();
+    if(brandedHero.length && brandedHero.find('h1').length){
+      brandedHero.attr('data-ng-public-hero','');
+      $('head').append('<link rel="stylesheet" href="/assets/nextgenz-inner-hero.css?v=20261209-1">');
+    }
+  }
   let output=$.html();
   if(catalogue && lang!=='en'){
     output=localizeHtml(output,lang);
@@ -167,7 +176,7 @@ for(const url of pages){
   write(file,output);stats.documents++;
 }
 if(stats.courses!==records.size*3||stats.universities!==Object.keys(listings).length*3||stats.stays!==113)throw Error('Unexpected public template coverage '+JSON.stringify(stats));
-// Keep the separate storefront out of education page transformations but include its canonical URL.
+// Keep storefront content out of education transformations; share only the public shell.
 const shopCanonical=origin+'/shop/';
 let finalSitemap=read(sitemapFile);
 if(!finalSitemap.includes('<loc>'+shopCanonical+'</loc>')){
@@ -176,4 +185,5 @@ if(!finalSitemap.includes('<loc>'+shopCanonical+'</loc>')){
  write(sitemapFile,finalSitemap);
 }
 if(!read('shop/index.html').includes('href="'+shopCanonical+'"'))throw Error('Shop canonical missing');
+require('./public-storefront-shell.cjs').storefrontShell(footerFor('en'));
 console.log('Public components: '+JSON.stringify(stats));

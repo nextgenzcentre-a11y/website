@@ -3,14 +3,14 @@
   if (header) {
     const menus = [...header.querySelectorAll('details')];
     header.addEventListener('toggle', event => {
-      if (event.target.open) menus.filter(menu => menu !== event.target).forEach(menu => { menu.open = false; });
+      if (event.target.open) menus.filter(menu => menu !== event.target && !menu.contains(event.target) && !event.target.contains(menu)).forEach(menu => { menu.open = false; });
     }, true);
     document.addEventListener('click', event => {
       if (!header.contains(event.target) || event.target.closest('a')) menus.forEach(menu => {menu.open=false;});
     });
     header.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      const open = menus.find(menu => menu.open);
+      const open = event.target.closest('details[open]') || [...menus].reverse().find(menu => menu.open);
       if(open) { open.open = false; open.querySelector('summary').focus(); }
     });
   }
