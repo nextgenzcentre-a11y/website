@@ -636,7 +636,7 @@ display: none !important;
 .ng-market-nav.ng-nav-scrolled .ng-nav-shell{min-height:66px;}
 .ng-market-nav .ng-desktop-nav a{transition:color .2s;white-space:nowrap;}
 .ng-market-nav .ng-desktop-nav a:hover{color:#C5A059;}
-.ng-market-nav .ng-desktop-nav{min-width:0;gap:clamp(9px,1.03vw,15px)}
+.ng-market-nav .ng-desktop-nav{min-width:0;gap:clamp(12px,1.1vw,18px)}
 .ng-market-nav .ng-desktop-dropdown{position:relative;flex:none}
 .ng-market-nav .ng-desktop-dropdown>summary{display:flex;align-items:center;gap:.38rem;list-style:none;cursor:pointer;white-space:nowrap;padding:.7rem .1rem}
 .ng-market-nav .ng-desktop-dropdown>summary::-webkit-details-marker,.ng-market-nav .ng-mobile-english>summary::-webkit-details-marker{display:none}
@@ -649,7 +649,25 @@ display: none !important;
 .ng-market-nav .ng-mobile-english>summary{cursor:pointer;list-style:none}
 .ng-market-nav .ng-mobile-english a{display:block;padding:.55rem .2rem;text-decoration:underline;text-underline-offset:.2em}
 .ng-market-nav .ng-desktop-dropdown .ng-nav-compact-only{display:none}
-@media(max-width:1199px){.ng-market-nav .ng-desktop-nav>.ng-nav-wide-only{display:none}.ng-market-nav .ng-desktop-dropdown .ng-nav-compact-only{display:block}}
+@media(max-width:1439px){.ng-market-nav .ng-desktop-nav>.ng-nav-wide-only{display:none}.ng-market-nav .ng-desktop-dropdown .ng-nav-compact-only{display:block}}
+@media(min-width:1024px){
+  .ng-market-nav .ng-nav-frame{max-width:96rem;padding-inline:clamp(1rem,2vw,2rem)}
+  .ng-market-nav .ng-nav-frame .ng-nav-shell{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:clamp(15px,1.4vw,24px)}
+  .ng-market-nav .ng-nav-frame .ng-desktop-nav{justify-content:center;gap:clamp(12px,1.1vw,18px)}
+  .ng-market-nav .ng-desktop-nav>a{display:flex;align-items:center;min-height:44px;white-space:normal}
+  .ng-market-nav .ng-desktop-nav>.ng-desktop-dropdown{flex:0 1 auto;min-width:0}
+  .ng-market-nav .ng-desktop-nav .ng-desktop-dropdown>summary{min-height:44px;white-space:normal;line-height:1.2}
+  .ng-market-nav .ng-desktop-nav .ng-desktop-dropdown>summary::after{flex:none}
+  .ng-market-nav :is(.ng-desktop-nav>a,.ng-desktop-nav>details>summary):focus-visible{outline-offset:2px}
+  .ng-market-nav .ng-desktop-nav>details:last-child>div{inset-inline-start:auto;inset-inline-end:0}
+  .ng-market-nav .ng-nav-actions{gap:clamp(10px,1vw,16px)}
+}
+@media(min-width:1024px) and (max-width:1199px){
+  .ng-market-nav .ng-nav-shell>.ng-brand>span{font-size:.875rem}
+  .ng-market-nav .ng-nav-actions :is(.ng-nav-program-btn,.ng-nav-cta){padding-inline:.65rem;min-height:44px}
+  .ng-market-nav .ng-nav-actions .ng-nav-language-current{display:none}
+  .ng-market-nav .ng-nav-actions .ng-nav-cta>i{display:none}
+}
 
 .ng-market-nav .ng-mobile-drawer{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;}
 .ng-market-nav .ng-nav-cta,.ng-market .ng-solid-button,.ng-market .ng-gold-button {transition:transform .24s ease,box-shadow .24s ease,background .24s ease;}
@@ -2412,7 +2430,7 @@ className="bg-[#0A1633] hover:bg-[#1a2f50] text-white border border-[#C5A059]/60
 aria-expanded={isOpen} aria-label="Select Language"
 >
 <span className="text-sm">{currentLang.flag}</span>
-<span className="hidden sm:inline-block font-semibold">{currentLang.nativeName}</span>
+<span className="ng-nav-language-current hidden sm:inline-block font-semibold">{currentLang.nativeName}</span>
 <i className={`fa-solid fa-chevron-down text-[10px] text-[#C5A059] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}></i>
 </button>
 {isOpen && (
@@ -2500,7 +2518,7 @@ window.googleTranslateElementInit();
 }, []);
 return (
 <nav id="navbar" className={`ng-market-nav fixed inset-x-0 top-0 z-50 transition-all duration-300 ${isScrolled ? 'ng-nav-scrolled' : ''}`}>
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div className="ng-nav-frame max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="ng-nav-shell flex items-center justify-between gap-5">
       <a contentEditable={false} suppressContentEditableWarning href="#home" className="ng-brand flex items-center gap-2 shrink-0" aria-label="NextGenz Centre home">
         <EditableImage id="logo-header" wrapperClassName="h-10 md:h-11 w-auto shrink-0" imgClassName="h-full w-auto object-contain" src="/assets/brand/nextgenz-official-crest-fallback.png?v=drive-original-20261115" alt="NEXTGENZ CENTRE Logo" />
@@ -2528,7 +2546,7 @@ return (
           <a href="#articles">Journal</a>
         </NavDropdown>
       </div>
-      <div className="hidden lg:flex items-center gap-3 shrink-0">
+      <div className="ng-nav-actions hidden lg:flex items-center gap-3 shrink-0">
         <a contentEditable={false} suppressContentEditableWarning href="/programmes/find/" className="ng-nav-program-btn text-white text-xs font-bold px-4 py-3 rounded-xl border border-white/20 hover:border-[#C5A059] transition"><i className="fa-solid fa-magnifying-glass mr-2"></i>Explore Programs</a>
         <LanguageSelector />
         <WhatsAppLink className="ng-nav-cta bg-[#C5A059] hover:bg-[#C5A059] text-[#0A1633] text-xs font-extrabold px-4 py-3 rounded-xl whitespace-nowrap" message="Hello NEXTGENZ CENTRE, I would like 100% FREE university placement and English language admissions support." target="_blank" rel="noreferrer">Free Advisory <i className="fa-solid fa-arrow-up-right-from-square ml-1"></i></WhatsAppLink>
