@@ -189,3 +189,6 @@
  .ng-ep.ep-reader #english-packages .ep-fee-details-body{padding:0}
  .ng-ep.ep-reader #english-packages .ep-stacked .ep-foot a{min-height:0}
 }
+
+/* Direct links from the centre directory start at the course facts and fees. */
+.ng-ep #english-packages .ep-stacked>.ep-body[id]{scroll-margin-top:7rem}

@@ -78,3 +78,11 @@
 .ng-ep .ep-britannia header{display:flex;align-items:center;gap:.8rem;background:#263951}
 .ng-ep .ep-britannia-mark{width:clamp(4.6rem,12vw,7.5rem);flex:none;background:#efe0c8;border-radius:.35rem;padding:.38rem;display:grid;place-items:center}
 .ng-ep .ep-britannia-mark img{display:block;width:100%;height:auto;max-height:2.7rem;object-fit:contain}
+
+/* Use the same two clearly separated actions for each featured course. */
+.ng-english-directory .ecd-card-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;
+}
+.ng-english-directory .ecd-card-actions .ecd-button{padding-inline:.5rem}
+.ng-english-directory .ecd-card-actions .ecd-button-secondary{background:transparent}
+.ng-english-directory .ecd-card-actions .ecd-button-secondary:hover{background:#ead8b8}
