@@ -3,6 +3,7 @@ const template = {
   common: ['.hero', '.wrap', '.ng-hero-media'],
   stayGuide: ['.stay-hero', '.stay-wrap', '.stay-hero-photo'],
   directory: ['.ng-dir-cover', '.wrap', '.ng-hero-media'],
+  summer: ['.sc-hero', '.sc-hero-copy', '.sc-cover'],
   english: ['.ep-hero', '.ep-cover-copy', '.ep-photo'],
   why: ['.ng-why-hero', '.ng-why-hero-copy', '.ng-why-hero-main-photo'],
   course: ['.nz-course-hero', '.nz-course-intro', 'figure'],
@@ -15,8 +16,8 @@ function fullBleedHero($, main, url) {
   if (main.find('[data-ng-full-bleed]').length) return false;
   const h1 = main.find('h1').first();
   if (!h1.length) return false;
-  // Camps already use their own full-width artwork and responsive crops.
-  if (h1.closest('.wc-hero,.sc-hero').length) return false;
+  // Preserve the winter camp's full-width artwork and responsive crops.
+  if (h1.closest('.wc-hero').length) return false;
   let hero, copy, img, caption = '', variant;
   for (const [key, [section, content, media]] of Object.entries(template)) {
     const candidate = h1.closest(section);
@@ -54,6 +55,14 @@ function fullBleedHero($, main, url) {
     h1.addClass('ng-fb-about-title').html('Meet <span class="accent">NextGenz Centre</span>');
     copy.find('a.button').first().text('Speak to our team');
     copy.find('.eyebrow').first().text('ABOUT US');
+  }
+  if (variant === 'summer') {
+    const wrapper = hero.parent('.sc-wrap');
+    if (wrapper.length) {
+      copy.prepend(wrapper.children('.sc-crumb').first());
+      wrapper.before(hero);
+    }
+    h1.html('Summer Camp <em>in Malaysia</em>');
   }
   const crumb = hero.find('.crumb,.nz-crumb').first();
   // The breadcrumb belongs to the copy even when the old layout had it as a sibling.
