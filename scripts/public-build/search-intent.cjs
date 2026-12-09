@@ -103,7 +103,7 @@ for(const [url,p] of files){
   alternates.set(url,links);
   validAlternates++;
   // Crawlable, reciprocal HTML links, not JS-only language selection.
-  if(!s.includes('id="ng-language-editions"')&&s.includes('</main>')){
+  if(!/^programmes\/(?:ar\/|zh\/)?english-language-centres\.html$/.test(p)&&!s.includes('id="ng-language-editions"')&&s.includes('</main>')){
    const labels={en:'English',ar:'العربية','zh-Hans':'简体中文',fr:'Français',ms:'Bahasa Melayu'};
    const nav='<nav id="ng-language-editions" class="wrap" aria-label="Page language editions" style="padding:16px 0;color:#0F1F38;background:#F0E3D2"><span>'+ (p.startsWith('programmes/ar/')?'اللغة: ':p.startsWith('programmes/zh/')?'语言：':'Read in: ')+'</span>'+explicit.map(a=>'<a lang="'+(a.lang==='zh-Hans'?'zh-CN':a.lang)+'" hreflang="'+a.lang+'" href="'+esc(a.url)+'"'+(a.url===url?' aria-current="page"':'')+'>'+esc(labels[a.lang]||a.lang)+'</a>').join(' · ')+'</nav>';
    s=s.replace('</main>',nav+'</main>');languageLinks++;
