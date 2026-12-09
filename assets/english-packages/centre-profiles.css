@@ -1,0 +1,22 @@
+.ng-ep #english-packages .ep-profile-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.ng-ep .ep-profile-grid>.ep-card{display:flex;flex-direction:column}
+.ng-ep .ep-profile-grid>.ep-card header{display:flex;gap:.65rem;align-items:center;min-height:6.4rem}
+.ng-ep .ep-profile-grid>.ep-card:nth-child(2) header{background:#253950}
+.ng-ep .ep-profile-mark{width:clamp(4.7rem,8vw,6.4rem);height:2.95rem;flex:none;display:grid;place-items:center;padding:.4rem;background:#f0dfc3;border-radius:.35rem}
+.ng-ep .ep-profile-mark img{width:100%;height:100%;max-height:2.2rem;object-fit:contain}
+.ng-ep .ep-profile-art{position:relative;margin:0;background:#0f1f38}
+.ng-ep .ep-profile-art img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 41%}
+.ng-ep .ep-profile-art figcaption{padding:.28rem .55rem;color:#ffefcf;background:#1a3049;font-size:.71rem;line-height:1.35}
+.ng-ep .ep-profile-grid .ep-body{display:flex;flex:1;flex-direction:column;gap:.65rem}
+.ng-ep .ep-profile-facts{border-bottom:1px solid #c9ad77;padding-bottom:.7rem;display:grid;gap:.4rem}
+.ng-ep .ep-profile-facts>span{color:#674719;font-size:.78rem;font-weight:800}
+.ng-ep .ep-profile-facts>strong{font-size:.95rem}
+.ng-ep .ep-profile-facts>p{font-size:.88rem}
+.ng-ep .ep-profile-grid .ep-foot{margin-top:auto;padding-top:.4rem}
+.ng-ep .ep-brit-fees .ep-table{font-size:.8rem}
+.ng-ep .ep-brit-fees .ep-table bdi{white-space:nowrap}
+.ng-english-directory .ecd-card-end{display:flex;flex-wrap:wrap;gap:.55rem}
+@media(max-width:1000px){.ng-ep #english-packages .ep-profile-grid{grid-template-columns:minmax(0,1fr)}.ng-ep .ep-profile-art img{aspect-ratio:2.5/1}}
+@media(max-width:600px){.ng-ep .ep-profile-art img{aspect-ratio:2/1}}
+.ng-ep .ep-short-promo{margin-top:1rem;padding:.65rem .7rem;border:1px solid #bd9a60;border-radius:.35rem;background:#ead3ab}
+.ng-ep .ep-short-promo summary{font-weight:850;color:#513711;cursor:pointer}
