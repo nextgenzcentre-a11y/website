@@ -17,12 +17,14 @@ function media(entry, lang, sizes, hero=false) {
 function links(items) {
   return items.map(([text,href]) => `<a href="${esc(href)}">${esc(text)}</a>`).join('');
 }
-function header(lang,alternates){return require('./public-header.cjs').get(lang,alternates);}
+function header(lang,alternates,home=false){return require('./public-header.cjs').get(lang,alternates,home);}
 const footerStyles='<link rel="stylesheet" href="/programmes/site-assets/site-footer.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">';
-const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261209-english-options"><link rel="stylesheet" href="/assets/nextgenz-shared-header.css?v=2">';
+const headerStyles='<link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/nextgenz-shared-header.css?v=3">';
+const navigationScript='<script src="/assets/public-navigation.js?v=20261209-one-header" defer></script>';
+const publicStyles='<link rel="stylesheet" href="/assets/nextgenz-public.css?v=20261209-english-options">'+headerStyles;
 function samePageLanguages($) {
  const list={};
  $('head link[hreflang]').each((_,n)=>{const lang=($(n).attr('hreflang')||'').split('-')[0].toLowerCase(); if(!languageNames[lang])return; const dest=new URL($(n).attr('href'),origin);if(dest.origin===origin) list[lang]=dest.pathname;});
  return list;
 }
-module.exports={root,origin,stays,booking,crest,languageNames,esc,homePath,cataloguePath,media,links,header,footerStyles,publicStyles,samePageLanguages};
+module.exports={root,origin,stays,booking,crest,languageNames,esc,homePath,cataloguePath,media,links,header,headerStyles,navigationScript,footerStyles,publicStyles,samePageLanguages};

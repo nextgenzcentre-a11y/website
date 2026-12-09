@@ -12,10 +12,15 @@ const source = html.match(/<script type="text\/plain" id="app-source">([\s\S]*?)
 require('./public-header.cjs').generate(html,source).catch(e=>{console.error(e);process.exitCode=1;});
 // Public pages scroll in place; the separate portal's Home links return to the real homepage.
 const appSource = source.replaceAll('href="#home"', 'href={NG_PUBLIC_HOME ? "#home" : "/"}');
+// The public homepage and all public inner pages now start with the same
+// build-rendered navigation. Keep the editable React header in the portal.
+const mount = '<HeaderNavbar onOpenPortal={handleOpenPortal} />';
+if (appSource.split(mount).length !== 2) throw Error('Expected one React header mount');
+const sharedAppSource = appSource.replace(mount, '{!NG_PUBLIC_HOME && '+mount+'}');
 const compile = code => transformSync(code, {loader:'tsx', target:'es2019', minify:true}).code;
 fs.writeFileSync('programmes/site-assets/react-runtime.js', ['react/umd/react.production.min.js','react-dom/umd/react-dom.production.min.js'].map(file=>fs.readFileSync(path.join(__dirname,'node_modules',file),'utf8')).join('\n'));
 const hooks = 'const {useState,useEffect,useRef,useMemo,useCallback,useContext,Fragment}=React;';
-fs.writeFileSync('programmes/site-assets/public-app.js', compile('(function(){'+hooks+'\n'+appSource+'\n})();'));
+fs.writeFileSync('programmes/site-assets/public-app.js', compile('(function(){'+hooks+'\n'+sharedAppSource+'\n})();'));
 let footer = source.slice(source.indexOf('const Footer: React.FC'),source.indexOf('// ==== components/EmailAlertsModal'));
 footer = footer.replace(/<button[^>]*id="adminToggleBtn"[\s\S]*?<\/button>/,'<a href="/?open=admin" className="text-xs text-slate-400">Admin</a>');
 footer = footer.replace(/<button contentEditable=\{false\} suppressContentEditableWarning type="button"\s+onClick=\{\(\) => window.dispatchEvent\(new CustomEvent\(\x27ng-open-program-finder\x27, \{detail:\{\}\}\)\)\}\s+className=("[^"]+")>([\s\S]*?)<\/button>/,'<a href="/programmes/" className=$1>$2</a>');

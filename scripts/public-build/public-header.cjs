@@ -7,11 +7,14 @@ const languages={en:['🇬🇧','English','en'],ar:['🇸🇦','العربية',
 const homes={en:'/',ar:'/ar/',zh:'/zh/',fr:'/fr/',ms:'/ms/'};
 const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prefix='ng-shared-header';
-function language(lang,alternates) {
+function language(lang,alternates,home=false) {
  const [flag,label]=languages[lang];
  const available=Object.keys(alternates).length>1;
  const links=Object.entries(languages).filter(([code])=>!available||alternates[code]).map(([code,[f,l,tag]])=>`<a href="${escape(alternates[code]||homes[code])}" lang="${tag}" hreflang="${tag}" data-edition class="block px-4 py-2 text-xs text-white hover:bg-[#1a2f50]"${alternates[code]&&code===lang?' aria-current="page"':''}><span aria-hidden="true">${f}</span> ${l}</a>`).join('');
- return `<details class="relative inline-block text-left ng-shared-language"><summary aria-label="Select Language" class="bg-[#0A1633] hover:bg-[#1a2f50] text-white border border-[#C5A059]/60 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"><span class="text-sm" aria-hidden="true">${flag}</span><span class="ng-nav-language-current hidden sm:inline-block font-semibold">${label}</span><i class="fa-solid fa-chevron-down text-[10px] text-[#C5A059]" aria-hidden="true"></i></summary><div class="absolute mt-2 w-52 rounded-2xl bg-[#0A1633] border border-[#C5A059]/40 shadow-2xl py-2 z-50 ng-language-panel divide-y divide-gray-800"><div class="px-3 py-1.5 text-[10px] font-bold text-[#C5A059] uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-globe" aria-hidden="true"></i> ${available?'Select Language':'Homepage languages'}</div><div class="max-h-64 overflow-y-auto py-1">${links}</div></div></details>`;
+ const automatic=home
+  ? '<div class="ng-auto-languages"><span>Automatic translations</span>'+[['es','Español'],['ru','Русский'],['tr','Türkçe'],['id','Bahasa Indonesia']].map(([code,name])=>`<button type="button" data-ng-autotranslate="${code}">${name}</button>`).join('')+'</div>'
+  : '';
+ return `<details class="relative inline-block text-left ng-shared-language"><summary aria-label="Select Language" class="bg-[#0A1633] hover:bg-[#1a2f50] text-white border border-[#C5A059]/60 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"><span class="text-sm" aria-hidden="true">${flag}</span><span class="ng-nav-language-current hidden sm:inline-block font-semibold">${label}</span><i class="fa-solid fa-chevron-down text-[10px] text-[#C5A059]" aria-hidden="true"></i></summary><div class="absolute mt-2 w-52 rounded-2xl bg-[#0A1633] border border-[#C5A059]/40 shadow-2xl py-2 z-50 ng-language-panel divide-y divide-gray-800"><div class="px-3 py-1.5 text-[10px] font-bold text-[#C5A059] uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-globe" aria-hidden="true"></i> ${available?'Select Language':'Homepage languages'}</div><div class="max-h-64 overflow-y-auto py-1">${links}${automatic}</div></div></details>`;
 }
 function createRenderer(source) {
  const begin=source.indexOf('const englishProgrammeOptions'),end=source.indexOf('// ==== components/Footer.tsx ====');
@@ -21,7 +24,7 @@ function createRenderer(source) {
 }
 function render(renderer,lang) {
  const Header=renderer(React,true,{documentElement:{lang}},()=>[true,()=>{}],React.useRef,()=>{},'/services/student-accommodation-malaysia/',
-  ({src,alt,wrapperClassName,imgClassName})=>el('span',{className:wrapperClassName},el('img',{src,alt,className:imgClassName})),
+  ({src,alt,wrapperClassName,imgClassName})=>el('span',{className:wrapperClassName},el('img',{src,alt,className:imgClassName,width:44,height:44})),
   ()=>el('span',{'data-ng-language-slot':''}),
   ({message,children,className,target,rel})=>el('a',{href:'https://wa.me/601167701210?text='+encodeURIComponent(message),className,target,rel},children));
  const $=load(renderToStaticMarkup(el(Header,{onOpenPortal(){}})),null,false);
@@ -34,7 +37,7 @@ function render(renderer,lang) {
  drawer.find('button').each((_,node)=>{
   const item=$(node),href=fallbacks[item.text().trim()];
   if(!href)throw Error('New mobile header control has no link');
-  item.replaceWith(`<a class="${escape(item.attr('class'))} ng-shared-mobile-action" href="${href}">${escape(item.text().trim())}</a>`);
+  item.replaceWith(`<a class="${escape(item.attr('class'))} ng-shared-mobile-action" href="${href}"${item.text().trim()==='Browse Programs'?' data-ng-home-finder':''}>${escape(item.text().trim())}</a>`);
  });
  const offHome={'#home':homes[lang]};
  nav.find('a[href^="#"]').each((_,node)=>{const a=$(node),href=a.attr('href');a.attr('href',offHome[href]||homes[lang]+href);});
@@ -76,10 +79,40 @@ async function generate(html,source){
  #${prefix} #navbar .ng-nav-actions .ng-nav-language-current,#${prefix} #navbar .ng-nav-actions .ng-nav-cta>i{display:none!important}
 }
 `;
- fs.writeFileSync(path.join(root,'assets/nextgenz-shared-header.css'),base+'\n'+r.css+'\n'+sheet.toString()+'\n'+parity);
+ const stable=`
+@font-face{font-family:NextGenzNavigation;src:url('/assets/fonts/montserrat-latin.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+#${prefix}{font:400 16px/1.5 NextGenzNavigation,"Noto Sans Arabic","Noto Sans SC",Arial,sans-serif!important}
+#${prefix}[data-ng-home-header]{position:fixed;inset:0 0 auto}
+html[data-ng-public-home] #root #navbar{display:none!important}
+#${prefix} #navbar{position:relative!important;box-sizing:border-box;background:#0d1731!important;border-bottom:1px solid #c5a05940!important;backdrop-filter:none!important;font:inherit!important;transition:none!important;margin:0}
+#${prefix} #navbar .ng-nav-shell{height:72px;min-height:72px}
+#${prefix} #navbar .ng-brand{flex:none;gap:8px!important}
+#${prefix} #navbar .ng-brand>span:first-child{width:44px!important;height:44px!important;flex:none;display:block}
+#${prefix} #navbar .ng-brand img{display:block;width:100%!important;height:100%!important;object-fit:contain;max-width:none}
+#${prefix} #navbar .ng-brand>span:last-child{font-family:inherit!important;line-height:1!important;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+#${prefix} #navbar .ng-nav-cta:hover{transform:none!important}
+#${prefix} #navbar .ng-auto-languages{border-top:1px solid #c5a05955;padding:.4rem .75rem;color:#e8c989;font-size:.68rem}
+#${prefix} #navbar .ng-auto-languages button{display:block;width:100%;padding:.35rem .25rem;background:transparent;text-align:start;color:#f0e3d2;cursor:pointer;font:inherit}
+#${prefix} #navbar .ng-auto-languages button:is(:hover,:focus-visible){color:#e8c989;text-decoration:underline}
+@media(max-width:767px){
+ #${prefix} #navbar .ng-nav-shell{height:65px;min-height:65px}
+ #${prefix} #navbar .ng-brand>span:first-child{width:38px!important;height:38px!important}
 }
-function get(lang,alternates){
+@media(max-width:390px){#${prefix} #navbar .ng-brand>span:last-child{font-size:11px!important}}
+`;
+ fs.writeFileSync(path.join(root,'assets/nextgenz-shared-header.css'),base+'\n'+r.css+'\n'+sheet.toString()+'\n'+parity+'\n'+stable);
+}
+function get(lang,alternates,home=false){
  const variants=require('../../programmes/site-assets/header-fragments.json'),$=load(variants[lang]||variants.en,null,false);
- $('.ng-shared-language').replaceWith(language(Object.hasOwn(languages,lang)?lang:'en',alternates));return $.html();
+ if(home){
+  $('header[data-site-header]').attr('data-ng-home-header','');
+  const path=homes[lang]||'/';
+  $('.ng-brand').attr('href','#home');
+  $('#navbar a[href]').each((_,node)=>{
+   const a=$(node),href=a.attr('href');
+   if(href.startsWith(path+'#'))a.attr('href',href.slice(path.length));
+  });
+ }
+ $('.ng-shared-language').replaceWith(language(Object.hasOwn(languages,lang)?lang:'en',alternates,home));return $.html();
 }
 module.exports={generate,get};

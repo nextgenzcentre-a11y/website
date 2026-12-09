@@ -1,6 +1,6 @@
 // Apply the shared public components after the catalogue, stays and portal/public split are built.
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
-const {root,origin,esc,header,footerStyles,publicStyles,samePageLanguages,media,homePath,stays:stayHub} = require('./public-theme.cjs');
+const {root,origin,esc,header,headerStyles,navigationScript,footerStyles,publicStyles,samePageLanguages,media,homePath,stays:stayHub} = require('./public-theme.cjs');
 const {homepage} = require('./public-home.cjs');
 const {sharedHome} = require('./shared-home-locales.cjs');
 const {coursePage} = require('./public-course.cjs');
@@ -81,11 +81,28 @@ for(const name of ['english-courses-in-malaysia.html','summer-winter-camps-malay
   }
 }
 const sitemapPaths=new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+function putHeaderOnHome(document,lang){
+  const $=load(document);
+  const root=$('#root');
+  if(root.length!==1)throw Error('Missing homepage mount '+lang);
+  // Keep the original public discoverability links without a second visible site header.
+  const fallback=root.find('.ng-crawl-first>.nav-first');
+  if(fallback.length){
+    root.find('.ng-crawl-first main').append('<section class="detail-first" aria-label="Study links">'+fallback.find('nav').toString()+'</section>');
+    fallback.remove();
+  }
+  root.find('[data-site-header]').remove();
+  const routes=Object.fromEntries(allLangs.map(code=>[code,homePath(code)]));
+  const publicHeader=header(lang,routes,true);
+  root.before(lang==='en'?publicHeader:localize(publicHeader,lang,''));
+  $('head').append(headerStyles+navigationScript);
+  return $.html();
+}
 for(const lang of allLangs){
   const p=homePath(lang);
   // prepare-ads owns the original English landing app, including its programme matcher.
-  if(lang==='en')write(fileFor(p),landingDocument);
-  else write(fileFor(p),sharedHome(landingDocument,homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])),lang,sitemapPaths));
+  if(lang==='en')write(fileFor(p),putHeaderOnHome(landingDocument,lang));
+  else write(fileFor(p),putHeaderOnHome(sharedHome(landingDocument,homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])),lang,sitemapPaths),lang));
   if(!sitemapPaths.has(p)){sitemap=sitemap.replace('</urlset>', '<url><loc>'+origin+p+'</loc></url>\n</urlset>');sitemapPaths.add(p);}
 }
 write(sitemapFile,sitemap);
@@ -159,7 +176,7 @@ for(const url of pages){
   }
   if($('head link[href*="site-footer.css"]').length===0)$('head').append(footerStyles);
   $('head link[href*="site-footer.css"]').attr('href','/programmes/site-assets/site-footer.css?v=20261209-footer');
-  $('head').append(publicStyles+'<script src="/assets/public-navigation.js?v=20261209-public-routes" defer></script>');
+  $('head').append(publicStyles+navigationScript);
   if(!course && !stays){
     let brandedHero=main.children('.hero,.ng-dir-cover,.ep-hero,.ng-why-hero').first();
     if(!brandedHero.length)brandedHero=main.find('.wc-hero,.sc-hero').first();
