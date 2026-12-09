@@ -34,3 +34,40 @@
  .ng-english-directory .ecd-intro,.ng-english-directory .ecd-grid{grid-template-columns:minmax(0,1fr)}
  .ng-english-directory .ecd-next{display:block}.ng-english-directory .ecd-next a{margin-top:1rem}
 }
+
+/* Find the right route first. Reference listings are visibly separate from quotes. */
+#class-schedules,#improve-english,#ielts-preparation,#english-holiday-camps{scroll-margin-top:6.4rem}
+.ecd-picker{margin:0 0 clamp(2.2rem,5vw,4rem)}
+.ecd-picker h2,.ep-start h2{margin:0 0 1rem;color:#0f1f38;font-size:clamp(1.5rem,3vw,2.25rem)}
+.ecd-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+.ecd-paths>a{display:flex;flex-direction:column;justify-content:center;gap:.38rem;min-height:5.6rem;padding:.8rem .85rem;background:#142842;color:#ffefce!important;text-decoration:none;border:1px solid #b19663;border-radius:7px;text-align:start}
+.ecd-paths>a:nth-child(n+3){background:#e2c496;color:#0f1f38!important}
+.ecd-paths>a strong{line-height:1.25}.ecd-paths>a span{font-size:.84rem;line-height:1.35}
+.ecd-paths>a:hover{text-decoration:underline;text-underline-offset:.22em}
+.ecd-paths>a:focus-visible,.ecd-reference summary:focus-visible{outline:3px solid #9a6d25;outline-offset:3px}
+.ep-start{padding-block:clamp(1.5rem,4vw,2.85rem);border-bottom:1px solid #bfa16e}
+.ng-ep .ep-holiday-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ng-english-directory .ecd-group-heading{font-size:clamp(1.25rem,2.5vw,1.65rem);color:#0f1f38;margin:0 0 .75rem}
+.ng-english-directory .ecd-catalogue{margin-top:clamp(1.8rem,4.5vw,4rem)}
+.ng-english-directory .ecd-catalogue :is(h2,h3){color:#0f1f38}
+.ng-english-directory .ecd-catalogue>p{max-width:75ch;line-height:1.55;margin:.45rem 0 1rem}
+.ng-english-directory .ecd-ielts{border-block-start:3px solid #ae8750;padding-block-start:1.5rem}
+.ng-english-directory .ecd-ielts>.ecd-button{margin-top:1.15rem}
+.ng-english-directory .ecd-reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.95rem;align-items:start}
+.ng-english-directory .ecd-reference{min-width:0;border:1px solid #b79b69;background:#f7ead2;border-radius:9px;overflow:hidden}
+.ng-english-directory .ecd-reference header{display:flex;gap:.7rem;align-items:center;background:#e6d0aa;padding:.7rem .8rem;border-bottom:1px solid #b79b69}
+.ng-english-directory .ecd-reference header .ecd-logo{width:5.15rem;aspect-ratio:1.7;background:#f2e5cf;padding:.34rem}
+.ng-english-directory .ecd-reference header .ecd-logo img{max-height:2.5rem}
+.ng-english-directory .ecd-reference h3{margin:0;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
+.ng-english-directory .ecd-reference header p{margin:.25rem 0 0;font-size:.82rem;line-height:1.3}
+.ng-english-directory .ecd-mark-fallback{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+.ng-english-directory .ecd-reference ul{margin:0;padding:0;list-style:none}
+.ng-english-directory .ecd-reference li{padding:.65rem .8rem;min-width:0}
+.ng-english-directory .ecd-reference li+li{border-top:1px solid #d2bc99}
+.ng-english-directory .ecd-tuition{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .62rem;align-items:baseline;line-height:1.35;font-size:.89rem}
+.ng-english-directory .ecd-tuition bdi{font-weight:850;color:#68471c;white-space:nowrap}
+.ng-english-directory .ecd-reference summary{display:list-item;padding:.35rem 0;color:#63471e;cursor:pointer;font-size:.8rem;font-weight:750}
+.ng-english-directory .ecd-reference .ng-english-facts{margin:.26rem 0 0;padding:.46rem 0 0}
+.ng-english-directory .ecd-scene img{object-position:50% 29%}
+@media(max-width:960px){.ecd-paths,.ng-english-directory .ecd-reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ng-english-directory .ecd-reference-grid,.ng-ep .ep-holiday-grid{grid-template-columns:minmax(0,1fr)}}
