@@ -1,0 +1,49 @@
+/* Planning comparison for the English study guide. The directory remains separate. */
+.ng-english-plan {
+  --plan-navy: #0f1f38;
+  --plan-nude: #f2e6d1;
+  --plan-card: #f7ecd8;
+  --plan-gold: #ba9552;
+  margin-block: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(.9rem, 3vw, 2rem);
+  scroll-margin-top: 6rem;
+  background: var(--plan-nude);
+  color: var(--plan-navy);
+  border: 1px solid #d5ba86;
+  border-radius: 1rem;
+}
+.ng-english-plan h2 { margin: 0 0 .55rem; }
+.ng-english-plan-intro { margin: 0 0 1.2rem; max-width: 68ch; }
+.ng-english-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.8vw, 1rem);
+}
+.ng-english-choice {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .7rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid #d5ba86;
+  border-block-start: .22rem solid var(--plan-gold);
+  border-radius: .65rem;
+  background: var(--plan-card);
+}
+.ng-english-choice h3 { font-size: clamp(1rem, 2.2vw, 1.25rem); margin: 0; }
+.ng-english-choice dl, .ng-english-choice p { margin: 0; }
+.ng-english-choice dt { font-weight: 800; margin-block: .6rem .12rem; }
+.ng-english-choice dt:first-child { margin-block-start: 0; }
+.ng-english-choice dd { margin: 0; }
+.ng-english-choice a { align-self: start; margin-block-start: auto; color: #634514; font-weight: 800; }
+.ng-english-student-pass {
+  scroll-margin-top: 6rem;
+  margin-block-start: 1.15rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid #c6a56d;
+}
+.ng-english-student-pass h3 { margin: 0 0 .5rem; }
+.ng-english-student-pass ol { list-style: decimal; padding-inline-start: 1.3rem; margin: 0 0 .9rem; }
+.ng-english-student-pass li { margin-block-end: .35rem; }
+.ng-english-plan [hidden] { display: none !important; }
+@media (max-width: 760px) { .ng-english-comparison { grid-template-columns: 1fr; } }

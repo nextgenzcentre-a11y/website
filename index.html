@@ -1247,6 +1247,7 @@ body:has(.ng-market),.ng-market{background:#F0E3D2!important}
 .ng-market a.ng-slide-institution{text-decoration:none!important;color:#0F1F38!important}
 .ng-market a.ng-slide-institution:hover .ng-v7-uni-footer{background:#C5A059!important;color:#0F1F38!important}
 </style>
+<link rel="stylesheet" href="/assets/home-study-plan.css?v=1">
 </head>
 <body class="font-sans text-gray-800 antialiased bg-[#F5F7FA] overflow-x-hidden">
 <!-- Static Google Translate Target Element -->
@@ -1316,6 +1317,17 @@ if (sweeps > 40) clearInterval(interval);
 <section class="hero-first"><p style="color:#edc675;font-size:12px;letter-spacing:.15em;font-weight:800">NEXTGENZ CENTRE · STUDY IN MALAYSIA</p><h1>Study in Malaysia for international students</h1>
 <p class="lead-first">NextGenz Centre helps international students choose Malaysian universities and programmes, prepare admission applications, explore English language courses, and understand the EMGS student visa process. Our core university placement advice is free; official university and third-party charges still apply.</p>
 <a class="cta-first" data-ng-action="consult" href="https://wa.me/601167701210?text=I%27d%20like%20a%20free%20consultation%20about%20studying%20in%20Malaysia." target="_blank" rel="noopener noreferrer">Free Consultation on WhatsApp</a> <a class="cta-first cta-outline-first" data-ng-action="apply" href="/#/registerasstudent">Apply Now</a></section>
+<section class="ng-study-plan" id="plan-your-studies" aria-labelledby="ng-study-plan-title">
+  <div class="ng-study-plan-inner">
+    <h2 id="ng-study-plan-title">Plan your studies in Malaysia</h2>
+    <ol class="ng-study-plan-steps" role="list">
+      <li><span class="ng-study-plan-step" aria-hidden="true">01</span><div><h3><a href="/programmes/">Choose a course</a></h3><p>Compare programmes by subject, level and entry requirements.</p></div></li>
+      <li><span class="ng-study-plan-step" aria-hidden="true">02</span><div><h3><a href="/guides/cost-of-studying-in-malaysia.html">Check costs and intakes</a></h3><p>Budget for tuition and living costs. Confirm the next intake with your university.</p></div></li>
+      <li><span class="ng-study-plan-step" aria-hidden="true">03</span><div><h3><a href="/guides/how-to-study-in-malaysia.html">Prepare your documents</a></h3><p>Check the passport, academic records and English evidence required for your course.</p></div></li>
+      <li><span class="ng-study-plan-step" aria-hidden="true">04</span><div><h3><a href="/guides/malaysia-student-visa-emgs-guide.html">Understand the student visa steps</a></h3><p>See what happens after your offer, from the student pass application to arrival.</p></div></li>
+    </ol>
+  </div>
+</section>
 <section id="services" class="detail-first" aria-labelledby="support-heading"><h2 id="support-heading">University admission and study guidance in Malaysia</h2><div class="grids-first">
 <article class="card-first"><h3><a href="/services/student-accommodation-malaysia/">Student and family accommodation in Malaysia</a></h3><p>Book furnished NaiBnb apartments through NextGenz Centre for 30% off each night’s room rate during the current promotion. Fees and taxes are shown at checkout.</p><a href="/services/student-accommodation-malaysia/#how-to-book">How to book your apartment</a></article>
 <article class="card-first"><h3>University and programme matching</h3><p>Explore diploma, bachelor's, master's and PhD pathways. Compare degree requirements, universities, study locations, tuition structures, intakes and your qualification level.</p><p><a href="/programmes/levels/bachelor.html">Browse bachelor’s programmes across Malaysian universities</a> · <a href="/guides/how-to-study-in-malaysia.html">How to apply to university in Malaysia</a></p><p><a href="/services/free-university-placement-malaysia.html">Free university placement in Malaysia</a></p></article>
@@ -3215,6 +3227,20 @@ return (
 </section>
 );
 };
+
+const NGStudyPlan = () => (
+<section className="ng-study-plan" id="plan-your-studies" aria-labelledby="ng-study-plan-title">
+  <div className="ng-study-plan-inner">
+    <h2 id="ng-study-plan-title">Plan your studies in Malaysia</h2>
+    <ol className="ng-study-plan-steps" role="list">
+      <li><span className="ng-study-plan-step" aria-hidden="true">01</span><div><h3><a href="/programmes/">Choose a course</a></h3><p>Compare programmes by subject, level and entry requirements.</p></div></li>
+      <li><span className="ng-study-plan-step" aria-hidden="true">02</span><div><h3><a href="/guides/cost-of-studying-in-malaysia.html">Check costs and intakes</a></h3><p>Budget for tuition and living costs. Confirm the next intake with your university.</p></div></li>
+      <li><span className="ng-study-plan-step" aria-hidden="true">03</span><div><h3><a href="/guides/how-to-study-in-malaysia.html">Prepare your documents</a></h3><p>Check the passport, academic records and English evidence required for your course.</p></div></li>
+      <li><span className="ng-study-plan-step" aria-hidden="true">04</span><div><h3><a href="/guides/malaysia-student-visa-emgs-guide.html">Understand the student visa steps</a></h3><p>See what happens after your offer, from the student pass application to arrival.</p></div></li>
+    </ol>
+  </div>
+</section>
+);
 
 // ==== components/TrustStatsAndMarquee.tsx ====
 // The public university directory is sourced from the existing Program Finder's rawData.
@@ -10513,7 +10539,7 @@ className="ng-market font-sans text-gray-800 antialiased bg-[#F5F7FA] overflow-x
 {ngPublicPage==='home' ? <>
   {sectionOrder.filter((id)=>!hiddenSections.includes(id)).map((id)=>{
     switch(id){
-      case 'hero':return <HeroSection key={id}/>;
+      case 'hero':return <React.Fragment key={id}><HeroSection/>{NG_PUBLIC_HOME && <NGStudyPlan/>}</React.Fragment>;
       case 'trust':return <React.Fragment key={id}><TrustStatsAndMarquee/><NGHomeSpotlight/><NGRecognitionNavigator/></React.Fragment>;
       case 'about':case 'services':case 'process':case 'faq':return <NGHomePreview key={id} sectionId={id}/>;
       default:return null;
