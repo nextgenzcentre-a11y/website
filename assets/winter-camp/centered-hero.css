@@ -1,0 +1,66 @@
+/* Keep the title and actions centered, without darkening one side of the illustration. */
+.ng-winter-full .wc .wc-hero {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:clamp(18rem,28.5vw,32rem) auto;
+  align-items:stretch;
+  min-height:0;
+  background:#0f1f38;
+}
+.ng-winter-full .wc .wc-hero::after {content:none}
+.ng-winter-full .wc .wc-hero .wc-scene {
+  position:relative;
+  inset:auto;
+  grid-row:1;
+  grid-column:1;
+  z-index:0;
+  overflow:hidden;
+  min-height:0;
+}
+.ng-winter-full .wc .wc-hero .wc-scene img {
+  inset:0 0 0 auto;
+  width:123%;
+  max-width:none;
+  object-position:50% 36%;
+  animation:none;
+}
+.ng-winter-full .wc .wc-hero .wc-cover-copy {
+  grid-row:2;
+  grid-column:1;
+  position:relative;
+  z-index:1;
+  width:min(calc(100% - 2rem),53rem);
+  margin:-2.55rem auto 0;
+  padding:1.15rem clamp(.7rem,3vw,2rem) 1.4rem;
+  background:#0f1f38;
+  border:1px solid #c5a059b3;
+  border-block-end:0;
+  border-radius:.7rem .7rem 0 0;
+  text-align:center;
+  animation:none;
+}
+.ng-winter-full .wc .wc-cover-meta,
+.ng-winter-full .wc .wc-hero .wc-buttons,
+.ng-winter-full .wc .wc-hero .wc-jump {justify-content:center}
+.ng-winter-full .wc .wc-cover-meta .wc-label {margin:0}
+.ng-winter-full .wc .wc-cover-copy #winter-title {
+  margin:.65rem auto 0;
+  max-width:100%;
+  font-size:clamp(2.05rem,4.3vw,4.25rem);
+  text-wrap:balance;
+}
+.ng-winter-full .wc .wc-cover-copy #winter-title span {display:inline}
+.ng-winter-full .wc .wc-cover-copy p {
+  max-width:54ch;
+  margin:.55rem auto .95rem;
+}
+@media (max-width:760px) {
+  .ng-winter-full .wc .wc-hero {grid-template-rows:clamp(14rem,61vw,24rem) auto}
+  .ng-winter-full .wc .wc-hero .wc-scene img {
+    inset:0;
+    width:100%;
+    object-position:50% 31%;
+  }
+  .ng-winter-full .wc .wc-hero .wc-cover-copy {margin-top:-1.25rem}
+  .ng-winter-full .wc .wc-cover-copy #winter-title span {display:block}
+}
