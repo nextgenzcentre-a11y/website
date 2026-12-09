@@ -114,3 +114,78 @@
 @media print {
  .ng-ep.ep-reader #english-packages .ep-profile-grid .ep-profile-media header { background: transparent !important; color: #0f1f38 !important; }
 }
+
+/* Stacked programme cards, including Android in desktop-site mode. */
+.ng-ep.ep-reader #english-packages .ep-profile-grid{gap:clamp(1.15rem,2.4vw,1.85rem)}
+.ng-ep.ep-reader #english-packages .ep-stacked{
+ display:block;border-radius:.85rem;overflow:hidden;background:#f8ecd7
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media{
+ display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;background:#0f1f38
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media header{
+ display:flex;align-items:center;gap:.8rem;min-height:0;
+ padding:clamp(.8rem,2vw,1.35rem);background:#0f1f38;color:#fff0d6
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media header>div{min-width:0}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-mark{
+ width:clamp(3.8rem,12vw,6.5rem);height:clamp(2.45rem,6vw,3.15rem)
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media .ep-tag{
+ font-size:clamp(.7rem,1.35vw,.82rem);color:#f5cf79;text-transform:none;line-height:1.3
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media h3{
+ font-size:clamp(1.13rem,2.45vw,1.85rem);line-height:1.2;letter-spacing:normal;text-wrap:pretty
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-art{
+ width:100%;border-radius:0;background:#1a3049
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-art>img{
+ display:block;width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;object-position:50% 42%
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-art>figcaption{
+ padding:.4rem clamp(.8rem,2vw,1.35rem);font-size:.75rem
+}
+.ng-ep.ep-reader #english-packages .ep-stacked>.ep-body{
+ display:flex;flex-direction:column;align-items:stretch;gap:1rem;padding:clamp(.95rem,2.75vw,1.6rem)
+}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-facts{gap:.4rem}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-facts>p{font-size:1rem;max-width:72ch}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-pricing{
+ border:0;padding:0;min-width:0;background:none
+}
+.ng-ep.ep-reader #english-packages .ep-fee-highlight{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .95rem;
+ padding:.75rem .9rem;background:#ebd8b4;color:#102039;border-radius:.45rem
+}
+.ng-ep.ep-reader #english-packages .ep-fee-highlight strong{
+ font-size:clamp(1.35rem,3.6vw,2rem);font-weight:900;line-height:1.15;letter-spacing:-.035em
+}
+.ng-ep.ep-reader #english-packages .ep-fee-highlight span{font-size:.87rem;font-weight:720;line-height:1.42}
+.ng-ep.ep-reader #english-packages .ep-fee-details{
+ margin-top:.6rem;border:1px solid #b29969;border-radius:.45rem;background:#f8ecd7
+}
+.ng-ep.ep-reader #english-packages .ep-fee-details>summary{
+ display:list-item;cursor:pointer;min-height:44px;padding:.7rem .85rem;color:#473217;font-weight:850
+}
+.ng-ep.ep-reader #english-packages .ep-fee-details>summary:focus-visible{outline:3px solid #795519;outline-offset:3px}
+.ng-ep.ep-reader #english-packages .ep-fee-details-body{padding:.05rem .85rem .9rem}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-foot{margin:0;padding:0}
+.ng-ep.ep-reader #english-packages .ep-stacked .ep-foot a{min-height:48px}
+@media(max-width:740px){
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-art>img{aspect-ratio:2.35/1}
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-foot a{width:100%}
+}
+@media print{
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media{background:none!important;display:block}
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media header{color:#0f1f38!important;padding:5pt 7pt;border-bottom:1px solid #b79b70}
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-media .ep-tag{color:#69491c}
+ .ng-ep.ep-reader #english-packages .ep-stacked>.ep-body{padding:7pt;gap:5pt}
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-profile-facts>p{font-size:9pt}
+ .ng-ep.ep-reader #english-packages .ep-fee-highlight{padding:4pt;gap:4pt}
+ .ng-ep.ep-reader #english-packages .ep-fee-highlight strong{font-size:12pt}
+ .ng-ep.ep-reader #english-packages .ep-fee-details{border:0;margin:0;background:none}
+ .ng-ep.ep-reader #english-packages .ep-fee-details>summary{min-height:0;padding:4pt 0;font-size:9pt}
+ .ng-ep.ep-reader #english-packages .ep-fee-details-body{padding:0}
+ .ng-ep.ep-reader #english-packages .ep-stacked .ep-foot a{min-height:0}
+}
