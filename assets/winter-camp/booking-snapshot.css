@@ -1,0 +1,17 @@
+/* A parent’s decision facts above the detailed fee table. Keep the original camp art. */
+.wc .wc-booking-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.wc .wc-booking-card { min-width:0; overflow-wrap:anywhere; }
+.wc .wc-booking-card .wc-booking-price { margin:.55rem 0 .75rem; color:var(--ink); }
+.wc .wc-booking-price bdi { display:inline-block; font-size:1.25rem; font-weight:900; }
+.wc .wc-booking-price span { font-size:.83rem; }
+.wc .wc-booking-card dl { margin:0; }
+.wc .wc-booking-card dl>div { border-block-start:1px solid #bda77f; padding:.48rem 0; }
+.wc .wc-booking-card dt { font-weight:850; font-size:.82rem; }
+.wc .wc-booking-card dd { margin:0; font-size:.9rem; line-height:1.48; }
+.wc .wc-booking-note { background:#e6d1a8; border-inline-start:4px solid #8e6224; margin:1rem 0; padding:.7rem 1rem; }
+.wc .wc-booking-note h3 { font-size:1rem; margin:0 0 .28rem; }
+.wc .wc-booking-note p { font-size:.91rem; }
+.wc .wc-booking-itinerary { background:#f6e9d4; border:1px solid #bda77f; margin-block:1rem 0; padding:.75rem 1rem; }
+.wc .wc-booking-itinerary summary { cursor:pointer; font-weight:800; }
+.wc .wc-booking-itinerary p { margin:.6rem 0 0; }
+@media(max-width:760px){ .wc .wc-booking-grid {grid-template-columns:minmax(0,1fr);} }

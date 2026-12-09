@@ -1,0 +1,68 @@
+/* Home only, shared by the crawlable and interactive editions. */
+.ng-study-plan {
+  background: #f0e3d2;
+  border-block: 1px solid #c5a059;
+  color: #0f1f38;
+  padding: clamp(1.5rem, 3.6vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+}
+.ng-study-plan-inner { max-width: 76rem; margin-inline: auto; }
+.ng-study-plan #ng-study-plan-title {
+  color: #0f1f38;
+  font: 800 clamp(1.45rem, 3.2vw, 2rem)/1.2 Montserrat, system-ui, sans-serif;
+  margin: 0 0 1rem;
+}
+.ng-study-plan .ng-study-plan-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ng-study-plan .ng-study-plan-steps li {
+  background: #f7ebd9;
+  border: 1px solid #b99d72;
+  border-radius: .625rem;
+  display: flex;
+  align-items: flex-start;
+  gap: .625rem;
+  margin: 0;
+  padding: .85rem;
+}
+.ng-study-plan .ng-study-plan-step {
+  background: #0f1f38;
+  border-radius: 50%;
+  color: #edc675;
+  display: grid;
+  flex: 0 0 1.85rem;
+  font-size: .72rem;
+  font-weight: 800;
+  height: 1.85rem;
+  place-items: center;
+}
+.ng-study-plan .ng-study-plan-steps h3 {
+  background: none;
+  border: 0;
+  color: #0f1f38;
+  font: 800 .95rem/1.25 Montserrat, system-ui, sans-serif;
+  margin: .16rem 0 .32rem;
+  padding: 0;
+}
+.ng-study-plan .ng-study-plan-steps a {
+  color: #755119;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.ng-study-plan .ng-study-plan-steps a:hover { color: #0f1f38; }
+.ng-study-plan .ng-study-plan-steps a:focus-visible {
+  outline: 2px solid #0f1f38;
+  outline-offset: 3px;
+}
+.ng-study-plan .ng-study-plan-steps p {
+  color: #243955;
+  font-size: .84rem;
+  line-height: 1.45;
+  margin: 0;
+}
+@media (max-width: 960px) { .ng-study-plan .ng-study-plan-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ng-study-plan .ng-study-plan-steps { grid-template-columns: minmax(0, 1fr); } }
