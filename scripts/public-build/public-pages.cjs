@@ -5,6 +5,7 @@ const { fullBleedHero } = require('./full-bleed-hero.cjs');
 const {homepage} = require('./public-home.cjs');
 const {sharedHome} = require('./shared-home-locales.cjs');
 const {coursePage} = require('./public-course.cjs');
+const {historicalCourse,markHistoricalLinks,markHistoricalFinder} = require('./historical-course.cjs');
 const {localizeHtml,writeSearchIndexes} = require('./catalog-locales.cjs');
 const {localize,label} = require('./site-locales.cjs');
 const assets = require('../../assets/nextgenz-v8/media.json');
@@ -139,6 +140,7 @@ for(const url of pages){
   $('body').addClass('nz-page '+(stays?'nz-stays':(course?'nz-programme':'nz-legacy'))+(uni?' nz-uni':''));
   if(course){
     coursePage($,url,lang,assets.universities[course.code.toUpperCase()],course);
+    historicalCourse($,main,english,lang);
     $('head link[rel="stylesheet"]').filter((_,n)=>/\/(?:guides\/style|programmes\/catalog|assets\/public-interactions)\.css/.test($(n).attr('href')||'')).remove();
     $('head script[src*="nextgenz-motion"]').remove();
     stats.courses++;
@@ -157,7 +159,9 @@ for(const url of pages){
     if(catalogue && !uni) panel.html(media(catalogueHero(english),lang,'(max-width: 710px) calc(100vw - 2rem), (max-width: 1200px) 47vw, 554px',true));
     else panel.find('img[srcset]').attr('sizes','(max-width: 710px) calc(100vw - 2rem), (max-width: 1200px) 47vw, 554px');
   }
+  if(url==='/programmes/find/')markHistoricalFinder($);
   if(catalogue && !course){
+    markHistoricalLinks($,main,lang);
     const directory=main.find('a.tile[href*="/universities/"]');
     directory.each((_,a)=>{
       const link=$(a), code=link.attr('href').match(/\/universities\/([^/]+)\.html$/)?.[1].toUpperCase(), entry=assets.universities[code], panel=link.find('.ng-card-photo');
