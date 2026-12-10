@@ -216,6 +216,14 @@ module.exports = {
     },
   },
   UKM: {
+    "Bachelor of Social Sciences (Psychology)": {
+      sourceUrl: "https://www.ukm.my/studyukm/psychology-bachelor-of-social-sciences-hons/",
+      overview: ["This UKM Bangi degree covers basic and applied psychology, including how people think, feel and behave. It is an undergraduate route, not clinical psychology training.", "تغطي هذه الدرجة في حرم UKM بانغي علم النفس الأساسي والتطبيقي، بما في ذلك التفكير والمشاعر والسلوك. وهي درجة بكالوريوس وليست تدريباً في علم النفس السريري.", "该课程在UKM万宜校区开设，涵盖基础和应用心理学，包括思维、情绪与行为。这是本科课程，不是临床心理学专业训练。"],
+      duration: ["3.5 years (7 semesters) on StudyUKM; confirm the route before applying", "ثلاث سنوات ونصف (سبعة فصول) بحسب StudyUKM؛ تحقّق من المسار قبل التقديم", "StudyUKM列为3.5年（7学期）；申请前请核实所选方向"],
+      intake: ["September, as listed by StudyUKM", "سبتمبر بحسب StudyUKM", "StudyUKM列出的入学月份为9月"],
+      curriculum: ["UKM’s psychology centre describes a supervised dissertation in which students design and analyse their own study, plus an eight-week psychology-related placement. Confirm the study plan for your route.", "يوضح مركز علم النفس في UKM أن الطالب يصمّم بحثه ويحلّله بإشراف أكاديمي، ويكمل تدريباً عملياً ذا صلة بعلم النفس لمدة ثمانية أسابيع. تحقّق من خطة مسارك.", "UKM心理学中心介绍了由导师指导、学生独立设计与分析的毕业研究，以及八周与心理学相关的实习。请核实所选方向的培养方案。"],
+      entry: ["StudyUKM asks international applicants for 12 years of schooling and a recognised high-school qualification. Check the published subject and English requirements and whether your route requires an interview.", "تشترط StudyUKM للمتقدمين الدوليين إتمام اثنتي عشرة سنة دراسية والحصول على شهادة ثانوية معترف بها. تحقّق من شروط المواد والإنجليزية، وما إذا كان مسارك يتطلب مقابلة.", "StudyUKM要求国际申请人完成12年学校教育并持获认可的高中学历。请核实公布的科目和英语要求，以及所选方向是否需要面试。"],
+    },
     "Bachelor of Audiology with Honours": {
       sourceUrl: "https://www.ukm.my/studyukm/bachelor-of-audiology-with-honours/",
       duration: ukmHealthDuration,
@@ -453,6 +461,14 @@ module.exports = {
     },
   },
   UPSI: {
+    "Diploma in Music": {
+      sourceUrl: "https://kemasukan.upsi.edu.my/wp-content/uploads/2025/06/Syarat-Kemasukan.pdf#page=10",
+      overview: ["UPSI’s Diploma in Music combines musicianship, performance and music production. It is a different award from the Bachelor of Education (Music).", "يجمع دبلوم الموسيقى في UPSI بين المهارات الموسيقية والأداء والإنتاج. وهو مؤهل مختلف عن بكالوريوس التربية في الموسيقى.", "UPSI的音乐文凭结合音乐素养、表演和音乐制作，与音乐教育学士是不同的资格。"],
+      mode: ["Full-time according to the Malaysian Qualifications Register", "دوام كامل بحسب سجل المؤهلات الماليزي", "马来西亚资格名录列为全日制"],
+      duration: ["UPSI’s faculty profile lists 2.5 years; the qualifications register lists 3 years. Confirm the timetable for your intake.", "يذكر دليل الكلية في UPSI سنتين ونصف، بينما يذكر سجل المؤهلات ثلاث سنوات. تحقّق من مدة دفعتك قبل التقديم.", "UPSI学院简介列为2.5年，资格名录列为3年。申请前请向校方核实当期学制。"],
+      curriculum: ["UPSI’s published study guide includes music theory, ensemble or choir, songwriting and digital audio production. Its 2025 industrial training guide lists a 12-week placement for the music diploma.", "يشمل دليل الدراسة في UPSI نظرية الموسيقى والعزف الجماعي أو الغناء الجماعي وتأليف الأغاني والإنتاج الصوتي الرقمي. ويذكر دليل التدريب لعام 2025 تدريباً عملياً مدته 12 أسبوعاً.", "UPSI学习指南涵盖乐理、合奏或合唱、歌曲创作和数字音频制作。该校2025年实习指南列出十二周的实习。"],
+      entry: ["UPSI’s admissions guide asks for an English self-introduction, two contrasting performance pieces and one unaccompanied song, plus a faculty interview. Confirm the submission format and academic eligibility for your intake.", "يطلب دليل القبول في UPSI تعريفاً بالنفس بالإنجليزية، وأداء مقطوعتين متباينتين وأغنية بلا مصاحبة، إلى جانب مقابلة الكلية. تحقّق من صيغة الإرسال وشروط القبول لدفعتك.", "UPSI招生指南要求英文自我介绍、两首风格有对比的演奏或演唱作品、一首无伴奏歌曲，以及学院面试。请核实当期提交方式和学术资格。"],
+    },
     "Doctor of Education (EdD)": {
       sourceUrl: "https://ips.upsi.edu.my/programmes-offered/doctor-of-education/",
       overview: ["UPSI’s EdD focuses on leadership and educational policy, with an emphasis on decision-making in education organisations.","يركّز دكتور التربية في جامعة السلطان إدريس على القيادة والسياسة التعليمية واتخاذ القرارات في المؤسسات التعليمية.","苏丹依德理斯教育大学的教育博士聚焦教育领导力、政策与机构决策。"],
