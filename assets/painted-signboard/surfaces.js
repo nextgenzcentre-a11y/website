@@ -29,9 +29,9 @@
  const labels='.ng-eyebrow,.ng-time-pill,.ng-step-card [class*="tracking"],.wc-label,.wc-season,.sc-label,.ng-preview-eyebrow,.ng-centre-photo-label,.shop-guide .eyebrow,.ng-teaser-label,.product-card .product-info [class*="status"]';
  const artwork=[
   ['.ng-preview-about .ng-preview-panorama-photo','kl-golden-skyline.webp'],
-  ['.ng-preview-services .ng-preview-panorama-photo','nextgenz-advisory.webp'],
+  ['.ng-preview-services .ng-preview-panorama-photo','application-checklist.webp'],
   ['.ng-preview-process .ng-preview-panorama-photo','student-airport-arrival.webp'],
-  ['.ng-preview-faq .ng-preview-panorama-photo','programme-research.webp'],
+  ['.ng-preview-faq .ng-preview-panorama-photo','nextgenz-advisory.webp'],
   ['#student-life .ng-immersive-image','hero-study-1680.webp'],
   ['.ng-wide-page-services .ng-wide-page-photo img','hero-study-1680.webp'],
   ['.ng-wide-page-process .ng-wide-page-photo img','student-airport-arrival.webp'],

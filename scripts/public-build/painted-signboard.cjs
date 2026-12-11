@@ -7,7 +7,17 @@ const {coverage,counts}=require('./painted-coverage.cjs');
 const {primary,secondary}=require('../../assets/painted-signboard/surfaces.js');
 const arp='/assets/painted-signboard/art/';
 const artExists=name=>fs.existsSync(path.join(root,arp.slice(1),name));
-const localizedIllustration={en:'NextGenz illustration · Not a photograph of a real location or event.',ar:'رسم توضيحي من نكست جينز، وليس صورة لمكان أو فعالية حقيقية.',zh:'NextGenz 插画；非真实地点或活动照片。',fr:'Illustration NextGenz, et non une photo d’un lieu ou événement réel.',ms:'Ilustrasi NextGenz, bukan foto lokasi atau acara sebenar.'};
+const winterAlt={en:'Children and a camp guide explore Kuala Lumpur',ar:'أطفال ومرشد المخيم يستكشفون كوالالمبور',zh:'孩子们与营地向导一起探索吉隆坡'};
+const lifeLinks={
+ 'kl-rail.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Plan your campus commute'],
+ 'student-airport-arrival.webp':['/guides/malaysia-student-visa-emgs-guide.html#arrival','Read the arrival guide'],
+ 'malaysia-mamak.webp':['/guides/cost-of-studying-in-malaysia.html#daily-costs','See food and daily costs']
+};
+const guideAnchors={
+ 'guides/first-weeks-accommodation-malaysia.html':['Make the campus journey part of the decision','campus-journey'],
+ 'guides/malaysia-student-visa-emgs-guide.html':['After arriving in Malaysia','arrival'],
+ 'guides/cost-of-studying-in-malaysia.html':['Meals, transport and daily life','daily-costs']
+};
 const catalog={
 'why-malaysia.html':['life','Life between classes'],
 'about-nextgenz-centre.html':['services','What it looks like to get started'],
@@ -113,9 +123,15 @@ function transform(file) {
  const content=main.length?main:$('body');
  if(!isShop) resourceButtons($,content);
  const lang=($('html').attr('lang')||'en').split('-')[0];
- const label=localizedIllustration[lang]||localizedIllustration.en;
+ const anchor=guideAnchors[file];
+ if(anchor){
+   const heading=main.find('h2').filter((_,e)=>$(e).text().trim()===anchor[0]).first();
+   if(!heading.length)throw Error('Missing scene destination '+file);
+   if(!(heading.attr('id')||'').length)heading.attr('id',anchor[1]);
+   else if(heading.attr('id')!==anchor[1])heading.before($('<span class="ps-jump-target" aria-hidden="true"></span>').attr('id',anchor[1]));
+ }
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=7"><script defer src="/assets/painted-signboard/surfaces.js?v=2"></script>');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=8"><script defer src="/assets/painted-signboard/surfaces.js?v=3"></script>');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
@@ -143,7 +159,7 @@ function transform(file) {
    if(localized==='guides/summer-winter-camps-malaysia.html'&&artExists('hero-winter-1680.webp')){
      const winter=opening.find('picture.wc-scene').first();
      if(winter.length){
-       const next=heroMarkup($,'winter',label).addClass('wc-scene');
+       const next=heroMarkup($,'winter',winterAlt[lang]||winterAlt.en).addClass('wc-scene');
        next.find('source').attr('media','(max-width: 760px)');
        winter.replaceWith(next); edits.hero++;
      }
@@ -153,9 +169,6 @@ function transform(file) {
      if(block.length){
        block.empty().append(heroMarkup($,key,''));
        opening.attr('data-ps-hero',key);
-       const caption=opening.find('.ng-fb-caption').first();
-       if(caption.length)caption.text(label);
-       else opening.find('.ng-fb-frame').append($('<p class="ng-fb-caption ps-illustration-label"></p>').text(label));
        edits.hero++;
      }
    }
@@ -169,11 +182,19 @@ function transform(file) {
        const section=$('<section class="ps-scenes"></section>').attr('aria-label',group[1]);
        section.append($('<h2></h2>').text(group[1]));
        const grid=$('<div class="ps-scene-grid"></div>');
-       rows.slice(group[2]||0,(group[2]||0)+3).forEach(item=>grid.append($('<figure></figure>').append(
-         $('<img>').attr({src:arp+item.file,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'}),
-         $('<figcaption></figcaption>').text(item.caption)
-       )));
-       section.append(grid,$('<p class="ps-illustration-label"></p>').text(label));
+       if(file==='why-malaysia.html')section.attr('id','life-between-classes');
+       rows.slice(group[2]||0,(group[2]||0)+3).forEach(item=>{
+         const image=$('<img>').attr({src:arp+item.file,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'});
+         const title=$('<strong>').text(item.caption);
+         const href=file==='why-malaysia.html'?lifeLinks[item.file]:null;
+         const figure=$('<figure></figure>');
+         if(href){
+           const content=$('<a class="ps-scene-link"></a>').attr('href',href[0]).append(image,$('<span class="ps-scene-caption"></span>').append(title,$('<span class="ps-scene-next"></span>').text(href[1]+' →')));
+           figure.append(content);
+         }else figure.append(image,$('<figcaption></figcaption>').text(item.caption));
+         grid.append(figure);
+       });
+       section.append(grid);
        main.append(section); edits.sections++;
      }
    }
