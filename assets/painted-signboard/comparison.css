@@ -58,7 +58,7 @@ html[data-ng-painted] [data-ps-comparison] td [data-ng-action=fee][data-ps-contr
   }
   html[data-ng-painted] [data-ps-comparison] .catalog-table tbody td {
     display: block; min-inline-size: 0; padding: 0;
-    border: 0; background: transparent; box-shadow: none;
+    border: 0; background: transparent !important; box-shadow: none;
   }
   html[data-ng-painted] [data-ps-comparison] .ps-cell-label {
     display: block; margin-block-end: .18rem;
