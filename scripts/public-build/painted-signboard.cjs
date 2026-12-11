@@ -92,7 +92,7 @@ function transform(file) {
  const lang=($('html').attr('lang')||'en').split('-')[0];
  const label=localizedIllustration[lang]||localizedIllustration.en;
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=3">');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=4">');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
