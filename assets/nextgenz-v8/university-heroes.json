@@ -1,44 +1,44 @@
 {
   "UM": {
-    "src": "/assets/nextgenz-v8/universities/um-outdoor-study-group.webp",
+    "src": "/assets/nextgenz-v8/universities/um-painted-life-sciences.webp",
     "width": 1672,
     "height": 941,
-    "srcset": "/assets/nextgenz-v8/universities/um-outdoor-study-group-480.webp 480w, /assets/nextgenz-v8/universities/um-outdoor-study-group-768.webp 768w, /assets/nextgenz-v8/universities/um-outdoor-study-group-1200.webp 1200w, /assets/nextgenz-v8/universities/um-outdoor-study-group.webp 1672w",
+    "srcset": "/assets/nextgenz-v8/universities/um-painted-life-sciences-480.webp 480w, /assets/nextgenz-v8/universities/um-painted-life-sciences-768.webp 768w, /assets/nextgenz-v8/universities/um-painted-life-sciences-1200.webp 1200w, /assets/nextgenz-v8/universities/um-painted-life-sciences.webp 1672w",
     "kind": "illustration",
     "alt": {
-      "en": "Illustration of students comparing notes around a laptop outdoors.",
-      "ar": "صورة توضيحية تُظهر طلاب يقارنون ملاحظاتهم حول حاسوب محمول في الهواء الطلق.",
-      "zh": "插图中，学生在户外围坐在笔记本电脑旁核对笔记。",
-      "fr": "Sur cette illustration, des étudiants comparent leurs notes autour d’un ordinateur en plein air.",
-      "ms": "Ilustrasi pelajar membandingkan nota di hadapan komputer riba di luar bangunan."
+      "en": "Illustration of life sciences students examining plants and using a microscope in a greenhouse.",
+      "ar": "رسم توضيحي لطلاب علوم الحياة يفحصون النباتات ويستخدمون المجهر في بيت زجاجي.",
+      "zh": "插画描绘生命科学专业学生在温室内观察植物并使用显微镜。",
+      "fr": "Illustration d’étudiants en sciences de la vie qui observent des plantes et utilisent un microscope dans une serre.",
+      "ms": "Ilustrasi pelajar sains hayat mengkaji tumbuhan dan menggunakan mikroskop di rumah hijau."
     }
   },
   "USM": {
-    "src": "/assets/nextgenz-v8/universities/usm-books-and-laptop.webp",
+    "src": "/assets/nextgenz-v8/universities/usm-painted-teaching-studio.webp",
     "width": 1672,
     "height": 941,
-    "srcset": "/assets/nextgenz-v8/universities/usm-books-and-laptop-480.webp 480w, /assets/nextgenz-v8/universities/usm-books-and-laptop-768.webp 768w, /assets/nextgenz-v8/universities/usm-books-and-laptop-1200.webp 1200w, /assets/nextgenz-v8/universities/usm-books-and-laptop.webp 1672w",
+    "srcset": "/assets/nextgenz-v8/universities/usm-painted-teaching-studio-480.webp 480w, /assets/nextgenz-v8/universities/usm-painted-teaching-studio-768.webp 768w, /assets/nextgenz-v8/universities/usm-painted-teaching-studio-1200.webp 1200w, /assets/nextgenz-v8/universities/usm-painted-teaching-studio.webp 1672w",
     "kind": "illustration",
     "alt": {
-      "en": "Illustration of a study group discussing a book and a laptop at an outdoor table.",
-      "ar": "صورة توضيحية تُظهر مجموعة تتناقش حول كتاب وحاسوب محمول على طاولة خارجية.",
-      "zh": "插图中，一组学生在户外桌旁对照书本和笔记本电脑讨论。",
-      "fr": "Sur cette illustration, un groupe discute autour d’un livre et d’un ordinateur à une table en plein air.",
-      "ms": "Ilustrasi sekumpulan pelajar berbincang sambil merujuk buku dan komputer riba di meja luar."
+      "en": "Illustration of teacher-education students planning a classroom lesson with a solar-system model.",
+      "ar": "رسم توضيحي لطلاب إعداد المعلمين يخططون لدرس باستخدام مجسم للنظام الشمسي.",
+      "zh": "插画描绘教师教育专业学生使用太阳系模型准备课堂教学。",
+      "fr": "Illustration d’étudiants en formation à l’enseignement préparant un cours avec une maquette du système solaire.",
+      "ms": "Ilustrasi pelajar pendidikan guru merancang pelajaran menggunakan model sistem suria."
     }
   },
   "UKM": {
-    "src": "/assets/nextgenz-v8/universities/ukm-outdoor-discussion.webp",
+    "src": "/assets/nextgenz-v8/universities/ukm-painted-dental-simulation.webp",
     "width": 1672,
     "height": 941,
-    "srcset": "/assets/nextgenz-v8/universities/ukm-outdoor-discussion-480.webp 480w, /assets/nextgenz-v8/universities/ukm-outdoor-discussion-768.webp 768w, /assets/nextgenz-v8/universities/ukm-outdoor-discussion-1200.webp 1200w, /assets/nextgenz-v8/universities/ukm-outdoor-discussion.webp 1672w",
+    "srcset": "/assets/nextgenz-v8/universities/ukm-painted-dental-simulation-480.webp 480w, /assets/nextgenz-v8/universities/ukm-painted-dental-simulation-768.webp 768w, /assets/nextgenz-v8/universities/ukm-painted-dental-simulation-1200.webp 1200w, /assets/nextgenz-v8/universities/ukm-painted-dental-simulation.webp 1672w",
     "kind": "illustration",
     "alt": {
-      "en": "Illustration of four students discussing their work under the trees.",
-      "ar": "صورة توضيحية تُظهر أربعة طلاب يناقشون عملهم تحت الأشجار.",
-      "zh": "插图中，四名学生在树荫下讨论作业。",
-      "fr": "Sur cette illustration, quatre étudiants échangent sur leur travail à l’ombre des arbres.",
-      "ms": "Ilustrasi empat pelajar berbincang tentang tugasan di bawah pokok."
+      "en": "Illustration of dentistry students learning with a dental simulation mannequin.",
+      "ar": "رسم توضيحي لطلاب طب الأسنان يتدربون باستخدام دمية محاكاة.",
+      "zh": "插画描绘牙科学生使用牙科模拟人进行练习。",
+      "fr": "Illustration d’étudiants en dentisterie utilisant un mannequin de simulation.",
+      "ms": "Ilustrasi pelajar pergigian berlatih menggunakan patung simulasi pergigian."
     }
   },
   "UPM": {
@@ -252,17 +252,17 @@
     }
   },
   "MMU": {
-    "src": "/assets/nextgenz-v8/universities/mmu-digital-study-outdoors.webp",
+    "src": "/assets/nextgenz-v8/universities/mmu-painted-digital-media.webp",
     "width": 1672,
     "height": 941,
-    "srcset": "/assets/nextgenz-v8/universities/mmu-digital-study-outdoors-480.webp 480w, /assets/nextgenz-v8/universities/mmu-digital-study-outdoors-768.webp 768w, /assets/nextgenz-v8/universities/mmu-digital-study-outdoors-1200.webp 1200w, /assets/nextgenz-v8/universities/mmu-digital-study-outdoors.webp 1672w",
+    "srcset": "/assets/nextgenz-v8/universities/mmu-painted-digital-media-480.webp 480w, /assets/nextgenz-v8/universities/mmu-painted-digital-media-768.webp 768w, /assets/nextgenz-v8/universities/mmu-painted-digital-media-1200.webp 1200w, /assets/nextgenz-v8/universities/mmu-painted-digital-media.webp 1672w",
     "kind": "illustration",
     "alt": {
-      "en": "Illustration of students using a laptop and tablet at an outdoor table.",
-      "ar": "صورة توضيحية تُظهر طلاب يستخدمون حاسوباً محمولاً وجهازاً لوحياً على طاولة في الهواء الطلق.",
-      "zh": "插图中，学生在户外的桌旁使用笔记本电脑和平板电脑。",
-      "fr": "Sur cette illustration, des étudiants utilisent un ordinateur et une tablette à une table en plein air.",
-      "ms": "Ilustrasi pelajar menggunakan komputer riba dan tablet di meja luar."
+      "en": "Illustration of digital media students designing an animation storyboard in a teaching lab.",
+      "ar": "رسم توضيحي لطلاب الإعلام الرقمي يصممون لوحة قصة للرسوم المتحركة في مختبر تعليمي.",
+      "zh": "插画描绘数字媒体专业学生在教学实验室设计动画分镜。",
+      "fr": "Illustration d’étudiants en médias numériques qui conçoivent un scénarimage d’animation dans un laboratoire pédagogique.",
+      "ms": "Ilustrasi pelajar media digital mereka bentuk papan cerita animasi di makmal pengajaran."
     }
   },
   "NILAI": {

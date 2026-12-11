@@ -59,15 +59,23 @@ function coverage($,content,file){
  const src=opening.attr('src')||'';
  const code=name.match(/^programmes\/universities\/([^/.]+)\.html$/)?.[1];
  const campus=code&&byUniversity[code];
- // A university banner uses its own full-resolution artwork, not a small
- // catalogue thumbnail. Photos remain genuine. Use a dedicated art panel.
- if(campus&&opening.length&&fs.existsSync(path.join(root,campus.src.slice(1)))){
-   opening.attr({src:campus.src,width:campus.width,height:campus.height,sizes:'(max-width: 760px) 100vw, 56vw'});
-   if(campus.srcset)opening.attr('srcset',campus.srcset);
+ const courseCode=name.match(/^programmes\/courses\/([^/]+)\//)?.[1];
+ const courseCampus=courseCode&&byUniversity[courseCode];
+ const legacyCampus=courseCampus?.kind==='illustration'&&src.startsWith('/assets/nextgenz-v8/universities/');
+ const lang=($('html').attr('lang')||'en').split('-')[0];
+ function useCampus(entry){
+   opening.attr({src:entry.src,width:entry.width,height:entry.height,
+     sizes:'(max-width: 820px) 100vw, 55vw',alt:entry.alt?.[lang]||entry.alt?.en||''});
+   if(entry.srcset)opening.attr('srcset',entry.srcset);
    else opening.removeAttr('srcset');
    opening.closest('[data-ng-full-bleed]').attr('data-ps-campus-hero','');
    counts.pictures++;
- } else if(src.startsWith('/assets/nextgenz-v8/editorial/')||approvedImages.has(src)||src.startsWith('/assets/nextgenz-v7/sections/')){
+ }
+ // A university banner uses its own full-resolution artwork, not a small
+ // catalogue thumbnail. Photos remain genuine. Use a dedicated art panel.
+ if(campus&&opening.length&&fs.existsSync(path.join(root,campus.src.slice(1)))){
+   useCampus(campus);
+ } else if(src.startsWith('/assets/nextgenz-v8/editorial/')||approvedImages.has(src)||legacyCampus||src.startsWith('/assets/nextgenz-v7/sections/')){
    const hero=content.find('[data-ng-full-bleed]').first();
    if(hero.is('[data-ng-full-bleed="stayGuide"]')){
      picture($,opening,relatedArt[name.split('/').pop()]||'kl-neighbourhood.webp');
@@ -76,8 +84,8 @@ function coverage($,content,file){
      const subject=themeName(name);
      const surface=distinctLevels[name.match(/levels\/([^/.]+)\.html$/)?.[1]]||subject;
      // Generic course names can keep their institution's full artwork.
-     if(approvedImages.has(src)&&/^(?:campus-walkway|programme-research|student-orientation|university-open-day)\.webp$/.test(surface)){
-       hero.attr('data-ps-campus-hero','');counts.pictures++;
+     if(courseCampus?.kind==='illustration'&&(approvedImages.has(src)||legacyCampus)&&/^(?:campus-walkway|programme-research|student-orientation|university-open-day)\.webp$/.test(surface)){
+       useCampus(courseCampus);
      }else{
        picture($,opening,surface);hero.attr('data-ps-scene-hero','');
      }

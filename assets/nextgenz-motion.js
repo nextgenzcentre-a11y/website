@@ -1,6 +1,6 @@
 // Animate once as public content enters the viewport. Everything is readable before JS runs.
 (() => {
-  if (!('IntersectionObserver' in window)) return;
+  if (document.documentElement.hasAttribute('data-ng-painted') || !('IntersectionObserver' in window)) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const targets = '.ng-home-preview, .ng-market .ng-service-card, main .tile, main .catalog-wide > h2, main .article h2, main .section > .wrap > h2';
   let observer, changes;

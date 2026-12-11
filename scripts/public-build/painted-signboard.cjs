@@ -68,9 +68,10 @@ const catalog={
 const edits={documents:0,sections:0,hero:0,resourceButtons:0,artBackfills:0,missingArt:0,protected:0};
 function heroMarkup($,key,alt){
  const original=arp+'hero-'+key;
+ const width=key==='why'?1672:1680, height=key==='why'?941:690;
  return $('<picture></picture>').append(
    $('<source>').attr({media:'(max-width: 700px)',srcset:original+'-mobile.webp'}),
-   $('<img>').attr({src:original+'-1680.webp',srcset:original+'-960.webp 960w, '+original+'-1680.webp 1680w',sizes:'100vw',width:'1680',height:'690',decoding:'async',fetchpriority:'high',alt})
+   $('<img>').attr({src:original+'-1680.webp',srcset:original+'-960.webp 960w, '+original+'-1680.webp '+width+'w',sizes:key==='why'?'(max-width: 820px) 100vw, 55vw':'100vw',width,height,decoding:'async',fetchpriority:'high',alt})
  );
 }
 const paletteArt=JSON.parse(fs.readFileSync(path.join(root,'assets/painted-signboard/image-registry.json'),'utf8'));
@@ -171,22 +172,21 @@ function transform(file) {
    if(unique.size<7)throw Error('English centre anchors incomplete: '+file);
  }
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=11"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script>');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=11"><link rel="stylesheet" href="/assets/painted-signboard/static-campus.css?v=1"><link rel="stylesheet" href="/assets/painted-signboard/motion.css?v=1"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script><script defer src="/assets/painted-signboard/motion.js?v=5"></script>');
+ $('head script[src^="/assets/nextgenz-motion.js"]').attr('src','/assets/nextgenz-motion.js?v=painted-1');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
  head.find('a[href*="wa.me"],a[href*="/registerasstudent"]').filter((_,e)=>$(e).hasClass('nav-action')||$(e).hasClass('ng-nav-cta')||$(e).hasClass('rounded-full')).attr('data-ps-control','primary');
  if(isHome){
    $('html').attr('data-ps-home','');
-   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=4"></script>');
+   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style>');
    const studyImages=['programme-research.webp','business-case-study.webp','application-checklist.webp','student-airport-arrival.webp'];
    $('.ng-study-plan-steps > li').each((i,n)=>{
      const name=studyImages[i];
      if(name&&artExists(name)) $(n).prepend($('<img class="ps-step-art">').attr({src:arp+name,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'}));
    });
    edits.hero++;
- }else if(!isShop){
-   $('head').append('<script defer src="/assets/painted-signboard/motion.js?v=4"></script>');
  }
  if(!isHome&&!isShop){
    const opening=main.find('[data-ng-full-bleed],[data-ng-public-hero],.wc-hero,.sc-hero').first();
@@ -195,7 +195,7 @@ function transform(file) {
       el.attr('data-ps-control',/ghost|outline|secondary|btn-alt|\balt\b/.test(c)?'secondary':'primary');
    });
    const localized=file.replace(/(^|\/)(ar|zh|fr|ms)\//,(_,pre)=>pre);
-   const key=localized==='guides/english-courses-in-malaysia.html'?'english':localized==='guides/how-to-study-in-malaysia.html'?'study':null;
+   const key=localized==='guides/english-courses-in-malaysia.html'?'english':localized==='guides/how-to-study-in-malaysia.html'?'study':localized==='why-malaysia.html'?'why':null;
    if(localized==='guides/summer-winter-camps-malaysia.html'&&artExists('hero-winter-1680.webp')){
      const winter=opening.find('picture.wc-scene').first();
      if(winter.length){
@@ -209,6 +209,7 @@ function transform(file) {
      if(block.length){
        block.empty().append(heroMarkup($,key,''));
        opening.attr('data-ps-hero',key);
+       if(key==='why')opening.attr('data-ps-scene-hero','');
        edits.hero++;
      }
    }

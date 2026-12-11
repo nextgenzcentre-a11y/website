@@ -1,0 +1,43 @@
+/* Separate art and text lanes on one seamless canvas. Real property photos,
+   shop products and layouts outside these artwork-only mastheads are unchanged. */
+html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero]){
+ position:relative;display:grid;align-items:stretch;gap:0;padding:0;background:#0f1f38;
+}
+html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image{
+ inset:0;width:100%;border:0;border-radius:0;box-shadow:none;overflow:hidden;
+}
+html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image::after{content:none}
+html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-frame{
+ min-width:0;width:100%;box-sizing:border-box;
+}
+@media(min-width:821px){
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero]){
+   grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+   min-height:clamp(24rem,37vw,34rem);
+ }
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-frame{
+   grid-area:1/1;align-self:center;padding:clamp(1.4rem,3.5vw,4rem);z-index:1;
+ }
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image{
+   grid-area:1/2;position:absolute;height:100%;aspect-ratio:auto;
+   mask-image:linear-gradient(to right,transparent,black 13%);
+ }
+ html[data-ng-painted][dir=rtl] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image{
+   mask-image:linear-gradient(to left,transparent,black 13%);
+ }
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image img{object-fit:cover;object-position:50% 30%}
+}
+@media(max-width:820px){
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero]){
+   grid-template-columns:minmax(0,1fr);min-height:0;
+ }
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image{
+   position:relative;grid-area:1/1;height:auto;aspect-ratio:16/9;
+   mask-image:linear-gradient(to top,transparent,black 16%);
+ }
+ html[data-ng-painted] body.nz-page main [data-ps-scene-hero]:not([data-ps-hero="why"])>.ng-fb-image{aspect-ratio:620/420}
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-image img{object-fit:cover;object-position:center}
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-frame{
+   grid-area:2/1;padding:1.35rem clamp(1rem,4.5vw,2.25rem) 1.65rem;
+ }
+}
