@@ -326,3 +326,7 @@ html[data-ng-painted] .ng-articles-hub .ng-article-card:nth-child(even){backgrou
 html[data-ng-painted] .wc-jump{display:flex!important;justify-content:center;margin-block:.8rem}
 html[data-ng-painted] .ng-centre-card [class*="tracking-widest"]{color:#fff0d6}
 html[data-ng-painted] #products .detail-link{text-align:center}
+/* Preserve breathing room at the edges even before utility CSS has loaded. */
+html[data-ng-painted] .ng-teaser-head{padding:1rem max(1rem,3vw);gap:1rem}
+html[data-ng-painted] .ng-teaser-head>div{min-inline-size:0;flex:1}
+html[data-ng-painted] .ng-teaser-head>button{flex:0 0 auto;max-inline-size:8rem}
