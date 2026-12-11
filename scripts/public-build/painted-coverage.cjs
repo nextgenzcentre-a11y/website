@@ -108,7 +108,7 @@ function coverage($,content,file){
    paint(link);
  });
  if(name==='why-malaysia.html'){
-   picture($,opening,'hero-study-1680.webp');
+   if(!opening.closest('[data-ps-hero=why]').length)picture($,opening,'hero-study-1680.webp');
    const mainFigure=content.find('.ng-why-editorial figure').first();
    picture($,mainFigure.find('img').first(),'kl-golden-skyline.webp');
    const degreeCopy=content.find('.ng-why-editorial .ng-why-copy').first();

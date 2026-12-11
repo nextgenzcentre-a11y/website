@@ -172,7 +172,7 @@ function transform(file) {
    if(unique.size<7)throw Error('English centre anchors incomplete: '+file);
  }
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=11"><link rel="stylesheet" href="/assets/painted-signboard/static-campus.css?v=1"><link rel="stylesheet" href="/assets/painted-signboard/motion.css?v=1"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script><script defer src="/assets/painted-signboard/motion.js?v=5"></script>');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=11"><link rel="stylesheet" href="/assets/painted-signboard/static-campus.css?v=2"><link rel="stylesheet" href="/assets/painted-signboard/motion.css?v=1"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script><script defer src="/assets/painted-signboard/motion.js?v=5"></script>');
  $('head script[src^="/assets/nextgenz-motion.js"]').attr('src','/assets/nextgenz-motion.js?v=painted-1');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
@@ -209,7 +209,10 @@ function transform(file) {
      if(block.length){
        block.empty().append(heroMarkup($,key,''));
        opening.attr('data-ps-hero',key);
-       if(key==='why')opening.attr('data-ps-scene-hero','');
+       if(key==='why'){
+         opening.attr('data-ps-scene-hero','');
+         $('meta[property="og:image"]').attr('content','https://www.nextgenzcentre.space'+arp+'hero-why-1680.webp');
+       }
        edits.hero++;
      }
    }

@@ -10,6 +10,9 @@ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene
 html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero])>.ng-fb-frame{
  min-width:0;width:100%;box-sizing:border-box;
 }
+html[data-ng-painted] body.nz-page main [data-ps-hero="why"] .ng-why-eyebrow {
+ color:#efcd86!important;border-color:#b89553;
+}
 @media(min-width:821px){
  html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero]){
    grid-template-columns:minmax(0,45fr) minmax(0,55fr);
