@@ -171,7 +171,7 @@ function transform(file) {
    if(unique.size<7)throw Error('English centre anchors incomplete: '+file);
  }
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=10"><script defer src="/assets/painted-signboard/surfaces.js?v=3"></script>');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=11"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script>');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
