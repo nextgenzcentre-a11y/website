@@ -65,7 +65,7 @@ const catalog={
 'programmes/english-language-centres.html':['english','Inside an English class',3],
 'guides/english-summer-camp-malaysia.html':['camps','How a camp day can look',3]
 };
-const edits={documents:0,sections:0,hero:0,resourceButtons:0,artBackfills:0,missingArt:0,protected:0};
+const edits={documents:0,sections:0,hero:0,resourceButtons:0,artBackfills:0,missingArt:0,protected:0,comparisons:0};
 function heroMarkup($,key,alt){
  const original=arp+'hero-'+key;
  const width=key==='why'?1672:1680, height=key==='why'?941:690;
@@ -143,6 +143,45 @@ function screenshotCorrections($,file){
    if(row.children().length)p.after(row);
  }
 }
+function responsiveComparisons($, content, lang) {
+ const comparisons=content.find('.catalog-comparison > table.catalog-table');
+ const fallback={
+   ar:['الجامعة','البرنامج المدرج','التفاصيل الرسمية للبرنامج','رسوم الدراسة لموعد التحاقك'],
+   zh:['大学','课程目录中的专业','官方课程详情','当前入学批次的学费']
+ };
+ comparisons.each((_,node)=>{
+   const table=$(node), region=table.parent();
+   const headers=table.find('thead > tr > th');
+   if(![3,4].includes(headers.length))throw Error('Unexpected programme comparison columns');
+   const labels=headers.map((i,h)=>{
+     const t=$(h);
+     const translated=fallback[lang]?.[i===headers.length-1?3:i];
+     if(translated)t.text(translated);
+     t.attr('role','columnheader');
+     return t.text().trim();
+   }).get();
+   table.attr('role','table');
+   table.children('thead,tbody').attr('role','rowgroup');
+   table.find('tr').attr('role','row');
+   table.find('tbody > tr').each((_,row)=>{
+     const cells=$(row).children('td');
+     if(cells.length!==labels.length)throw Error('Incomplete programme comparison row');
+     cells.each((i,cell)=>$(cell).attr('role','cell').prepend(
+       $('<span class="ps-cell-label" aria-hidden="true"></span>').text(labels[i])
+     ));
+   });
+   const intro=region.prev('p');
+   if(lang==='en'&&intro.length&&intro.text().includes('Select More beside a programme')){
+     intro.text(intro.text().replace('Select More beside a programme','Select Fee breakdown'));
+   }
+   region.attr('data-ps-comparison',String(headers.length)).removeAttr('tabindex');
+   if(fallback[lang]&&/^Compare/i.test(region.attr('aria-label')||'')){
+     region.attr('aria-label',lang==='ar'?'مقارنة البرامج الجامعية':'比较大学课程');
+   }
+ });
+ edits.comparisons+=comparisons.length;
+ if(comparisons.length)$('head').append('<link rel="stylesheet" href="/assets/painted-signboard/comparison.css?v=1">');
+}
 function transform(file) {
  const src=fs.readFileSync(path.join(root,file),'utf8');
  if(!src.includes('data-site-header'))return;
@@ -157,6 +196,7 @@ function transform(file) {
  const content=main.length?main:$('body');
  if(!isShop) resourceButtons($,content);
  const lang=($('html').attr('lang')||'en').split('-')[0];
+ responsiveComparisons($,content,lang);
  for(const anchor of guideAnchors[file]||[]){
    const heading=main.find('h2').filter((_,e)=>$(e).text().trim()===anchor[0]).first();
    if(!heading.length)throw Error('Missing scene destination '+file);
@@ -256,7 +296,7 @@ for(const dir of ['programmes','guides','services','ar','zh','fr','ms']){
  }
 }
 for(const file of new Set(all)){if(fs.existsSync(path.join(root,file)))transform(file)}
-if(edits.documents<3500||edits.hero<5||edits.sections<6||edits.resourceButtons<51||edits.missingArt>0)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
+if(edits.documents<3500||edits.hero<5||edits.sections<6||edits.resourceButtons<51||edits.comparisons<162||edits.missingArt>0)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
 console.log('[painted-signboard] '+JSON.stringify(edits));
 
 console.log('[painted-coverage] '+JSON.stringify(counts));

@@ -1,0 +1,72 @@
+/* Choose the layout by the article's space, not the viewport. */
+html[data-ng-painted] .catalog-comparison[data-ps-comparison] {
+  container: ng-comparison / inline-size;
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: visible;
+}
+html[data-ng-painted] [data-ps-comparison] .catalog-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  min-width: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+html[data-ng-painted] [data-ps-comparison] .catalog-table :is(th,td) {
+  text-align: start;
+  overflow-wrap: anywhere;
+  padding: .85rem 1rem;
+}
+html[data-ng-painted] [data-ps-comparison] th:first-child { inline-size: 30%; border-start-start-radius: 15px; }
+html[data-ng-painted] [data-ps-comparison] th:last-child { inline-size: 27%; border-start-end-radius: 15px; }
+html[data-ng-painted] [data-ps-comparison="4"] th:first-child { inline-size: 22%; }
+html[data-ng-painted] [data-ps-comparison="4"] th:nth-child(3) { inline-size: 24%; }
+html[data-ng-painted] [data-ps-comparison="4"] th:last-child { inline-size: 24%; }
+html[data-ng-painted] [data-ps-comparison] tr:last-child td:first-child { border-end-start-radius: 15px; }
+html[data-ng-painted] [data-ps-comparison] tr:last-child td:last-child { border-end-end-radius: 15px; }
+html[data-ng-painted] [data-ps-comparison] .ps-cell-label { display: none; }
+html[data-ng-painted] [data-ps-comparison] td:not(:last-child) a {
+  color: #142946;
+  text-underline-offset: .16em;
+}
+html[data-ng-painted] [data-ps-comparison] .catalog-loc { color: #465872; }
+html[data-ng-painted] [data-ps-comparison] td [data-ng-action=fee][data-ps-control] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-decoration: none;
+}
+@container ng-comparison (max-width: 40rem) {
+  html[data-ng-painted] .catalog-comparison[data-ps-comparison] .catalog-table { display: block; }
+  html[data-ng-painted] [data-ps-comparison] .catalog-table thead {
+    position: absolute; inline-size: 1px; block-size: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  html[data-ng-painted] [data-ps-comparison] .catalog-table tbody {
+    display: grid; gap: .8rem; padding: .6rem;
+  }
+  html[data-ng-painted] [data-ps-comparison] .catalog-table tbody tr {
+    display: grid; gap: .7rem; min-inline-size: 0;
+    background: #f7ebd7; border: 1px solid #c8ac7d;
+    border-inline-start: 3px solid #ad8847;
+    border-radius: .85rem; padding: .85rem;
+  }
+  html[data-ng-painted] [data-ps-comparison] .catalog-table tbody td {
+    display: block; min-inline-size: 0; padding: 0;
+    border: 0; background: transparent; box-shadow: none;
+  }
+  html[data-ng-painted] [data-ps-comparison] .ps-cell-label {
+    display: block; margin-block-end: .18rem;
+    font-size: .77rem; line-height: 1.35;
+    color: #624721; font-weight: 800;
+  }
+  html[data-ng-painted] [data-ps-comparison] td:last-child {
+    padding-block-start: .6rem; border-block-start: 1px solid #d8c19b;
+  }
+  html[data-ng-painted] [data-ps-comparison] td:last-child [data-ps-control] { margin-block-start: .35rem; margin-inline-start: .25rem; }
+}

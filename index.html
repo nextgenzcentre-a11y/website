@@ -3386,7 +3386,13 @@ const NGPublicProgrammeTeaser: React.FC<{initialUniversity?:string;initialLevel?
           </div>
           {!matches.length && <div className="ng-teaser-empty border rounded-2xl p-8 text-center text-[#0F1F38]"><h3 className="font-bold">No exact matches yet</h3><p className="text-sm mt-2">Try a shorter keyword, or ask our team to find the closest course for you.</p><WhatsAppLink message="Hello NEXTGENZ CENTRE, please help me find a suitable course in Malaysia." className="text-[#8B6B32] font-bold text-sm underline">Ask an advisor</WhatsAppLink></div>}
           {matches.length>visible&&<div className="text-center mt-7"><button type="button" className="ng-teaser-more px-6 py-3.5 border-2 border-[#C5A059] rounded-xl font-bold text-[#0A1633]" onClick={()=>setVisible(v=>v+9)}>Show more programmes <i className="fa-solid fa-chevron-down ml-2"></i></button></div>}
-          <div className="mt-10 bg-[#0A1633] rounded-2xl text-white p-7 sm:p-9 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between"><div><h3 className="font-heading font-extrabold text-xl sm:text-2xl">Don't know which programme to choose?</h3><p className="text-slate-300 text-sm mt-2">Send us your qualifications and goals. We'll recommend suitable options and provide the verified details.</p></div><WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like a free programme recommendation based on my qualifications." className="bg-[#C5A059] text-[#0A1633] font-extrabold rounded-xl px-5 py-4 whitespace-nowrap">Free Consultation on WhatsApp <i className="fa-solid fa-arrow-right ml-2"></i></WhatsAppLink><a className="ng-topic-chip" href={registrationHref(query || university || level)}>Apply Now</a></div>
+          <div className="ng-finder-help mt-10 bg-[#0A1633] rounded-2xl text-white p-6 sm:p-8 flex flex-col xl:flex-row gap-5 items-start xl:items-center justify-between">
+            <div className="min-w-0"><h3 className="font-heading font-extrabold text-xl sm:text-2xl">Don't know which programme to choose?</h3><p className="text-slate-300 text-sm mt-2">Send us your qualifications and goals. We'll recommend suitable options and provide the verified details.</p></div>
+            <div className="flex flex-wrap items-center gap-4 max-w-full xl:shrink-0">
+              <WhatsAppLink message="Hello NEXTGENZ CENTRE, I would like a free programme recommendation based on my qualifications." data-ps-control="primary" className="ps-surface-action px-5 text-sm">Free Consultation on WhatsApp <i className="fa-solid fa-arrow-right" aria-hidden="true"></i></WhatsAppLink>
+              <a data-ps-control="secondary" className="ps-surface-action px-4 text-sm min-w-28" href={registrationHref(query || university || level)}>Apply Now</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
