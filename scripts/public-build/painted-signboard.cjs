@@ -3,6 +3,7 @@
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
 const {root}=require('./public-theme.cjs');
+const {coverage,counts}=require('./painted-coverage.cjs');
 const arp='/assets/painted-signboard/art/';
 const artExists=name=>fs.existsSync(path.join(root,arp.slice(1),name));
 const localizedIllustration={en:'NextGenz illustration · Not a photograph of a real location or event.',ar:'رسم توضيحي من نكست جينز، وليس صورة لمكان أو فعالية حقيقية.',zh:'NextGenz 插画；非真实地点或活动照片。',fr:'Illustration NextGenz, et non une photo d’un lieu ou événement réel.',ms:'Ilustrasi NextGenz, bukan foto lokasi atau acara sebenar.'};
@@ -92,14 +93,14 @@ function transform(file) {
  const lang=($('html').attr('lang')||'en').split('-')[0];
  const label=localizedIllustration[lang]||localizedIllustration.en;
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=4">');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=5">');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
  head.find('a[href*="wa.me"],a[href*="/registerasstudent"]').filter((_,e)=>$(e).hasClass('nav-action')||$(e).hasClass('ng-nav-cta')||$(e).hasClass('rounded-full')).attr('data-ps-control','primary');
  if(isHome){
    $('html').attr('data-ps-home','');
-   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=3"></script>');
+   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=4"></script>');
    const studyImages=['programme-research.webp','business-case-study.webp','application-checklist.webp','student-airport-arrival.webp'];
    $('.ng-study-plan-steps > li').each((i,n)=>{
      const name=studyImages[i];
@@ -107,7 +108,7 @@ function transform(file) {
    });
    edits.hero++;
  }else if(!isShop){
-   $('head').append('<script defer src="/assets/painted-signboard/motion.js?v=3"></script>');
+   $('head').append('<script defer src="/assets/painted-signboard/motion.js?v=4"></script>');
  }
  if(!isHome&&!isShop){
    const opening=main.find('[data-ng-full-bleed],[data-ng-public-hero],.wc-hero,.sc-hero').first();
@@ -155,6 +156,7 @@ function transform(file) {
      }
    }
  }
+ if(!isShop)coverage($,content,file);
  if(!isHome)backfillArt($,content,file);
  fs.writeFileSync(path.join(root,file),$.html()); edits.documents++;
 }
@@ -167,3 +169,6 @@ for(const dir of ['programmes','guides','services','ar','zh','fr','ms']){
 for(const file of new Set(all)){if(fs.existsSync(path.join(root,file)))transform(file)}
 if(edits.documents<3500||edits.hero<5||edits.sections<6||edits.resourceButtons<51||edits.missingArt>0)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
 console.log('[painted-signboard] '+JSON.stringify(edits));
+
+console.log('[painted-coverage] '+JSON.stringify(counts));
+if(counts.pictures<3600||counts.tileActions<135)throw Error('Incomplete visible artwork/action coverage');
