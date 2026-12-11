@@ -4,10 +4,15 @@ const fs=require('node:fs'),path=require('node:path');
 const {root}=require('./public-theme.cjs');
 const art='/assets/painted-signboard/art/';
 const registry=require('../../assets/painted-signboard/image-registry.json');
-const approvedImages=new Set(Object.values(require('../../assets/nextgenz-v8/university-heroes.json')).filter(x=>x.kind==='illustration').map(x=>x.src));
+const universityMedia=require('../../assets/nextgenz-v8/university-heroes.json');
+const approvedImages=new Set(Object.values(universityMedia).filter(x=>x.kind==='illustration').map(x=>x.src));
+const byUniversity=Object.fromEntries(Object.entries(universityMedia).map(([code,entry])=>[code.toLowerCase(),entry]));
 const distinctLevels={foundation:'student-orientation.webp',diploma:'engineering-robotics.webp',bachelor:'campus-walkway.webp',master:'business-case-study.webp',phd:'postgraduate-research.webp',other:'university-open-day.webp'};
-const universityImages=['campus-walkway','programme-research','student-orientation','university-open-day','engineering-robotics','business-case-study','english-feedback','application-checklist','health-sciences','engineering-robotics','postgraduate-research','programme-research','english-group-class','engineering-robotics','health-sciences','business-case-study','health-sciences','english-feedback','programme-research','student-orientation','postgraduate-research','engineering-robotics','campus-walkway','business-case-study','university-open-day'];
-const universities=Object.keys(require('../../assets/nextgenz-v8/university-heroes.json')).map(x=>x.toLowerCase());
+const relatedArt={
+ 'furnished-apartments-for-students-malaysia.html':'kl-one-bed-concept.webp',
+ 'choosing-student-apartment-malaysia.html':'room-daylight-check.webp',
+ 'first-weeks-accommodation-malaysia.html':'room-commute-check.webp'
+};
 const counts={pictures:0,tileActions:0,buttons:0,labels:0,duplicateLanguageBars:0};
 function picture($,img,name){
  if(!img.length||!name||!fs.existsSync(path.join(root,art.slice(1),name)))return;
@@ -52,11 +57,48 @@ function coverage($,content,file){
  const name=clean(file);const isCatalogue=/^programmes\//.test(name);
  const opening=content.find('[data-ng-full-bleed] .ng-fb-image img').first();
  const src=opening.attr('src')||'';
- const code=name.match(/universities\/([a-z]+)\.html$/)?.[1];
- if(src.startsWith('/assets/nextgenz-v8/editorial/')||approvedImages.has(src)||src.startsWith('/assets/nextgenz-v7/sections/')){
-   const artName=name==='programmes/index.html'||name==='about-nextgenz-centre.html'?'hero-study-1680.webp':name==='programmes/english-language-centres.html'?'hero-english-1680.webp':code&&universities.includes(code)?universityImages[universities.indexOf(code)]+'.webp':themeName(name);
-   picture($,opening,artName);
+ const code=name.match(/^programmes\/universities\/([^/.]+)\.html$/)?.[1];
+ const campus=code&&byUniversity[code];
+ // A university banner uses its own full-resolution artwork, not a small
+ // catalogue thumbnail. Photos remain genuine. Use a dedicated art panel.
+ if(campus&&opening.length&&fs.existsSync(path.join(root,campus.src.slice(1)))){
+   opening.attr({src:campus.src,width:campus.width,height:campus.height,sizes:'(max-width: 760px) 100vw, 56vw'});
+   if(campus.srcset)opening.attr('srcset',campus.srcset);
+   else opening.removeAttr('srcset');
+   opening.closest('[data-ng-full-bleed]').attr('data-ps-campus-hero','');
+   counts.pictures++;
+ } else if(src.startsWith('/assets/nextgenz-v8/editorial/')||approvedImages.has(src)||src.startsWith('/assets/nextgenz-v7/sections/')){
+   const hero=content.find('[data-ng-full-bleed]').first();
+   if(hero.is('[data-ng-full-bleed="stayGuide"]')){
+     picture($,opening,relatedArt[name.split('/').pop()]||'kl-neighbourhood.webp');
+     hero.attr('data-ps-scene-hero','');
+   }else if(/^programmes\/(courses|subjects|topics|levels)\//.test(name)){
+     const subject=themeName(name);
+     const surface=distinctLevels[name.match(/levels\/([^/.]+)\.html$/)?.[1]]||subject;
+     // Generic course names can keep their institution's full artwork.
+     if(approvedImages.has(src)&&/^(?:campus-walkway|programme-research|student-orientation|university-open-day)\.webp$/.test(surface)){
+       hero.attr('data-ps-campus-hero','');counts.pictures++;
+     }else{
+       picture($,opening,surface);hero.attr('data-ps-scene-hero','');
+     }
+   }else if(name==='programmes/index.html'||name==='about-nextgenz-centre.html'){
+     picture($,opening,'hero-study-1680.webp');
+   }else if(/english|ielts|toefl/.test(name)&&!/camp/.test(name)){
+     picture($,opening,'hero-english-1680.webp');
+   }
+
  }
+ content.find('.stay-article').each((_,node)=>{
+   const card=$(node),link=card.find('a[href]').first(),img=card.find('img').first();
+   const href=(link.attr('href')||'').split('#')[0];
+   const asset=relatedArt[href.split('/').pop()];
+   if(!asset)return;
+   picture($,img,asset);
+   img.attr('data-ps-related-art','');
+   link.attr('aria-label',card.find('h3').text().trim());
+   if(!img.parent().is('a'))img.wrap($('<a class="ps-related-image-link" tabindex="-1" aria-hidden="true"></a>').attr('href',href));
+   paint(link);
+ });
  if(name==='why-malaysia.html'){
    picture($,opening,'hero-study-1680.webp');
    const mainFigure=content.find('.ng-why-editorial figure').first();
@@ -97,8 +139,9 @@ function coverage($,content,file){
      const level=href.match(/\/levels\/([^/.]+)\.html/)?.[1];
      const u=href.match(/\/universities\/([^/.]+)\.html/)?.[1];
      const guide=name==='guides/index.html';
-     const asset=level?distinctLevels[level]:u&&universities.includes(u)?universityImages[universities.indexOf(u)]+'.webp':guide&&/cost|living/.test(route)?'malaysia-mamak.webp':themeName(route);
-     picture($,img,asset);
+     const asset=level?distinctLevels[level]:guide&&/cost|living/.test(route)?'malaysia-mamak.webp':relatedArt[route.split('/').pop()]||themeName(route);
+     if(u&&byUniversity[u])counts.pictures++;
+     else picture($,img,asset);
    }
    // Tile is already an anchor: keep a single click and keyboard target.
    a.find('.arrow').each((_,e)=>{paint($(e));counts.tileActions++;});

@@ -265,13 +265,13 @@ html[data-ng-painted] :is(.ng-teaser-card,.catalog-list>li,.ng-service-card,.sta
  background:#f3e9db!important;border-color:#b49665!important
 }
 html[data-ng-painted] :is(.ng-teaser-card,.catalog-list>li,.ng-service-card,.product-card):nth-child(even){
- background:#e4e7e6!important;border-color:#95a6ac!important
+ background:#eee1cc!important;border-color:#b79d75!important
 }
 html[data-ng-painted] :is(.ng-teaser-intro,.ng-teaser-card .ng-enquire-strip,.ng-service-card .p-6,.collection-planner-grid article){
  background:#f3e9db!important;border-color:#b49665!important
 }
 html[data-ng-painted] :is(.ng-service-card:nth-child(even) .p-6,.collection-planner-grid article:nth-child(even),.ng-step-card:nth-child(even),.ng-faq-item:nth-child(even)){
- background:#e5e8e6!important;border-color:#9caeb2!important
+ background:#eee1cc!important;border-color:#b79d75!important
 }
 html[data-ng-painted] :is(.ng-faq-section,.ng-articles-hub,.ng-services-section,.ng-portals-section,.ng-process-section){
  background:#e9e1d6!important
@@ -279,7 +279,7 @@ html[data-ng-painted] :is(.ng-faq-section,.ng-articles-hub,.ng-services-section,
 html[data-ng-painted] :is(.ng-centre-card,.ng-faq-item,.ng-step-card,.catalog-wide){
  background:#f3e9db!important;border-color:#b49665!important
 }
-html[data-ng-painted] .catalog-wide:nth-of-type(even){background:#e9eeec!important;border-color:#9daeb0!important}
+html[data-ng-painted] .catalog-wide:nth-of-type(even){background:#f0e5d4!important;border-color:#bda27a!important}
 html[data-ng-painted] .catalog-list .fee{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-block-start:.5rem}
 html[data-ng-painted] :is(.ng-eyebrow,.ng-time-pill,.wc-label,.wc-season,.sc-label,.ng-centre-photo-label,.ng-preview-eyebrow){
  background:#f0dfbd!important;color:#3a2b17!important;
@@ -290,13 +290,13 @@ html[data-ng-painted] :is(.ng-wide-page-hero,.ng-agents-section,.ng-preview-pano
  background:#172b46!important;color:#ffd88e!important
 }
 html[data-ng-painted] #ng-winter-compare .wc-booking-card{background:#f4eadb!important;border-color:#9d7d49!important}
-html[data-ng-painted] #ng-winter-compare .wc-booking-card:nth-child(2){background:#e1e8e8!important;border-color:#657e8a!important}
-html[data-ng-painted] #ng-winter-compare .wc-booking-card:nth-child(3){background:#dbe4e9!important;border-color:#526980!important}
-html[data-ng-painted] :is(#camp-study,#camp-stays){background:#e5e5df!important}
+html[data-ng-painted] #ng-winter-compare .wc-booking-card:nth-child(2){background:#eee1cc!important;border-color:#a78351!important}
+html[data-ng-painted] #ng-winter-compare .wc-booking-card:nth-child(3){background:#eadac1!important;border-color:#9a7746!important}
+html[data-ng-painted] :is(#camp-study,#camp-stays){background:#eee4d3!important}
 html[data-ng-painted] .stay-collection #destinations{background:#182b45!important;color:#fff0d6!important}
 html[data-ng-painted] .stay-collection #destinations :is(h2,.kicker,.section-lead){color:#fff0d6!important}
 html[data-ng-painted] .stay-collection #destinations :is(a,article)> :is(h3,strong){font-family:var(--ps-head)!important}
-html[data-ng-painted] .stay-collection #compare-stays{background:#e4e8e7!important}
+html[data-ng-painted] .stay-collection #compare-stays{background:#eee3d1!important}
 html[data-ng-painted] #catalogue{background:#e9e2d7!important}
 html[data-ng-painted] .collection-tabs button{
  background:#203550!important;color:#fff0d6!important;border-color:#6d7f95!important;
@@ -322,7 +322,7 @@ html[data-ng-painted] :is(.ng-faq-item,.wc-section details) summary {
  color:#13253d!important;border-color:#ac977c!important;
  padding-block:.7rem;font-weight:700;font-family:var(--ps-label)
 }
-html[data-ng-painted] .ng-articles-hub .ng-article-card:nth-child(even){background:#e5e8e6!important;border-color:#9caeb2!important}
+html[data-ng-painted] .ng-articles-hub .ng-article-card:nth-child(even){background:#eee1cc!important;border-color:#b79d75!important}
 html[data-ng-painted] .wc-jump{display:flex!important;justify-content:center;margin-block:.8rem}
 html[data-ng-painted] .ng-centre-card [class*="tracking-widest"]{color:#fff0d6}
 html[data-ng-painted] #products .detail-link{text-align:center}
@@ -338,7 +338,7 @@ html[data-ng-painted] .ng-teaser-head>button{flex:0 0 auto;max-inline-size:8rem}
   padding:.12rem .18rem;transform:skewX(-6deg)!important;
   font-family:PaintedOswald,Arial,sans-serif!important;font-style:normal!important;
   font-size:clamp(1.28rem,2.3vw,1.83rem)!important;line-height:.88!important;letter-spacing:-.02em!important;
-  color:#fff0d3!important;text-shadow:0 1px #5d452a
+  color:#fff!important;text-shadow:none
  }
  html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child>span{
   display:flex;align-items:center;gap:.45rem;padding:0;border:0;
@@ -449,3 +449,52 @@ html[data-ng-painted] body:has(.nx-painted-shop) :is(.nav .wordmark small,input,
  @media(min-width:1140px){html[data-ng-painted] .ng-market-footer .ng-footer-grid{grid-template-columns:1fr .9fr 1fr 1.29fr!important}}
  @media(max-width:600px){html[data-ng-painted] .ng-market-footer .ng-footer-grid{grid-template-columns:minmax(0,1fr)!important}}
 }
+
+/* Keep the image composition visible. Campus banners use high-resolution
+   landscape artwork in a dedicated frame instead of enlarging card crops. */
+html[data-ng-painted] [data-ng-full-bleed] > .ng-fb-image > picture{
+ display:block;inline-size:100%;block-size:100%
+}
+html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) .ng-fb-copy h1{
+ font-size:clamp(2.1rem,4.2vw,4.15rem)!important
+}
+html[data-ng-painted] .ps-related-image-link{display:block;overflow:hidden}
+html[data-ng-painted] .ps-related-image-link img{
+ display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center
+}
+html[data-ng-painted] .stay-articles:has(>article:nth-child(2):last-child){
+ grid-template-columns:repeat(2,minmax(0,1fr))
+}
+html[data-ng-painted] .stay-articles .stay-article-body a[data-ps-control]{margin-block-start:.4rem}
+html[data-ng-painted] .ps-institution-action{
+ display:inline-flex;align-items:center;padding:.6rem .9rem;line-height:1.15!important
+}
+html[data-ng-painted] :is([id^="centre-"],#first-night,#room-gallery,#room-layout,#application-checklist,#ng-university-directory){scroll-margin-top:6rem}
+@media (min-width:761px){
+ html[data-ng-painted] body.nz-page main :is([data-ps-campus-hero],[data-ps-scene-hero]){
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  min-height:0;align-items:center;padding:clamp(1.75rem,4vw,4.75rem) max(2rem,calc((100% - 91rem)/2));
+  gap:clamp(1rem,3.3vw,3.25rem);
+  background:radial-gradient(ellipse at 80% 46%,#26384d,#0f1f38 67%);
+  box-sizing:border-box
+ }
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-frame{grid-area:1/1;max-width:100%;padding:0}
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) .ng-fb-copy{max-width:100%}
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-image{
+  grid-area:1/2;position:relative;z-index:0;inset:auto;inline-size:100%;aspect-ratio:1672/941;
+  border:1px solid #c7a360;border-radius:clamp(.5rem,1vw,1.3rem);
+  box-shadow:0 18px 48px #08112091;
+ }
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-image img{object-fit:contain;object-position:center}
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-image::after{content:none}
+}
+@media (max-width:760px){
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-image{height:auto;aspect-ratio:1672/941}
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-image img{object-fit:contain;object-position:center}
+ html[data-ng-painted] :is([data-ps-campus-hero],[data-ps-scene-hero]) > .ng-fb-image::after{background:linear-gradient(0deg,#0f1f38 0%,transparent 19%)}
+}
+@media (max-width:580px){
+ html[data-ng-painted] .stay-articles:has(>article:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+}
+
+html[data-ng-painted] [data-ps-scene-hero] > .ng-fb-image{aspect-ratio:620/420}

@@ -1,5 +1,5 @@
-// Painted Signboard sits on the existing public shell. Do not change destinations, SEO
-// metadata, live fees, programme records, ads, portals, or storefront controls.
+// Painted Signboard sits on the existing public shell. Editorial galleries lead to existing
+// NextGenz destinations; preserve SEO, fee records, portals and storefront controls.
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
 const {root}=require('./public-theme.cjs');
@@ -8,15 +8,48 @@ const {primary,secondary}=require('../../assets/painted-signboard/surfaces.js');
 const arp='/assets/painted-signboard/art/';
 const artExists=name=>fs.existsSync(path.join(root,arp.slice(1),name));
 const winterAlt={en:'Children and a camp guide explore Kuala Lumpur',ar:'أطفال ومرشد المخيم يستكشفون كوالالمبور',zh:'孩子们与营地向导一起探索吉隆坡'};
-const lifeLinks={
- 'kl-rail.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Plan your campus commute'],
- 'student-airport-arrival.webp':['/guides/malaysia-student-visa-emgs-guide.html#arrival','Read the arrival guide'],
- 'malaysia-mamak.webp':['/guides/cost-of-studying-in-malaysia.html#daily-costs','See food and daily costs']
+const sceneLinks={
+ 'campus-walkway.webp':['/programmes/#ng-university-directory','Browse Malaysian universities'],
+ 'university-open-day.webp':['/programmes/#ng-university-directory','Compare universities'],
+ 'engineering-robotics.webp':['/programmes/courses/mmu/bachelor-of-science-hons-intelligent-robotics-b43ef2.html','Explore Intelligent Robotics at MMU'],
+ 'english-group-class.webp':['/programmes/english-language-centres.html#improve-english','Explore English courses'],
+ 'ielts-writing.webp':['/programmes/english-language-centres.html#ielts-preparation','Explore IELTS preparation'],
+ 'english-conversation.webp':['/programmes/english-language-centres.html#improve-english','Compare speaking and general English courses'],
+ 'english-feedback.webp':['/programmes/english-language-centres.html#class-schedules','Compare English class timetables'],
+ 'english-bookshop.webp':['/programmes/english-language-centres.html#improve-english','Explore practical English courses'],
+ 'english-schedule.webp':['/programmes/english-language-centres.html#class-schedules','See English class schedules'],
+ 'camp-language-games.webp':['/guides/summer-winter-camps-malaysia.html','See the winter English camp'],
+ 'camp-kl-outing.webp':['/guides/summer-winter-camps-malaysia.html','Explore winter camp outings'],
+ 'camp-family-arrival.webp':['/guides/first-weeks-accommodation-malaysia.html#first-night','Plan your first night in Malaysia'],
+ 'camp-team-map.webp':['/guides/english-summer-camp-malaysia.html','Explore the summer camp'],
+ 'camp-summer-poster.webp':['/guides/english-summer-camp-malaysia.html','See summer English classes'],
+ 'camp-science-workshop.webp':['/guides/english-summer-camp-malaysia.html','See summer camp activities'],
+ 'kl-rail.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Compare the journey to campus'],
+ 'student-airport-arrival.webp':['/guides/first-weeks-accommodation-malaysia.html#first-night','Plan transport and check-in on arrival'],
+ 'malaysia-mamak.webp':['/guides/cost-of-studying-in-malaysia.html#daily-costs','See food and daily costs'],
+ 'kl-night-market.webp':['/guides/cost-of-studying-in-malaysia.html#daily-costs','Budget for food and daily life'],
+ 'kl-tropical-rain.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Check the route from your stay to campus'],
+ 'student-room-viewing.webp':['/guides/choosing-student-apartment-malaysia.html#room-gallery','Check what an apartment gallery should show'],
+ 'nextgenz-advisory.webp':['/services/education-consultant-malaysia.html','See how NextGenz can help'],
+ 'application-checklist.webp':['/guides/how-to-study-in-malaysia.html#application-checklist','See the university application steps'],
+ 'student-orientation.webp':['/guides/malaysia-student-visa-emgs-guide.html#arrival','See your post-arrival steps'],
+ 'arrival-transit-guide.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Check your campus transport options'],
+ 'programme-research.webp':['/programmes/#ng-university-directory','Shortlist universities and programmes'],
+ 'kl-golden-skyline.webp':['/why-malaysia.html#life-between-classes','Explore student life in Malaysia'],
+ 'kl-studio-concept.webp':['/guides/choosing-student-apartment-malaysia.html#room-layout','Compare studio and apartment layouts'],
+ 'kl-one-bed-concept.webp':['/guides/furnished-apartments-for-students-malaysia.html','See what a furnished stay can include'],
+ 'kl-family-flat-concept.webp':['/services/student-accommodation-malaysia/','See short stays for students and families'],
+ 'kl-neighbourhood.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Compare neighbourhoods by commute'],
+ 'room-daylight-check.webp':['/guides/choosing-student-apartment-malaysia.html#room-gallery','See what to check in a room gallery'],
+ 'room-commute-check.webp':['/guides/first-weeks-accommodation-malaysia.html#campus-journey','Plan the route from your stay to campus']
 };
+const checkedSceneLinks=new Set();
 const guideAnchors={
- 'guides/first-weeks-accommodation-malaysia.html':['Make the campus journey part of the decision','campus-journey'],
- 'guides/malaysia-student-visa-emgs-guide.html':['After arriving in Malaysia','arrival'],
- 'guides/cost-of-studying-in-malaysia.html':['Meals, transport and daily life','daily-costs']
+ 'guides/first-weeks-accommodation-malaysia.html':[['Make the campus journey part of the decision','campus-journey'],['Plan your first night before you fly','first-night']],
+ 'guides/choosing-student-apartment-malaysia.html':[['Ask for a complete, relevant gallery','room-gallery'],['Start with the people and the layout','room-layout']],
+ 'guides/how-to-study-in-malaysia.html':[['4. Submit the application and review the offer','application-checklist']],
+ 'guides/malaysia-student-visa-emgs-guide.html':[['After arriving in Malaysia','arrival']],
+ 'guides/cost-of-studying-in-malaysia.html':[['Meals, transport and daily life','daily-costs']]
 };
 const catalog={
 'why-malaysia.html':['life','Life between classes'],
@@ -123,15 +156,22 @@ function transform(file) {
  const content=main.length?main:$('body');
  if(!isShop) resourceButtons($,content);
  const lang=($('html').attr('lang')||'en').split('-')[0];
- const anchor=guideAnchors[file];
- if(anchor){
+ for(const anchor of guideAnchors[file]||[]){
    const heading=main.find('h2').filter((_,e)=>$(e).text().trim()===anchor[0]).first();
    if(!heading.length)throw Error('Missing scene destination '+file);
    if(!(heading.attr('id')||'').length)heading.attr('id',anchor[1]);
    else if(heading.attr('id')!==anchor[1])heading.before($('<span class="ps-jump-target" aria-hidden="true"></span>').attr('id',anchor[1]));
  }
+ if(file.endsWith('/english-language-centres.html')){
+   const unique=new Set();
+   main.find('.ecd-reference[data-centre]').each((_,e)=>{
+     const el=$(e), code=el.attr('data-centre');
+     if(!unique.has(code)){el.attr('id','centre-'+code);unique.add(code);}
+   });
+   if(unique.size<7)throw Error('English centre anchors incomplete: '+file);
+ }
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=8"><script defer src="/assets/painted-signboard/surfaces.js?v=3"></script>');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=9"><script defer src="/assets/painted-signboard/surfaces.js?v=3"></script>');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
@@ -177,7 +217,8 @@ function transform(file) {
    // Do not use images of fictional rooms for named booking listings.
    const group=catalog[file];
    if(lang==='en'&&group&&main.length){
-     const rows=paletteArt.filter(x=>x.family===group[0]).filter(x=>artExists(x.file));
+     const selected=file==='guides/how-to-study-in-malaysia.html'?['campus-walkway.webp','english-group-class.webp','engineering-robotics.webp']:null;
+     const rows=(selected?selected.map(name=>paletteArt.find(x=>x.file===name)):paletteArt.filter(x=>x.family===group[0])).filter(x=>artExists(x.file));
      if(rows.length){
        const section=$('<section class="ps-scenes"></section>').attr('aria-label',group[1]);
        section.append($('<h2></h2>').text(group[1]));
@@ -186,12 +227,12 @@ function transform(file) {
        rows.slice(group[2]||0,(group[2]||0)+3).forEach(item=>{
          const image=$('<img>').attr({src:arp+item.file,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'});
          const title=$('<strong>').text(item.caption);
-         const href=file==='why-malaysia.html'?lifeLinks[item.file]:null;
+         const href=sceneLinks[item.file];
+         if(!href)throw Error('Missing editorial scene destination for '+item.file);
+         checkedSceneLinks.add(href[0]);
          const figure=$('<figure></figure>');
-         if(href){
-           const content=$('<a class="ps-scene-link"></a>').attr('href',href[0]).append(image,$('<span class="ps-scene-caption"></span>').append(title,$('<span class="ps-scene-next"></span>').text(href[1]+' →')));
-           figure.append(content);
-         }else figure.append(image,$('<figcaption></figcaption>').text(item.caption));
+         const content=$('<a class="ps-scene-link"></a>').attr('href',href[0]).append(image,$('<span class="ps-scene-caption"></span>').append(title,$('<span class="ps-scene-next"></span>').text(href[1]+' →')));
+         figure.append(content);
          grid.append(figure);
        });
        section.append(grid);
@@ -216,3 +257,11 @@ console.log('[painted-signboard] '+JSON.stringify(edits));
 
 console.log('[painted-coverage] '+JSON.stringify(counts));
 if(counts.pictures<3600||counts.tileActions<135)throw Error('Incomplete visible artwork/action coverage');
+
+for(const target of checkedSceneLinks){
+ const [route,fragment]=target.slice(1).split('#');
+ const dest=path.join(root,route.endsWith('/')?route+'index.html':route);
+ if(!fs.existsSync(dest))throw Error('Missing gallery destination '+target);
+ if(fragment&&!load(fs.readFileSync(dest,'utf8'))('[id="'+fragment+'"]').length)throw Error('Missing gallery landing section '+target);
+}
+console.log('[painted-signboard] Checked '+checkedSceneLinks.size+' distinct editorial destinations');
