@@ -9,10 +9,9 @@ html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(.ng-hero-headline,.ng-fb-copy
 html[data-ng-painted] .ng-hero-headline .ng-pop-accent{font-family:var(--ps-head)!important;letter-spacing:-.015em!important;font-weight:700!important}
 html[data-ng-painted] :is(.ng-fb-copy h1,.hero-first h1){font-size:clamp(2.18rem,5.1vw,4.9rem)!important}
 html[data-ng-painted] :is(.ng-fb-copy,.wc-hero,.ng-hero-wide-content) :is(.eyebrow,.ng-gold-eyebrow){color:var(--ps-gold)!important}
-html[data-ng-painted] [data-ps-control]{position:relative;isolation:isolate;min-height:44px;border:0!important;border-radius:0!important;background:transparent!important;color:#171a20!important;box-shadow:none!important;font-family:var(--ps-label)!important;font-weight:700!important;line-height:1.2!important;transition:transform .24s ease,filter .24s ease;overflow:visible;text-align:center}
+html[data-ng-painted] [data-ps-control]{position:relative;isolation:isolate;min-height:44px;font-family:var(--ps-label)!important;font-weight:700!important;line-height:1.2!important;transition:transform .24s ease,filter .24s ease;overflow:visible;text-align:center}
 html[data-ng-painted]:not(:lang(ar),:lang(zh)) [data-ps-control]{font-style:italic}
 html[data-ng-painted] [data-ps-control]::before{content:"";position:absolute;inset:-2px -4px;z-index:-1;background:var(--ps-point) center / 100% 100% no-repeat;pointer-events:none;transition:filter .24s ease}
-html[data-ng-painted] [data-ps-control="secondary"]{color:#fff0d6!important}
 html[data-ng-painted] [data-ps-control="secondary"]::before{background-image:var(--ps-loop)}
 html[data-ng-painted][dir="rtl"] [data-ps-control]::before{transform:scaleX(-1)}
 html[data-ng-painted] [data-ps-control]:focus-visible{outline:2px solid #fbd38b!important;outline-offset:4px}
@@ -135,4 +134,43 @@ html[data-ng-painted] .ps-editorial-panel::after {
 html[data-ng-painted] .ps-editorial-panel img{
  display:block;inline-size:min(100%,44rem);block-size:clamp(9rem,21vw,15rem);object-fit:cover;
  object-position:center 44%;mask-image:linear-gradient(90deg,transparent,black 15%,black 85%,transparent);
+}
+
+
+/* Important declarations in a layer keep the painted foreground and surface
+   together even when an older page has more specific !important button rules. */
+@layer ng-painted-contrast {
+ html[data-ng-painted] [data-ps-control] {
+  color:#171a20!important;
+  -webkit-text-fill-color:currentColor!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+ }
+ html[data-ng-painted] [data-ps-control="secondary"] {
+  color:#fff0d6!important;
+ }
+ html[data-ng-painted] [data-ps-control] :where(span,strong,b,em,small) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+ }
+ html[data-ng-painted] [data-ps-control]:focus-visible {
+  outline:2px solid #fbd38b!important;
+  outline-offset:4px!important;
+  box-shadow:0 0 0 3px #0f1f38!important;
+ }
+ @media(forced-colors:active) {
+  html[data-ng-painted] [data-ps-control] {
+   color:ButtonText!important;
+   background:ButtonFace!important;
+   border:1px solid ButtonText!important;
+   border-radius:3px!important;
+  }
+  html[data-ng-painted] [data-ps-control]::before {display:none!important}
+  html[data-ng-painted] [data-ps-control]:focus-visible {
+   outline-color:Highlight!important;
+   box-shadow:none!important;
+  }
+ }
 }
