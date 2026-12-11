@@ -20,7 +20,7 @@ const catalog={
 'programmes/english-language-centres.html':['english','Inside an English class',3],
 'guides/english-summer-camp-malaysia.html':['camps','How a camp day can look',3]
 };
-const edits={documents:0,sections:0,hero:0,protected:0};
+const edits={documents:0,sections:0,hero:0,resourceButtons:0,artBackfills:0,missingArt:0,protected:0};
 function heroMarkup($,key,alt){
  const original=arp+'hero-'+key;
  return $('<picture></picture>').append(
@@ -29,6 +29,53 @@ function heroMarkup($,key,alt){
  );
 }
 const paletteArt=JSON.parse(fs.readFileSync(path.join(root,'assets/painted-signboard/image-registry.json'),'utf8'));
+// Keep external destinations and semantic links intact. Only standalone visitor
+// actions are promoted; never convert linked words inside editorial sentences.
+const visitorText=/^(?:visitor (?:information|guide)|(?:official )?visitor information|directions\b|getting (?:here|there)\b|how to get (?:here|there)\b|معلومات الزوار|如何前往|访客信息|informations (?:pour les|aux) visiteurs|maklumat pelawat)/iu;
+function resourceButtons($, main) {
+ main.find('a[href]').each((_,n)=>{
+   const a=$(n), url=a.attr('href')||'';
+   if(!/^https?:\/\//i.test(url)||a.find('img,svg').length) return;
+   const label=a.text().replace(/\s+/g,' ').trim(), parent=a.parent();
+   if(!visitorText.test(label))return;
+   // Mixed sentences and lists of cited sources remain normal links.
+   if(parent.is('p,li')&&parent.text().replace(/\s+/g,' ').trim()!==label)return;
+   if(a.closest('.nz-sources,.ng-sources,.sources,.references,[data-sources]').length)return;
+   a.addClass('ps-resource-link').attr('data-ps-control','primary'); edits.resourceButtons++;
+ });
+}
+function inferArt(file) {
+ const key=file.replace(/(^|\/)(ar|zh|fr|ms)\//,(_,prefix)=>prefix);
+ const groups=[
+  [/stay|accommodation|apartment|housing|rent|bukit-bintang/, 'homes',['kl-neighbourhood.webp','room-daylight-check.webp','room-commute-check.webp']],
+  [/summer|winter|camp-/,'camps'], [/english|ielts|toefl/,'english'],
+  [/robotic|engineer|comput|pharmacy|research|business|health|scien|universit|programmes/,'campuses'],
+  [/admission|services|agent|visa|about|placement|shop|privacy/,'services'],
+  [/malaysia|cost|living|arrival|guides/,'life']
+ ];
+ let options=[];
+ for(const [rule,family,only] of groups) if(rule.test(key)){options=paletteArt.filter(a=>a.family===family&&(!only||only.includes(a.file)));break;}
+ if(!options.length) options=paletteArt.filter(a=>a.family==='services');
+ const code=Array.from(key).reduce((v,c)=>(Math.imul(v,31)+c.codePointAt(0))>>>0,23);
+ const hint=/doctor|medical|health|pharma|nurs|dent/.test(key)?'health-sciences.webp':
+ /mechanic|robotic|computer|engineering/.test(key)?'engineering-robotics.webp':
+ /finance|account|business|econom|manag/.test(key)?'business-case-study.webp':
+ /master|doctorate|phd|research/.test(key)?'postgraduate-research.webp':
+ /ielts/.test(key)?'ielts-writing.webp':null;
+ const pick=hint&&artExists(hint)?hint:options[code%options.length]?.file;
+ return pick&&artExists(pick)?pick:null;
+}
+function backfillArt($, destination, file) {
+ if(destination.find('img[src^="'+arp+'"], source[srcset^="'+arp+'"]').length) return;
+ const src=inferArt(file);
+ if(!src){edits.missingArt++;return;}
+ const panel=$('<div class="ps-editorial-panel" aria-hidden="true"></div>');
+ panel.append($('<img>').attr({src:arp+src,width:620,height:420,loading:'lazy',decoding:'async',alt:''}));
+ const footer=$('#ng-site-footer,#footer').first();
+ if(footer.length&&destination.has(footer).length)footer.before(panel);
+ else destination.append(panel);
+ edits.artBackfills++;
+}
 function transform(file) {
  const src=fs.readFileSync(path.join(root,file),'utf8');
  if(!src.includes('data-site-header'))return;
@@ -40,17 +87,19 @@ function transform(file) {
    edits.protected++;return;
  }
  const main=$('main,.wc[data-winter-comic],.sc[data-summer-camp]').first();
+ const content=main.length?main:$('body');
+ if(!isShop) resourceButtons($,content);
  const lang=($('html').attr('lang')||'en').split('-')[0];
  const label=localizedIllustration[lang]||localizedIllustration.en;
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=2">');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=3">');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
  head.find('a[href*="wa.me"],a[href*="/registerasstudent"]').filter((_,e)=>$(e).hasClass('nav-action')||$(e).hasClass('ng-nav-cta')||$(e).hasClass('rounded-full')).attr('data-ps-control','primary');
  if(isHome){
    $('html').attr('data-ps-home','');
-   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=2"></script>');
+   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=3"></script>');
    const studyImages=['programme-research.webp','business-case-study.webp','application-checklist.webp','student-airport-arrival.webp'];
    $('.ng-study-plan-steps > li').each((i,n)=>{
      const name=studyImages[i];
@@ -58,7 +107,7 @@ function transform(file) {
    });
    edits.hero++;
  }else if(!isShop){
-   $('head').append('<script defer src="/assets/painted-signboard/motion.js?v=2"></script>');
+   $('head').append('<script defer src="/assets/painted-signboard/motion.js?v=3"></script>');
  }
  if(!isHome&&!isShop){
    const opening=main.find('[data-ng-full-bleed],[data-ng-public-hero],.wc-hero,.sc-hero').first();
@@ -106,6 +155,7 @@ function transform(file) {
      }
    }
  }
+ if(!isHome)backfillArt($,content,file);
  fs.writeFileSync(path.join(root,file),$.html()); edits.documents++;
 }
 const all=['index.html','about-nextgenz-centre.html','why-malaysia.html','privacy-policy.html','shop/index.html'];
@@ -115,5 +165,5 @@ for(const dir of ['programmes','guides','services','ar','zh','fr','ms']){
  }
 }
 for(const file of new Set(all)){if(fs.existsSync(path.join(root,file)))transform(file)}
-if(edits.documents<3500||edits.hero<5||edits.sections<6)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
+if(edits.documents<3500||edits.hero<5||edits.sections<6||edits.resourceButtons<51||edits.missingArt>0)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
 console.log('[painted-signboard] '+JSON.stringify(edits));
