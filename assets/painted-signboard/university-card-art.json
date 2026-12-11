@@ -1,0 +1,218 @@
+{
+  "UUM": {
+    "src": "/assets/painted-signboard/campus/uum-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/uum-384.webp 384w, /assets/painted-signboard/campus/uum-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Business students discussing a case around a conference table."
+    }
+  },
+  "IIUM": {
+    "src": "/assets/painted-signboard/campus/iium-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/iium-384.webp 384w, /assets/painted-signboard/campus/iium-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Students discussing their reading in an arched study hall."
+    }
+  },
+  "UNITEN": {
+    "src": "/assets/painted-signboard/campus/uniten-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/uniten-384.webp 384w, /assets/painted-signboard/campus/uniten-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Engineering students examining a power-generation prototype."
+    }
+  },
+  "LUC": {
+    "src": "/assets/painted-signboard/campus/luc-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/luc-384.webp 384w, /assets/painted-signboard/campus/luc-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Physiotherapy students observing a mobility demonstration."
+    }
+  },
+  "IUKL": {
+    "src": "/assets/painted-signboard/campus/iukl-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/iukl-384.webp 384w, /assets/painted-signboard/campus/iukl-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Architecture students studying a tabletop model of a city."
+    }
+  },
+  "USIM": {
+    "src": "/assets/painted-signboard/campus/usim-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/usim-384.webp 384w, /assets/painted-signboard/campus/usim-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Students practising guest reception in a hospitality training setting."
+    }
+  },
+  "UPSI": {
+    "src": "/assets/painted-signboard/campus/upsi-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/upsi-384.webp 384w, /assets/painted-signboard/campus/upsi-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Music students rehearsing with string and percussion instruments."
+    }
+  },
+  "MSU": {
+    "src": "/assets/painted-signboard/campus/msu-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/msu-384.webp 384w, /assets/painted-signboard/campus/msu-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Science students examining samples with a microscope."
+    }
+  },
+  "UTEM": {
+    "src": "/assets/painted-signboard/campus/utem-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/utem-384.webp 384w, /assets/painted-signboard/campus/utem-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Engineering students working at a machining design workstation."
+    }
+  },
+  "NILAI": {
+    "src": "/assets/painted-signboard/campus/nilai-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/nilai-384.webp 384w, /assets/painted-signboard/campus/nilai-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Students studying transport and logistics with a scale model of a port."
+    }
+  },
+  "OUM": {
+    "src": "/assets/painted-signboard/campus/oum-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/oum-384.webp 384w, /assets/painted-signboard/campus/oum-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Nursing students practising with a simulation mannequin."
+    }
+  },
+  "UCSI": {
+    "src": "/assets/painted-signboard/campus/ucsi-768.webp",
+    "width": 768,
+    "height": 432,
+    "srcset": "/assets/painted-signboard/campus/ucsi-384.webp 384w, /assets/painted-signboard/campus/ucsi-768.webp 768w",
+    "alt": {
+      "en": "Illustration: Students taking measurements in a food science lab."
+    }
+  },
+  "UPM": {
+    "src": "/assets/painted-signboard/art/campus-walkway.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/campus-walkway.webp 620w",
+    "alt": {
+      "en": "Illustration: University students walking through a landscaped campus."
+    }
+  },
+  "UTM": {
+    "src": "/assets/painted-signboard/art/engineering-robotics.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/engineering-robotics.webp 620w",
+    "alt": {
+      "en": "Illustration: An engineering student working on a robotic arm."
+    }
+  },
+  "UMPSA": {
+    "src": "/assets/painted-signboard/art/postgraduate-research.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/postgraduate-research.webp 620w",
+    "alt": {
+      "en": "Illustration: A student working with books and notes."
+    }
+  },
+  "APU": {
+    "src": "/assets/painted-signboard/art/programme-research.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/programme-research.webp 620w",
+    "alt": {
+      "en": "Illustration: A student working on a laptop in a campus study area."
+    }
+  },
+  "MEDIU": {
+    "src": "/assets/painted-signboard/art/english-feedback.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/english-feedback.webp 620w",
+    "alt": {
+      "en": "Illustration: Students discussing written work with an instructor."
+    }
+  },
+  "IMU": {
+    "src": "/assets/painted-signboard/art/university-open-day.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/university-open-day.webp 620w",
+    "alt": {
+      "en": "Illustration: Students and an advisor discussing university options."
+    }
+  },
+  "MAHSA": {
+    "src": "/assets/painted-signboard/art/application-checklist.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/application-checklist.webp 620w",
+    "alt": {
+      "en": "Illustration: An advisor guiding a student through application paperwork."
+    }
+  },
+  "UNIKL": {
+    "src": "/assets/painted-signboard/art/nextgenz-advisory.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/nextgenz-advisory.webp 620w",
+    "alt": {
+      "en": "Illustration: A student discussing study choices with an advisor."
+    }
+  },
+  "UNIRAZAK": {
+    "src": "/assets/painted-signboard/art/business-case-study.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/business-case-study.webp 620w",
+    "alt": {
+      "en": "Illustration: Students analysing a business case together."
+    }
+  },
+  "TAYLOR": {
+    "src": "/assets/painted-signboard/art/student-orientation.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/student-orientation.webp 620w",
+    "alt": {
+      "en": "Illustration: New students meeting one another."
+    }
+  },
+  "SUNWAY": {
+    "src": "/assets/painted-signboard/art/english-conversation.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/english-conversation.webp 620w",
+    "alt": {
+      "en": "Illustration: Students practising a conversation together."
+    }
+  },
+  "MERITUS": {
+    "src": "/assets/painted-signboard/art/ielts-writing.webp",
+    "width": 620,
+    "height": 420,
+    "srcset": "/assets/painted-signboard/art/ielts-writing.webp 620w",
+    "alt": {
+      "en": "Illustration: A student writing notes in a classroom."
+    }
+  }
+}

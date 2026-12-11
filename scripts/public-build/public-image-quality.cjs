@@ -5,6 +5,17 @@ const generated='/assets/nextgenz-responsive';
 const output=path.join(root,generated.slice(1));
 const manifestPath=path.join(output,'manifest.json');
 const uni=JSON.parse(fs.readFileSync(path.join(root,'assets/nextgenz-v8/university-heroes.json'),'utf8'));
+// University carousel uses editorial illustrations independent of the larger route mastheads.
+const cardArt=JSON.parse(fs.readFileSync(path.join(root,'assets/painted-signboard/university-card-art.json'),'utf8'));
+const validatedCards={};
+const supplementalCodes={TAYLOR:'Taylor',SUNWAY:'Sunway',MERITUS:'Meritus'};
+for(const [code,entry] of Object.entries(cardArt)){
+ if(uni[code]?.kind!=='illustration'&&!Object.hasOwn(supplementalCodes,code))continue;
+ for(const source of [entry.src,...(entry.srcset||'').split(',').map(s=>s.trim().split(/\s+/)[0]).filter(Boolean)]){
+  if(!source.startsWith('/assets/painted-signboard/')||!fs.existsSync(path.join(root,source.slice(1))))throw Error('Missing painted university card asset: '+source);
+ }
+ validatedCards[code]=entry;
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=s=>'/'+String(s).replace(/^\/+/,'').split('?')[0];
 async function prepare(){
@@ -15,6 +26,7 @@ async function prepare(){
    map[e.src]=e;
    map['/assets/nextgenz-v7/universities/'+code.toLowerCase()+'.webp']=e;
  }
+ for(const card of Object.values(validatedCards))map[card.src]=card;
  let images=0, variants=0;
  for(const dir of ['sections','centres','journal']){
   const folder=path.join(root,'assets/nextgenz-v7',dir);
@@ -46,15 +58,16 @@ async function prepare(){
    const data=JSON.parse(raw);matched++;
    for(const code of Object.keys(data.visuals.uniCovers)){
     const e=uni[code.toUpperCase()];
-    if(e)data.visuals.uniCovers[code]=e.src;
+    if(e)data.visuals.uniCovers[code]=validatedCards[code.toUpperCase()]?.src||e.src;
    }
+   for(const [code,shortName] of Object.entries(supplementalCodes))if(validatedCards[code])data.visuals.uniCovers[shortName]=validatedCards[code].src;
    data.responsive=Object.fromEntries(Object.entries(map).filter(([k,v])=>k===v.src));
-   data.universityMedia=uni;
+   data.universityMedia=Object.fromEntries([...Object.entries(uni).map(([code,entry])=>[code,validatedCards[code] ? {...entry,alt:validatedCards[code].alt} : entry]),...Object.keys(supplementalCodes).filter(code=>validatedCards[code]).map(code=>[code,{...validatedCards[code],kind:'illustration'}])]);
    return start+JSON.stringify(data).replace(/</g,'\\u003c')+end;
  });
  if(matched!==1)throw Error('Homepage media configuration not found');
  fs.writeFileSync(index,html);
- console.log('Public image quality: '+images+' native section/gallery assets, '+variants+' new responsive files, '+Object.keys(uni).length+' university card sources.');
+ console.log('Public image quality: '+images+' native section/gallery assets, '+variants+' new responsive files, '+Object.keys(validatedCards).length+' painted carousel card sources.');
 }
 function apply(){
  const map=JSON.parse(fs.readFileSync(manifestPath,'utf8'));
