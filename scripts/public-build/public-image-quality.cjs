@@ -1,6 +1,8 @@
 // Preserve native originals; create smaller responsive WebP copies, never upscale.
 const fs=require('node:fs'), path=require('node:path');
 const root=path.resolve(__dirname,'../..');
+const {artCopy}=require('./public-art-copy.cjs');
+const publicAlts=(a={})=>Object.fromEntries(Object.entries(a).map(([lang,label])=>[lang,artCopy(label)]));
 const generated='/assets/nextgenz-responsive';
 const output=path.join(root,generated.slice(1));
 const manifestPath=path.join(output,'manifest.json');
@@ -62,7 +64,10 @@ async function prepare(){
    }
    for(const [code,shortName] of Object.entries(supplementalCodes))if(validatedCards[code])data.visuals.uniCovers[shortName]=validatedCards[code].src;
    data.responsive=Object.fromEntries(Object.entries(map).filter(([k,v])=>k===v.src));
-   data.universityMedia=Object.fromEntries([...Object.entries(uni).map(([code,entry])=>[code,validatedCards[code] ? {...entry,alt:validatedCards[code].alt} : entry]),...Object.keys(supplementalCodes).filter(code=>validatedCards[code]).map(code=>[code,{...validatedCards[code],kind:'illustration'}])]);
+   data.universityMedia=Object.fromEntries([
+     ...Object.entries(uni).map(([code,entry])=>[code,{...entry,alt:publicAlts(validatedCards[code]?.alt||entry.alt)}]),
+     ...Object.keys(supplementalCodes).filter(code=>validatedCards[code]).map(code=>[code,{...validatedCards[code],alt:publicAlts(validatedCards[code].alt),kind:'illustration'}])
+   ]);
    return start+JSON.stringify(data).replace(/</g,'\\u003c')+end;
  });
  if(matched!==1)throw Error('Homepage media configuration not found');

@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
+const {configureHomeArtwork}=require('./public-editorial-art.cjs');
 const publisher = 'ca-pub-4481064346396356';
 const meta = '<meta name="google-adsense-account" content="'+publisher+'">';
 const ad = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+publisher+'" crossorigin="anonymous"></script>';
@@ -12,7 +13,7 @@ if (!bundle.includes('Reconnecting automatically') || /Could not (?:establish|ve
   throw Error('Firebase bundle is stale; stop publishing');
 }
 if (!index.includes(meta) || /<script[^>]+src=["'][^"']*adsbygoogle\.js/i.test(index)) throw Error('Expected clean source document');
-const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '').replace('src="/programmes/site-assets/public-app.js"','src="/programmes/site-assets/public-app.js?v=20261211-finder-actions"');
+const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '').replace('src="/programmes/site-assets/public-app.js"','src="/programmes/site-assets/public-app.js?v=20261211-editorial-art"');
 if (documentHtml.length >= index.length || documentHtml.includes('id="app-source"')) throw Error('Could not strip duplicate app source from deployed HTML');
 const publicSections = '<script>(function(){function returnToPublic(){if(location.search)return;var key=location.hash.slice(1).toLowerCase();if(key==="home"){location.replace("/");return;}if(["services","universities","process","accommodation","contact","student-life","portals","agents","articles"].includes(key))location.replace("/#"+key);}returnToPublic();window.addEventListener("hashchange",returnToPublic);})();</script>';
 const privateDoc = documentHtml.replace(meta,'').replace('<head>','<head>'+publicSections).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');
@@ -44,7 +45,7 @@ const editions=[['en','/'],['ar','/ar/'],['zh-Hans','/zh/'],['fr','/fr/'],['ms',
 const alternates=editions.map(([lang,route])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+route+'">').join('\n');
 home=home.replace('<head>','<head>\n'+router+'\n').replace('</head>',alternates+'\n'+ad+'\n</head>');
 if(!home.includes('data-ng-public-home>') || /<script[^>]+src=["'][^"']*firebase-(?:app|auth|database)-compat\.js/i.test(home) || !home.includes(ad) || /classList\.add\('ng-boot'\)/.test(home)) throw Error('Homepage isolation check failed');
-fs.writeFileSync(path.join(root,'index.html'),home);
+fs.writeFileSync(path.join(root,'index.html'),configureHomeArtwork(home));
 console.log('AdSense homepage enabled; portal document is ad-free and private Firebase SDKs are not loaded on the homepage.');
 const sitemap = fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const pages = new Set();

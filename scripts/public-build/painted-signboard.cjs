@@ -3,6 +3,8 @@
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
 const {root}=require('./public-theme.cjs');
+const {publicArtCopy}=require('./public-art-copy.cjs');
+const {applyArtwork,rows:editorialArtwork}=require('./public-editorial-art.cjs');
 const {coverage,counts}=require('./painted-coverage.cjs');
 const {primary,secondary}=require('../../assets/painted-signboard/surfaces.js');
 const arp='/assets/painted-signboard/art/';
@@ -212,7 +214,7 @@ function transform(file) {
    if(unique.size<7)throw Error('English centre anchors incomplete: '+file);
  }
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=11"><link rel="stylesheet" href="/assets/painted-signboard/static-campus.css?v=2"><link rel="stylesheet" href="/assets/painted-signboard/motion.css?v=1"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script><script defer src="/assets/painted-signboard/motion.js?v=5"></script>');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=12"><link rel="stylesheet" href="/assets/painted-signboard/static-campus.css?v=2"><link rel="stylesheet" href="/assets/painted-signboard/motion.css?v=1"><script defer src="/assets/painted-signboard/surfaces.js?v=4"></script><script defer src="/assets/painted-signboard/motion.js?v=6"></script>');
  $('head script[src^="/assets/nextgenz-motion.js"]').attr('src','/assets/nextgenz-motion.js?v=painted-1');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
@@ -287,6 +289,8 @@ function transform(file) {
  if(!isShop)coverage($,content,file);
  screenshotCorrections($,file);
  if(!isHome)backfillArt($,content,file);
+ applyArtwork($,content,file);
+ publicArtCopy($);
  fs.writeFileSync(path.join(root,file),$.html()); edits.documents++;
 }
 const all=['index.html','about-nextgenz-centre.html','why-malaysia.html','privacy-policy.html','shop/index.html'];
@@ -300,6 +304,7 @@ if(edits.documents<3500||edits.hero<5||edits.sections<6||edits.resourceButtons<5
 console.log('[painted-signboard] '+JSON.stringify(edits));
 
 console.log('[painted-coverage] '+JSON.stringify(counts));
+console.log('[public-editorial-art] '+JSON.stringify(editorialArtwork));
 if(counts.pictures<3600||counts.tileActions<135)throw Error('Incomplete visible artwork/action coverage');
 
 for(const target of checkedSceneLinks){

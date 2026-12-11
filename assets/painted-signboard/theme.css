@@ -76,8 +76,6 @@ html[data-ng-painted] .ng-study-plan .ng-study-plan-steps li:has(.ps-step-art)>.
 }
 html[data-ng-painted] .ng-study-plan .ng-study-plan-steps h3 a{color:#0f1f38}
 html[data-ng-painted] .ng-footer-consult-inner{background:linear-gradient(110deg,#0f1f38f2,#101d32dc)!important}
-html[data-ng-painted] .ps-replay{font:700 italic .9rem/1.2 var(--ps-label);padding:.6rem .8rem!important;color:#f7ebd7;border:1px solid #c5a059;background:#0f1f38eb;border-radius:4px;position:relative;z-index:4;display:inline-flex;align-items:center;gap:.4rem;margin-block:.65rem .1rem}
-html[data-ng-painted] .ps-replay:focus-visible{outline:2px solid #fbd38b;outline-offset:3px}
 html[data-ng-painted].ps-moving :is(.wc-scene img,[data-ps-hero] .ng-fb-image img){animation:ps-camera 3.35s cubic-bezier(.18,.64,.24,1) both}
 html[data-ng-painted] .ps-in-view{animation:ps-entrance .56s cubic-bezier(.2,.75,.3,1) both}
 @keyframes ps-entrance{from{opacity:.6;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -89,7 +87,6 @@ html[data-ng-painted] :is(.ps-scene-grid,.ng-study-plan-steps) {min-width:0}
  html[data-ng-painted] :is(main,#root) :is(.ng-section-heading,.ng-featured-row) h3{font-size:clamp(1.45rem,6vw,2rem)}
 }
 @media(prefers-reduced-motion:reduce){html[data-ng-painted] .ps-in-view,html[data-ng-painted].ps-moving :is(.wc-scene img,[data-ps-hero] .ng-fb-image img){animation:none!important}}
-html[data-ng-painted] .ps-replay[hidden]{display:none!important}
 html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(#ng-site-footer,#footer) a:has(img[src*="crest"]) > span:last-child{
  font-family:var(--ps-head)!important;letter-spacing:-.02em!important;transform:skewX(-6deg)
 }

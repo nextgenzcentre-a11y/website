@@ -59,7 +59,8 @@
    tapEffects.set(control,control.animate([{scale:.97},{scale:1}],{duration:180,easing:'ease-out'}));
  });
  syncPreference();
- let timer, replay;
+ let timer;
+ const opened=new WeakSet();
  const play=()=>{
    if(off())return;
    clearTimeout(timer);
@@ -68,7 +69,6 @@
    root.classList.add('ps-moving');
    timer=setTimeout(()=>root.classList.remove('ps-moving'),3500);
  };
- const labels={en:'Replay opening',ar:'أعد تشغيل المشهد',zh:'重播开场',fr:'Rejouer l’animation',ms:'Main semula animasi'};
  function enhance(){
    if(home){
      document.querySelectorAll(primary+','+secondary).forEach(n=>{
@@ -84,13 +84,8 @@
      if(bounds.top>=window.innerHeight&&!n.parentElement?.closest(reveals))observer.observe(n);
    });
    const hero=document.querySelector(heroSelector);
-   if(hero&&replay?.parentNode!==hero){
-     replay=document.createElement('button');
-     replay.type='button';replay.className='ps-replay';
-     replay.textContent='↻ '+(labels[root.lang.split('-')[0]]||labels.en);
-     replay.hidden=off();
-     replay.addEventListener('click',play);
-     hero.append(replay);
+   if(hero&&!opened.has(hero)){
+     opened.add(hero);
      play();
    }
  }
@@ -101,7 +96,6 @@
      root.classList.remove('ps-moving');
      document.querySelectorAll('.ps-scroll-reveal').forEach(n=>n.classList.remove('ps-scroll-reveal'));
    }else enhance();
-   if(replay)replay.hidden=off();
  });
  let queued=false;
  const watch=new MutationObserver(()=>{

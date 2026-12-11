@@ -3295,7 +3295,7 @@ const NGUniversityVisual: React.FC<{uni:any; compact?:boolean}> = ({uni,compact=
  const art = !isReal && NG_PUBLIC_HOME && painted ? '/assets/painted-signboard/art/'+painted : '';
 
  return <div className={'ng-v7-uni-visual '+(compact?'ng-v7-uni-compact':'')}>
-   <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={art || fallback} alt={art ? "Illustrative study scene" : isReal ? uni.university+' campus image' : (NG_LOCAL_ART.universityMedia?.[String(uni.shortName).toUpperCase()]?.alt?.en || 'Students in a Malaysian university learning setting')} />
+   <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={art || fallback} alt={art ? "Students in a learning space" : isReal ? uni.university+' campus image' : (NG_LOCAL_ART.universityMedia?.[String(uni.shortName).toUpperCase()]?.alt?.en || 'Students in a Malaysian university learning setting')} />
    <div className="ng-v7-uni-visual-shade" aria-hidden="true"></div>
    <div className="ng-v7-uni-visual-top">{isReal && <span className="ng-v7-uni-art-label">Campus image</span>}<i className="fa-solid fa-arrow-up-right-from-square" style={{marginInlineStart:'auto'}}></i></div>
    <div className="ng-v7-uni-overlay"><NGInstitutionMark uni={uni} large/><div><strong>{uni.university}</strong><span><i className="fa-solid fa-location-dot"></i> {uni.location}, Malaysia</span></div></div>
