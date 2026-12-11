@@ -498,3 +498,46 @@ html[data-ng-painted] :is([id^="centre-"],#first-night,#room-gallery,#room-layou
 }
 
 html[data-ng-painted] [data-ps-scene-hero] > .ng-fb-image{aspect-ratio:620/420}
+
+/* A wide panel is not a wide crop. Keep the copy and whole illustration in
+   separate panes, including the React route mastheads and homepage previews. */
+html[data-ng-painted] .ng-market :is(.ng-preview-panorama,.ng-immersive-banner,.ng-wide-page-hero){
+ display:grid!important;align-items:center;min-height:0!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+ gap:clamp(.85rem,2vw,2.4rem);
+ padding:clamp(1.15rem,3vw,3rem);
+ background:radial-gradient(ellipse at 80% 50%,#26384d,#0f1f38 69%)!important;
+}
+html[data-ng-painted] .ng-market .ng-wide-page-hero{
+ padding:clamp(2rem,4vw,4rem) max(2rem,calc((100% - 91rem)/2));
+}
+html[data-ng-painted] .ng-market :is(.ng-preview-panorama-photo,.ng-immersive-image,.ng-wide-page-photo){
+ grid-area:1/2;position:relative!important;inset:auto!important;z-index:0;
+ display:block;inline-size:100%;block-size:auto!important;max-block-size:32rem;
+ object-fit:contain!important;object-position:center!important;transform:none!important;animation:none!important;
+ border-radius:11px;box-shadow:0 12px 30px #08112075;
+}
+html[data-ng-painted] .ng-market .ng-wide-page-photo img{
+ display:block;inline-size:100%;block-size:auto!important;max-block-size:32rem;
+ object-fit:contain!important;object-position:center!important;animation:none!important;transform:none!important;
+ border-radius:inherit
+}
+html[data-ng-painted] .ng-market :is(.ng-preview-panorama-shade,.ng-preview-graphic,.ng-immersive-gradient,.ng-wide-page-shade){display:none!important}
+html[data-ng-painted] .ng-market :is(.ng-preview-panorama-content,.ng-immersive-content,.ng-wide-page-content){
+ grid-area:1/1;width:100%!important;max-width:none!important;min-width:0;
+ margin:0!important;padding:0!important;
+}
+html[data-ng-painted] .ng-market .ng-wide-page-content .ng-page-title{font-size:clamp(2rem,4vw,4rem)!important;overflow-wrap:anywhere}
+html[data-ng-painted] .ng-market .ng-immersive-content .ng-immersive-points{max-width:100%}
+@media(max-width:760px){
+ html[data-ng-painted] .ng-market :is(.ng-preview-panorama,.ng-immersive-banner,.ng-wide-page-hero){
+  grid-template-columns:minmax(0,1fr);padding:0;gap:0;
+ }
+ html[data-ng-painted] .ng-market :is(.ng-preview-panorama-photo,.ng-immersive-image,.ng-wide-page-photo){
+  grid-area:1/1;max-block-size:25rem;aspect-ratio:auto;border-radius:0;
+ }
+ html[data-ng-painted] .ng-market .ng-wide-page-photo img{max-block-size:25rem}
+ html[data-ng-painted] .ng-market :is(.ng-preview-panorama-content,.ng-immersive-content,.ng-wide-page-content){
+  grid-area:2/1;padding:1.3rem!important;box-sizing:border-box;
+ }
+}
