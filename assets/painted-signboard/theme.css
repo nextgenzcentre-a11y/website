@@ -1,0 +1,49 @@
+@font-face{font-family:PaintedOswald;src:url("./ui/oswald-bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:PaintedJost;src:url("./ui/jost-italic.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}
+html[data-ng-painted]{--ps-navy:#0f1f38;--ps-deep:#081120;--ps-gold:#f5cf83;--ps-cream:#f7ebd7;--ps-head:PaintedOswald,Montserrat,Arial,sans-serif;--ps-label:PaintedJost,Montserrat,Arial,sans-serif;--ps-point:url("./ui/gold-arrow.svg");--ps-loop:url("./ui/navy-loop.svg")}
+html[data-ng-painted]:is(:lang(ar),:lang(zh)){--ps-head:inherit;--ps-label:inherit}
+html[data-ng-painted] [data-site-header] #navbar .ng-brand>span:last-child{font-family:var(--ps-head)!important;font-size:clamp(1rem,1.45vw,1.35rem)!important;letter-spacing:.019em!important;font-weight:700!important}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) [data-site-header] #navbar .ng-brand>span:last-child{transform:skewX(-5deg)}
+html[data-ng-painted] :is(.ng-hero-headline,.ng-fb-copy h1,[data-ng-public-hero] h1,.wc-hero h1,.hero-first h1){font-family:var(--ps-head)!important;letter-spacing:-.018em!important;line-height:1.03!important;font-weight:700!important;text-wrap:balance}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(.ng-hero-headline,.ng-fb-copy h1,[data-ng-public-hero] h1,.wc-hero h1,.hero-first h1){transform:skewX(-4deg);transform-origin:0 50%}
+html[data-ng-painted] .ng-hero-headline .ng-pop-accent{font-family:var(--ps-head)!important;letter-spacing:-.015em!important;font-weight:700!important}
+html[data-ng-painted] :is(.ng-fb-copy h1,.hero-first h1){font-size:clamp(2.18rem,5.1vw,4.9rem)!important}
+html[data-ng-painted] :is(.ng-fb-copy,.wc-hero,.ng-hero-wide-content) :is(.eyebrow,.ng-gold-eyebrow){color:var(--ps-gold)!important}
+html[data-ng-painted] [data-ps-control]{position:relative;isolation:isolate;min-height:44px;border:0!important;border-radius:0!important;background:transparent!important;color:#171a20!important;box-shadow:none!important;font-family:var(--ps-label)!important;font-weight:700!important;line-height:1.2!important;transition:transform .24s ease,filter .24s ease;overflow:visible;text-align:center}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) [data-ps-control]{font-style:italic}
+html[data-ng-painted] [data-ps-control]::before{content:"";position:absolute;inset:-2px -4px;z-index:-1;background:var(--ps-point) center / 100% 100% no-repeat;pointer-events:none;transition:filter .24s ease}
+html[data-ng-painted] [data-ps-control="secondary"]{color:#fff0d6!important}
+html[data-ng-painted] [data-ps-control="secondary"]::before{background-image:var(--ps-loop)}
+html[data-ng-painted][dir="rtl"] [data-ps-control]::before{transform:scaleX(-1)}
+html[data-ng-painted] [data-ps-control]:focus-visible{outline:2px solid #fbd38b!important;outline-offset:4px}
+@media(hover:hover) and (pointer:fine){html[data-ng-painted] [data-ps-control]:hover{transform:translateY(-2px);filter:drop-shadow(0 6px 9px #0811206c)}html[data-ng-painted] [data-ps-control]:hover::before{filter:brightness(1.15)}}
+html[data-ng-painted] [data-ps-control]:active{transform:translateY(1px) scale(.985)}
+html[data-ng-painted] .ng-hero-wide-shade{background:linear-gradient(90deg,#081120f5 2%,#081120e0 23%,#081120a7 48%,#08112012 76%),linear-gradient(0deg,#081120bd,transparent 44%)!important}
+html[data-ng-painted][dir=rtl] .ng-hero-wide-shade{background:linear-gradient(270deg,#081120f2 4%,#081120dc 25%,#081120b0 52%,#08112020 85%)!important}
+html[data-ng-painted] .ng-hero-wide-media picture{display:block;width:100%;height:100%}
+html[data-ng-painted] :is(.ng-hero-wide-image, [data-ps-hero] .ng-fb-image img){object-position:66% center}
+html[data-ng-painted] .ng-hero-wide-image{animation:none!important;will-change:auto!important}
+html[data-ng-painted] [data-ps-hero] .ng-fb-image picture{display:block;width:100%;height:100%}
+html[data-ng-painted] .ps-illustration-label{font-size:12px}
+html[data-ng-painted] .ps-scenes{max-width:1260px;padding:clamp(1.35rem,4vw,3.2rem) 5%;margin:0 auto}
+html[data-ng-painted] .ps-scenes h2{font-size:clamp(1.4rem,3vw,2.35rem);font-family:var(--ps-head);margin:0 0 1rem}
+html[data-ng-painted] .ps-scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+html[data-ng-painted] .ps-scenes figure{margin:0;border:1px solid #ae8f5880;background:#0f1f38;color:#f6ebd7;overflow:hidden}
+html[data-ng-painted] .ps-scenes img{width:100%;height:auto;aspect-ratio:620/420;object-fit:cover;display:block;transition:transform .3s ease}
+html[data-ng-painted] .ps-scenes figure:hover img{transform:scale(1.025)}
+html[data-ng-painted] .ps-scenes figcaption{padding:.72rem;font-size:.9rem}
+html[data-ng-painted] .ps-scenes .ps-illustration-label{margin-top:.8rem}
+html[data-ng-painted].ps-moving .ng-hero-wide-image{animation:ps-camera 3.35s cubic-bezier(.18,.64,.24,1) both!important}
+html[data-ng-painted].ps-moving .ng-hero-headline .ng-brand-yellow{animation:ps-wipe 1.36s cubic-bezier(.27,.58,.31,1) .33s both}
+@keyframes ps-camera{from{transform:translateX(1.25%) scale(1.115)}to{transform:none}}
+@keyframes ps-wipe{from{clip-path:polygon(0 0,0 0,0 115%,0 115%)}to{clip-path:polygon(-2% -10%,112% -10%,110% 115%,-2% 115%)}}
+html[data-ng-painted] .ng-hero-headline .ng-brand-yellow{display:inline-block;padding-inline-end:.11em}
+@media(max-width:700px){
+ html[data-ng-painted] [data-site-header] #navbar .ng-brand>span:last-child{font-size:1rem!important}
+ html[data-ng-painted] :is(.ng-hero-wide-image,[data-ps-hero] .ng-fb-image img){object-position:61% center}
+ html[data-ng-painted] .ng-hero-wide-shade{background:linear-gradient(0deg,#081120 4%,#081120e5 52%,#0811207a 75%,#08112010 98%)!important}
+ html[data-ng-painted] .ps-scene-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html[data-ng-painted] :is([data-ps-control], [data-ps-control]::before, .ps-scenes img, .ng-hero-wide-image, .ng-hero-headline .ng-brand-yellow){animation:none!important;transition:none!important;transform:none;clip-path:none}}
+html[data-ng-painted] #ng-site-footer .ng-footer-heading{font-family:var(--ps-head)!important;font-weight:700!important}
+html[data-ng-painted] .ng-home-signoff .font-heading{font-family:var(--ps-head)!important}

@@ -1,0 +1,106 @@
+// Painted Signboard sits on the existing public shell. Do not change destinations, SEO
+// metadata, live fees, programme records, ads, portals, or storefront controls.
+'use strict';
+const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio');
+const {root}=require('./public-theme.cjs');
+const arp='/assets/painted-signboard/art/';
+const artExists=name=>fs.existsSync(path.join(root,arp.slice(1),name));
+const localizedIllustration={en:'NextGenz illustration · Not a photograph of a real location or event.',ar:'رسم توضيحي من نكست جينز، وليس صورة لمكان أو فعالية حقيقية.',zh:'NextGenz 插画；非真实地点或活动照片。',fr:'Illustration NextGenz, et non une photo d’un lieu ou événement réel.',ms:'Ilustrasi NextGenz, bukan foto lokasi atau acara sebenar.'};
+const catalog={
+'why-malaysia.html':['life','Life between classes'],
+'about-nextgenz-centre.html':['services','What it looks like to get started'],
+'guides/how-to-study-in-malaysia.html':['campuses','From first visit to first class'],
+'guides/english-courses-in-malaysia.html':['english','How English study can look'],
+'guides/summer-winter-camps-malaysia.html':['camps','A look at camp activities'],
+'guides/choosing-student-apartment-malaysia.html':['homes','What to look for on a room viewing']
+};
+const edits={documents:0,sections:0,hero:0,protected:0};
+function heroMarkup($,key,alt){
+ const original=arp+'hero-'+key;
+ return $('<picture></picture>').append(
+   $('<source>').attr({media:'(max-width: 700px)',srcset:original+'-mobile.webp'}),
+   $('<img>').attr({src:original+'-1680.webp',srcset:original+'-960.webp 960w, '+original+'-1680.webp 1680w',sizes:'100vw',width:'1680',height:'690',decoding:'async',fetchpriority:'high',alt})
+ );
+}
+const paletteArt=JSON.parse(fs.readFileSync(path.join(root,'assets/painted-signboard/image-registry.json'),'utf8'));
+function transform(file) {
+ const src=fs.readFileSync(path.join(root,file),'utf8');
+ if(!src.includes('data-site-header'))return;
+ const isHome=/^(?:(en|ar|zh|fr|ms)\/)?index\.html$/.test(file);
+ const isShop=file==='shop/index.html';
+ const $=load(src);
+ if (!$('[data-site-header]').length||$('html[data-ng-painted]').length) return;
+ if (/\/portal-app\.html|registerasstudent|registerasagent|student-login|agent-login/.test('/'+file)&&!isHome){
+   edits.protected++;return;
+ }
+ const main=$('main').first();
+ const lang=($('html').attr('lang')||'en').split('-')[0];
+ const label=localizedIllustration[lang]||localizedIllustration.en;
+ $('html').attr('data-ng-painted','');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=1">');
+ const head=$('[data-site-header]');
+ $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
+
+ head.find('a[href*="wa.me"],a[href*="/registerasstudent"]').filter((_,e)=>$(e).hasClass('nav-action')||$(e).hasClass('ng-nav-cta')||$(e).hasClass('rounded-full')).attr('data-ps-control','primary');
+ if(isHome){
+   $('html').attr('data-ps-home','');
+   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=1"></script>');
+   edits.hero++;
+ }
+ if(!isHome&&!isShop){
+   const opening=main.find('[data-ng-full-bleed],[data-ng-public-hero],.wc-hero,.sc-hero').first();
+   opening.find('a.button,a.ep-btn,a.nz-button,a.sc-button,a.wc-button,a.ng-btn,[data-ng-action]').each((_,n)=>{
+      const el=$(n), c=el.attr('class')||'';
+      el.attr('data-ps-control',/ghost|outline|secondary|btn-alt/.test(c)?'secondary':'primary');
+   });
+   const localized=file.replace(/(^|\/)(ar|zh|fr|ms)\//,(_,pre)=>pre);
+   const key=localized==='guides/english-courses-in-malaysia.html'?'english':localized==='guides/how-to-study-in-malaysia.html'?'study':null;
+   if(localized==='guides/summer-winter-camps-malaysia.html'&&artExists('hero-winter-1680.webp')){
+     const winter=opening.find('picture.wc-scene').first();
+     if(winter.length){
+       const next=heroMarkup($,'winter',label).addClass('wc-scene');
+       next.find('source').attr('media','(max-width: 760px)');
+       winter.replaceWith(next); edits.hero++;
+     }
+   }
+   if(key&&artExists('hero-'+key+'-1680.webp')){
+     const block=opening.find('.ng-fb-image').first();
+     if(block.length){
+       block.empty().append(heroMarkup($,key,''));
+       opening.attr('data-ps-hero',key);
+       const caption=opening.find('.ng-fb-caption').first();
+       if(caption.length)caption.text(label);
+       else opening.find('.ng-fb-frame').append($('<p class="ng-fb-caption ps-illustration-label"></p>').text(label));
+       edits.hero++;
+     }
+   }
+   // Editorial images only in the English section in phase one, so multilingual
+   // course, price and admissions layouts continue to use the same factual content.
+   // Do not use images of fictional rooms for named booking listings.
+   const group=catalog[file];
+   if(lang==='en'&&group&&main.length){
+     const rows=paletteArt.filter(x=>x.family===group[0]).filter(x=>artExists(x.file));
+     if(rows.length){
+       const section=$('<section class="ps-scenes"></section>').attr('aria-label',group[1]);
+       section.append($('<h2></h2>').text(group[1]));
+       const grid=$('<div class="ps-scene-grid"></div>');
+       rows.slice(0,3).forEach(item=>grid.append($('<figure></figure>').append(
+         $('<img>').attr({src:arp+item.file,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'}),
+         $('<figcaption></figcaption>').text(item.caption)
+       )));
+       section.append(grid,$('<p class="ps-illustration-label"></p>').text(label));
+       main.append(section); edits.sections++;
+     }
+   }
+ }
+ fs.writeFileSync(path.join(root,file),$.html()); edits.documents++;
+}
+const all=['index.html','about-nextgenz-centre.html','why-malaysia.html','privacy-policy.html','shop/index.html'];
+for(const dir of ['programmes','guides','services','ar','zh','fr','ms']){
+ for(const name of fs.readdirSync(path.join(root,dir),{recursive:true})){
+   if(name.endsWith('.html'))all.push(dir+'/'+name);
+ }
+}
+for(const file of new Set(all)){if(fs.existsSync(path.join(root,file)))transform(file)}
+if(edits.documents<3500||edits.hero<5)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
+console.log('[painted-signboard] '+JSON.stringify(edits));
