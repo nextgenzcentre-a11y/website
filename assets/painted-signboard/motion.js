@@ -7,7 +7,7 @@
  const heroSelector='.ng-hero-wide-content,.wc-cover-copy,[data-ps-hero] .ng-fb-copy';
  const primary='.ng-home-signoff a,.ng-footer-consult .ng-footer-cta:first-child,.ng-slide-tab[aria-pressed="true"]';
  const secondary='.ng-solid-button,.ng-v7-uni-action,.ng-footer-consult .ng-footer-cta:not(:first-child),.ng-footer-consult button,.ng-slide-tab[aria-pressed="false"]';
- const reveals='.ng-study-plan-steps > li,.ng-section-heading,.ng-featured-row,.ng-featured-card,.ng-footer-consult-inner,.ps-scenes figure,.ps-editorial-panel,#local-guide .place-card';
+ const reveals='.ng-study-plan-steps > li,.ng-section-heading,.ng-featured-row,.ng-featured-card,.ng-footer-consult-inner,.ps-scenes figure,.ps-editorial-panel,.ng-why-reason,.ng-why-figure,.tile:has(.ng-card-photo),#local-guide .place-card';
  const seen=new WeakSet();
  const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
    entries.forEach(({target,isIntersecting})=>{

@@ -174,3 +174,62 @@ html[data-ng-painted] .ps-editorial-panel img{
   }
  }
 }
+
+/* Option C across the navigation, catalogue cards and editorial labels. */
+html[data-ng-painted] .ps-painted-label {
+ display:inline-flex;align-items:center;gap:.45rem;max-inline-size:100%;width:fit-content;
+ padding:.33rem .65rem;background:#edd8ac;color:#302112!important;border:1px solid #ad8540;
+ border-radius:2px;line-height:1.3;font-size:.76rem;letter-spacing:.07em
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) .ps-painted-label {font-family:var(--ps-label)!important;font-style:italic}
+html[data-ng-painted] :is(.ps-action-row,.ng-why-hero-topics,.ng-why-actions){display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+html[data-ng-painted] .ps-action-row{margin:.45rem 0 1.05rem}
+html[data-ng-painted] :is(.ps-action,.tile .arrow[data-ps-control]){
+ display:inline-flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;
+ min-height:44px;text-decoration:none!important;white-space:normal;overflow-wrap:anywhere;padding-block:.55rem
+}
+html[data-ng-painted] a.tile:focus-visible .arrow[data-ps-control] {outline:2px solid #805c21;outline-offset:3px}
+html[data-ng-painted] .ng-card-photo img[data-ps-feature-art]{height:100%;width:100%;object-fit:cover}
+html[data-ng-painted] :is(#study-pathways,#student-life){scroll-margin-top:5.7rem}
+html[data-ng-painted] :is(.ng-why-section) {padding-block:clamp(2.5rem,5vw,4.5rem)}
+html[data-ng-painted] #public-mobile-menu {
+ background:radial-gradient(ellipse at 85% 0%,#203751,#0b162c 71%)!important
+}
+html[data-ng-painted] #public-mobile-menu>div{gap:.75rem!important}
+html[data-ng-painted] #public-mobile-menu>div>:is(a,button,details>summary),
+html[data-ng-painted] #public-mobile-menu details a {
+ position:relative;min-block-size:44px;align-content:center;
+ background:linear-gradient(122deg,#233b59,#11213c 65%)!important;
+ border:1px solid #ad8540!important;border-radius:3px!important;
+ color:#fff0d6!important;padding:.58rem .8rem!important;box-shadow:inset 0 0 0 2px #111e36;
+ text-decoration:none
+}
+html[data-ng-painted] #public-mobile-menu>div>details>summary{display:flex;align-items:center;gap:.45rem}
+html[data-ng-painted] #public-mobile-menu>div>:is(.ng-shared-mobile-action[data-ng-home-finder],button.bg-\[\#C5A059\]){
+ background:#efd08c var(--ps-point) center / 100% 100% no-repeat!important;color:#171a20!important;
+ border:0!important;box-shadow:none!important
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(#public-mobile-menu,.ng-desktop-nav,.ng-nav-actions) :is(a,summary,button){
+ font-family:var(--ps-label)!important;font-style:italic;font-weight:700!important
+}
+html[data-ng-painted] #public-mobile-menu :is(a,button,summary):focus-visible {outline:2px solid #ffd68c;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+ html[data-ng-painted] :is(#public-mobile-menu,.ng-desktop-nav,.ng-nav-actions) :is(a,summary,button):hover{filter:brightness(1.18)}
+}
+@media(max-width:700px){
+ html[data-ng-painted] .ng-why-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-ng-painted] .ng-why-hero-topics{margin-top:.8rem}
+}
+@media(max-width:440px){
+ html[data-ng-painted] .ng-why-card-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+/* Keep the menu recognizable even if the icon font has not loaded. */
+html[data-ng-painted] #navbar .ng-menu-button .fa-bars::before {content:"☰";font:700 1rem/1 system-ui}
+html[data-ng-painted] #navbar .ng-menu-button .fa-xmark::before,
+html[data-ng-painted] #navbar .ng-shared-mobile[open] .ng-menu-button .fa-bars::before {content:"×";font:700 1.25rem/1 system-ui}
+html[data-ng-painted] .tile .ps-painted-label:empty {display:none}
+html[data-ng-painted] .ng-mobile-drawer [class*="dropdown"]>button,
+html[data-ng-painted] .ng-mobile-drawer [class*="dropdown"]>summary {
+ background:linear-gradient(122deg,#233b59,#11213c 65%)!important;
+ color:#fff0d6!important;border:1px solid #ad8540!important;border-radius:3px!important
+}
