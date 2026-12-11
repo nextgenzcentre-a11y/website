@@ -61,7 +61,7 @@
   if(!el||!name)return;
   const src=el.getAttribute('src')||'';
   // Keep all photography of named properties and original product photos.
-  if(!src.startsWith('/assets/nextgenz-')&&!src.startsWith(asset))return;
+  if(!/^\/?assets\/nextgenz-/.test(src)&&!src.startsWith(asset))return;
   const next=asset+name;if(src===next)return;
   el.src=next;el.removeAttribute('srcset');el.removeAttribute('sizes');
   el.setAttribute('data-ps-surface-art','');

@@ -235,6 +235,7 @@ html[data-ng-painted] .ng-mobile-drawer [class*="dropdown"]>summary {
 }
 
 /* Painted Signboard: shared wordmark and the full component surfaces. */
+@layer ps-shared-wordmark {
 html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child{
  display:inline-flex;align-items:baseline;gap:.37em;white-space:nowrap;
  font-family:PaintedJost,Montserrat,sans-serif!important;font-style:italic!important;
@@ -244,6 +245,7 @@ html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img
 html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child>span{
  font-family:PaintedDM,Arial,sans-serif!important;font-size:.61em!important;font-style:normal!important;
  letter-spacing:.14em!important;color:#f5cf83!important;border-block-end:1px solid #d3aa59;padding-block-end:.13em
+}
 }
 html[data-ng-painted] .ps-surface-action[data-ps-control]{
  display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;gap:.42rem;
@@ -308,7 +310,7 @@ html[data-ng-painted] :is(.ng-faq-item button,.ng-agent-form-card input,.ng-agen
 }
 html[data-ng-painted] :is(.ng-teaser-field,.ng-agent-form-card input,.ng-agent-form-card select,.ng-agent-form-card textarea){color:#13253d!important;background:#f5eee1!important}
 @media(max-width:420px){
- html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child{font-size:1rem!important;gap:.25em}
+ @layer ps-shared-wordmark { html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child{font-size:1rem!important;gap:.25em} }
  html[data-ng-painted] .ng-preview-action+.ng-preview-action{margin-inline-start:0;display:table!important}
  html[data-ng-painted] :is(.ng-teaser-grid,.catalog-list){grid-template-columns:minmax(0,1fr)!important}
 }
