@@ -233,3 +233,96 @@ html[data-ng-painted] .ng-mobile-drawer [class*="dropdown"]>summary {
  background:linear-gradient(122deg,#233b59,#11213c 65%)!important;
  color:#fff0d6!important;border:1px solid #ad8540!important;border-radius:3px!important
 }
+
+/* Painted Signboard: shared wordmark and the full component surfaces. */
+@layer ps-shared-wordmark {
+html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child{
+ display:inline-flex;align-items:baseline;gap:.37em;white-space:nowrap;
+ font-family:PaintedJost,Montserrat,sans-serif!important;font-style:italic!important;
+ font-size:clamp(1.12rem,1.5vw,1.48rem)!important;font-weight:700!important;
+ letter-spacing:.025em!important;transform:none!important;line-height:1.05!important;color:#fff0d6!important
+}
+html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child>span{
+ font-family:PaintedDM,Arial,sans-serif!important;font-size:.61em!important;font-style:normal!important;
+ letter-spacing:.14em!important;color:#f5cf83!important;border-block-end:1px solid #d3aa59;padding-block-end:.13em
+}
+}
+html[data-ng-painted] .ps-surface-action[data-ps-control]{
+ display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;gap:.42rem;
+ min-height:44px;width:fit-content;max-width:100%;white-space:normal;text-decoration:none!important;
+ overflow-wrap:anywhere;padding-block:.56rem;isolation:isolate;cursor:pointer;font-weight:700!important
+}
+html[data-ng-painted] [data-ps-control]:disabled{opacity:.6;filter:none;transform:none;cursor:wait}
+html[data-ng-painted] .ng-preview-action+.ng-preview-action{margin-inline-start:.8rem;margin-block-start:.45rem}
+html[data-ng-painted] .ng-home-signoff a[data-ps-control]{inline-size:fit-content;max-inline-size:100%;justify-self:start}
+html[data-ng-painted] :is(.ng-catalog-actions,.ng-teaser-card .ng-enquire-strip,.wc-jump,.wc-stay-links,.ps-stay-actions){
+ gap:.65rem;align-items:center;flex-wrap:wrap
+}
+html[data-ng-painted] .ng-teaser-card :is(.ng-gold-button,.ng-course-detail-link,.ng-topic-chip){margin-block-end:.6rem}
+html[data-ng-painted] .ng-teaser-intro .ng-catalog-actions{display:flex;margin-block:.7rem 1rem}
+html[data-ng-painted] .ng-teaser-overlay .ng-teaser-body{background:#e9e1d7!important}
+html[data-ng-painted] :is(.ng-teaser-card,.catalog-list>li,.ng-service-card,.stay-collection .card,.product-card){
+ background:#f3e9db!important;border-color:#b49665!important
+}
+html[data-ng-painted] :is(.ng-teaser-card,.catalog-list>li,.ng-service-card,.product-card):nth-child(even){
+ background:#e4e7e6!important;border-color:#95a6ac!important
+}
+html[data-ng-painted] :is(.ng-teaser-intro,.ng-teaser-card .ng-enquire-strip,.ng-service-card .p-6,.collection-planner-grid article){
+ background:#f3e9db!important;border-color:#b49665!important
+}
+html[data-ng-painted] :is(.ng-service-card:nth-child(even) .p-6,.collection-planner-grid article:nth-child(even),.ng-step-card:nth-child(even),.ng-faq-item:nth-child(even)){
+ background:#e5e8e6!important;border-color:#9caeb2!important
+}
+html[data-ng-painted] :is(.ng-faq-section,.ng-articles-hub,.ng-services-section,.ng-portals-section,.ng-process-section){
+ background:#e9e1d6!important
+}
+html[data-ng-painted] :is(.ng-centre-card,.ng-faq-item,.ng-step-card,.catalog-wide){
+ background:#f3e9db!important;border-color:#b49665!important
+}
+html[data-ng-painted] .catalog-wide:nth-of-type(even){background:#e9eeec!important;border-color:#9daeb0!important}
+html[data-ng-painted] .catalog-list .fee{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-block-start:.5rem}
+html[data-ng-painted] :is(.ng-eyebrow,.ng-time-pill,.wc-label,.wc-season,.sc-label,.ng-centre-photo-label,.ng-preview-eyebrow){
+ background:#f0dfbd!important;color:#3a2b17!important;
+ display:inline-flex;align-items:center;gap:.33rem;border:1px solid #bc9652;border-radius:2px;
+ width:fit-content;max-width:100%;padding:.34rem .58rem;line-height:1.2;font-family:var(--ps-label)
+}
+html[data-ng-painted] :is(.ng-wide-page-hero,.ng-agents-section,.ng-preview-panorama,.wc-hero,.wc-close,.ng-portal-card.text-white) :is(.ng-eyebrow,.ng-time-pill,.wc-label,.wc-season,.ng-preview-eyebrow){
+ background:#172b46!important;color:#ffd88e!important
+}
+html[data-ng-painted] #ng-winter-compare .wc-booking-card{background:#f4eadb!important;border-color:#9d7d49!important}
+html[data-ng-painted] #ng-winter-compare .wc-booking-card:nth-child(2){background:#e1e8e8!important;border-color:#657e8a!important}
+html[data-ng-painted] #ng-winter-compare .wc-booking-card:nth-child(3){background:#dbe4e9!important;border-color:#526980!important}
+html[data-ng-painted] :is(#camp-study,#camp-stays){background:#e5e5df!important}
+html[data-ng-painted] .stay-collection #destinations{background:#182b45!important;color:#fff0d6!important}
+html[data-ng-painted] .stay-collection #destinations :is(h2,.kicker,.section-lead){color:#fff0d6!important}
+html[data-ng-painted] .stay-collection #destinations :is(a,article)> :is(h3,strong){font-family:var(--ps-head)!important}
+html[data-ng-painted] .stay-collection #compare-stays{background:#e4e8e7!important}
+html[data-ng-painted] #catalogue{background:#e9e2d7!important}
+html[data-ng-painted] .collection-tabs button{
+ background:#203550!important;color:#fff0d6!important;border-color:#6d7f95!important;
+ border-radius:3px;min-height:44px;font:700 italic 1rem var(--ps-label)
+}
+html[data-ng-painted] .collection-tabs button[aria-pressed=true]{background:#edcf8a!important;color:#171a20!important;border-color:#8e6930!important}
+html[data-ng-painted] #products .product-info .ps-surface-action{margin-block:.18rem .38rem}
+html[data-ng-painted] #products .product-image-button{font-family:var(--ps-label)}
+html[data-ng-painted] :is(.ng-faq-item button,.ng-agent-form-card input,.ng-agent-form-card select,.ng-agent-form-card textarea,.ng-teaser-field){
+ border-color:#ac977c!important
+}
+html[data-ng-painted] :is(.ng-teaser-field,.ng-agent-form-card input,.ng-agent-form-card select,.ng-agent-form-card textarea){color:#13253d!important;background:#f5eee1!important}
+@media(max-width:420px){
+ @layer ps-shared-wordmark { html[data-ng-painted] :is(#navbar .ng-brand,#ng-site-footer a,#footer a):has(img[src*="crest"])>span:last-child{font-size:1rem!important;gap:.25em} }
+ html[data-ng-painted] .ng-preview-action+.ng-preview-action{margin-inline-start:0;display:table!important}
+ html[data-ng-painted] :is(.ng-teaser-grid,.catalog-list){grid-template-columns:minmax(0,1fr)!important}
+}
+html[data-ng-painted] .ng-teaser-intro > span:has(>a[data-ps-control]) {
+ display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin-block:.65rem 1rem;font-size:0
+}
+html[data-ng-painted] .ng-teaser-intro > span:has(>a[data-ps-control]) > a {font-size:.91rem}
+html[data-ng-painted] :is(.ng-faq-item,.wc-section details) summary {
+ color:#13253d!important;border-color:#ac977c!important;
+ padding-block:.7rem;font-weight:700;font-family:var(--ps-label)
+}
+html[data-ng-painted] .ng-articles-hub .ng-article-card:nth-child(even){background:#e5e8e6!important;border-color:#9caeb2!important}
+html[data-ng-painted] .wc-jump{display:flex!important;justify-content:center;margin-block:.8rem}
+html[data-ng-painted] .ng-centre-card [class*="tracking-widest"]{color:#fff0d6}
+html[data-ng-painted] #products .detail-link{text-align:center}
