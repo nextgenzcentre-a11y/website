@@ -47,3 +47,68 @@ html[data-ng-painted] .ng-hero-headline .ng-brand-yellow{display:inline-block;pa
 @media(prefers-reduced-motion:reduce){html[data-ng-painted] :is([data-ps-control], [data-ps-control]::before, .ps-scenes img, .ng-hero-wide-image, .ng-hero-headline .ng-brand-yellow){animation:none!important;transition:none!important;transform:none;clip-path:none}}
 html[data-ng-painted] #ng-site-footer .ng-footer-heading{font-family:var(--ps-head)!important;font-weight:700!important}
 html[data-ng-painted] .ng-home-signoff .font-heading{font-family:var(--ps-head)!important}
+
+/* Shared Option C lettering and controls, not just the opening banner. */
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(main,#root,#ng-site-footer,#footer) :is(h1,h2,h3,h4,.ng-footer-heading){
+ font-family:var(--ps-head)!important;font-weight:700!important;letter-spacing:-.018em!important;line-height:1.08!important;text-wrap:balance
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is([data-site-header],#root) #navbar .ng-brand>span:last-child{
+ font-family:var(--ps-head)!important;font-weight:700!important;letter-spacing:-.02em!important;font-size:clamp(.92rem,1.45vw,1.6rem)!important;transform:skewX(-6deg)
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(#ng-site-footer,#footer) a:has(img[src*="crest"]){
+ font-family:var(--ps-head)!important;font-weight:700;letter-spacing:-.02em
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(.ng-eyebrow,.ng-uni-pathways-label,.ng-meta-pill,.ng-footer-heading){
+ font-family:var(--ps-label)!important;font-style:italic!important
+}
+html[data-ng-painted] :is(.ng-v7-university-card,.ng-v7-featured-card,.ng-footer-consult-inner,.ng-study-plan-steps>li){
+ border-radius:5px!important;border-color:#c5a059!important
+}
+html[data-ng-painted] :is(.ng-v7-university-card,.ng-v7-featured-card,.ng-study-plan-steps>li){
+ background:linear-gradient(153deg,#f7ebd7 68%,#ebd8b2)!important
+}
+html[data-ng-painted] .ng-study-plan .ng-study-plan-steps li:has(.ps-step-art){
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:0;padding:0;overflow:hidden
+}
+html[data-ng-painted] .ng-study-plan-steps .ps-step-art{display:block;width:100%;height:auto;aspect-ratio:620/375;object-fit:cover;background:#0f1f38}
+html[data-ng-painted] .ng-study-plan .ng-study-plan-steps li:has(.ps-step-art)>div{padding:.75rem .85rem 1rem}
+html[data-ng-painted] .ng-study-plan .ng-study-plan-steps li:has(.ps-step-art)>.ng-study-plan-step{
+ position:absolute;inset:.5rem auto auto .5rem;z-index:1;background:#0f1f38;color:#f5cf83
+}
+html[data-ng-painted] .ng-study-plan .ng-study-plan-steps h3 a{color:#0f1f38}
+html[data-ng-painted] .ng-footer-consult-inner{background:linear-gradient(110deg,#0f1f38f2,#101d32dc)!important}
+html[data-ng-painted] .ps-replay{font:700 italic .9rem/1.2 var(--ps-label);padding:.6rem .8rem!important;color:#f7ebd7;border:1px solid #c5a059;background:#0f1f38eb;border-radius:4px;position:relative;z-index:4;display:inline-flex;align-items:center;gap:.4rem;margin-block:.65rem .1rem}
+html[data-ng-painted] .ps-replay:focus-visible{outline:2px solid #fbd38b;outline-offset:3px}
+html[data-ng-painted].ps-moving :is(.wc-scene img,[data-ps-hero] .ng-fb-image img){animation:ps-camera 3.35s cubic-bezier(.18,.64,.24,1) both}
+html[data-ng-painted] .ps-in-view{animation:ps-entrance .56s cubic-bezier(.2,.75,.3,1) both}
+@keyframes ps-entrance{from{opacity:.6;transform:translateY(12px)}to{opacity:1;transform:none}}
+html[data-ng-painted] [data-ps-control]{padding-inline:max(.85rem, min(1.15rem,3vw))!important}
+html[data-ng-painted] [data-ps-control="primary"]{padding-inline-end:max(1.2rem, min(1.6rem,4vw))!important}
+html[data-ng-painted] :is(.ps-scene-grid,.ng-study-plan-steps) {min-width:0}
+@media(max-width:700px){
+ html[data-ng-painted] .ng-study-plan .ng-study-plan-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ html[data-ng-painted] :is(main,#root) :is(.ng-section-heading,.ng-featured-row) h3{font-size:clamp(1.45rem,6vw,2rem)}
+}
+@media(prefers-reduced-motion:reduce){html[data-ng-painted] .ps-in-view,html[data-ng-painted].ps-moving :is(.wc-scene img,[data-ps-hero] .ng-fb-image img){animation:none!important}}
+html[data-ng-painted] .ps-replay[hidden]{display:none!important}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(#ng-site-footer,#footer) a:has(img[src*="crest"]) > span:last-child{
+ font-family:var(--ps-head)!important;letter-spacing:-.02em!important;transform:skewX(-6deg)
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(#ng-site-footer,#footer) .ng-footer-heading{
+ font-family:var(--ps-head)!important;font-style:normal!important
+}
+html[data-ng-painted] .ng-footer-consult-inner{position:relative;isolation:isolate}
+html[data-ng-painted] .ng-footer-consult-inner::before{
+ content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(90deg,#0f1f38 8%,#0f1f38e8 40%,#0f1f38a8),url("./art/nextgenz-advisory.webp") right 30% center/auto 150% no-repeat
+}
+html[data-ng-painted][dir=rtl] .ng-footer-consult-inner::before{
+ background:linear-gradient(270deg,#0f1f38 8%,#0f1f38e8 40%,#0f1f38a8),url("./art/nextgenz-advisory.webp") left 30% center/auto 150% no-repeat
+}
+@font-face{font-family:PaintedDM;src:url("./ui/dmregular.woff") format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:PaintedDM;src:url("./ui/dmbold.woff") format("woff");font-weight:700;font-display:swap}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)){--ps-copy:PaintedDM,Montserrat,Arial,sans-serif}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(main,#root,#ng-site-footer,#footer,.wc,.sc) :is(p,li,dt,dd,th,td,.ng-footer-link){
+ font-family:var(--ps-copy)!important
+}
+html[data-ng-painted]:not(:lang(ar),:lang(zh)) :is(.wc,.sc) :is(h1,h2,h3,h4){font-family:var(--ps-head)!important}

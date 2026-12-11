@@ -12,7 +12,13 @@ const catalog={
 'guides/how-to-study-in-malaysia.html':['campuses','From first visit to first class'],
 'guides/english-courses-in-malaysia.html':['english','How English study can look'],
 'guides/summer-winter-camps-malaysia.html':['camps','A look at camp activities'],
-'guides/choosing-student-apartment-malaysia.html':['homes','What to look for on a room viewing']
+'guides/choosing-student-apartment-malaysia.html':['homes','What to look for on a room viewing'],
+'guides/study-in-malaysia.html':['life','A day in student life'],
+'guides/cost-of-studying-in-malaysia.html':['life','Everyday student expenses',3],
+'guides/malaysia-student-visa-emgs-guide.html':['services','From documents to arrival',3],
+'services/student-accommodation-malaysia.html':['homes','Getting ready for a room viewing',3],
+'programmes/english-language-centres.html':['english','Inside an English class',3],
+'guides/english-summer-camp-malaysia.html':['camps','How a camp day can look',3]
 };
 const edits={documents:0,sections:0,hero:0,protected:0};
 function heroMarkup($,key,alt){
@@ -33,25 +39,32 @@ function transform(file) {
  if (/\/portal-app\.html|registerasstudent|registerasagent|student-login|agent-login/.test('/'+file)&&!isHome){
    edits.protected++;return;
  }
- const main=$('main').first();
+ const main=$('main,.wc[data-winter-comic],.sc[data-summer-camp]').first();
  const lang=($('html').attr('lang')||'en').split('-')[0];
  const label=localizedIllustration[lang]||localizedIllustration.en;
  $('html').attr('data-ng-painted','');
- $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=1">');
+ $('head').append('<link rel="stylesheet" href="/assets/painted-signboard/theme.css?v=2">');
  const head=$('[data-site-header]');
  $('#ng-site-footer .ng-footer-cta').each((i,n)=>$(n).attr('data-ps-control',i%2?'secondary':'primary'));
 
  head.find('a[href*="wa.me"],a[href*="/registerasstudent"]').filter((_,e)=>$(e).hasClass('nav-action')||$(e).hasClass('ng-nav-cta')||$(e).hasClass('rounded-full')).attr('data-ps-control','primary');
  if(isHome){
    $('html').attr('data-ps-home','');
-   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=1"></script>');
+   $('head').append('<style>html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(90deg,#081120f8,#08112080 50%,#08112028),url("/assets/painted-signboard/art/hero-home-1680.webp")}@media(max-width:700px){html[data-ng-painted] .ng-crawl-first .hero-first{background-image:linear-gradient(0deg,#081120f8,#08112063),url("/assets/painted-signboard/art/hero-home-mobile.webp")}}</style><script defer src="/assets/painted-signboard/motion.js?v=2"></script>');
+   const studyImages=['programme-research.webp','business-case-study.webp','application-checklist.webp','student-airport-arrival.webp'];
+   $('.ng-study-plan-steps > li').each((i,n)=>{
+     const name=studyImages[i];
+     if(name&&artExists(name)) $(n).prepend($('<img class="ps-step-art">').attr({src:arp+name,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'}));
+   });
    edits.hero++;
+ }else if(!isShop){
+   $('head').append('<script defer src="/assets/painted-signboard/motion.js?v=2"></script>');
  }
  if(!isHome&&!isShop){
    const opening=main.find('[data-ng-full-bleed],[data-ng-public-hero],.wc-hero,.sc-hero').first();
-   opening.find('a.button,a.ep-btn,a.nz-button,a.sc-button,a.wc-button,a.ng-btn,[data-ng-action]').each((_,n)=>{
+   opening.find('a.button,a.ep-btn,a.nz-button,a.sc-button,a.wc-button,a.wc-action,a.wc-ghost,a.ng-btn,[data-ng-action]').each((_,n)=>{
       const el=$(n), c=el.attr('class')||'';
-      el.attr('data-ps-control',/ghost|outline|secondary|btn-alt/.test(c)?'secondary':'primary');
+      el.attr('data-ps-control',/ghost|outline|secondary|btn-alt|\balt\b/.test(c)?'secondary':'primary');
    });
    const localized=file.replace(/(^|\/)(ar|zh|fr|ms)\//,(_,pre)=>pre);
    const key=localized==='guides/english-courses-in-malaysia.html'?'english':localized==='guides/how-to-study-in-malaysia.html'?'study':null;
@@ -84,7 +97,7 @@ function transform(file) {
        const section=$('<section class="ps-scenes"></section>').attr('aria-label',group[1]);
        section.append($('<h2></h2>').text(group[1]));
        const grid=$('<div class="ps-scene-grid"></div>');
-       rows.slice(0,3).forEach(item=>grid.append($('<figure></figure>').append(
+       rows.slice(group[2]||0,(group[2]||0)+3).forEach(item=>grid.append($('<figure></figure>').append(
          $('<img>').attr({src:arp+item.file,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'}),
          $('<figcaption></figcaption>').text(item.caption)
        )));
@@ -102,5 +115,5 @@ for(const dir of ['programmes','guides','services','ar','zh','fr','ms']){
  }
 }
 for(const file of new Set(all)){if(fs.existsSync(path.join(root,file)))transform(file)}
-if(edits.documents<3500||edits.hero<5)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
+if(edits.documents<3500||edits.hero<5||edits.sections<6)throw Error('Unexpected Painted Signboard coverage '+JSON.stringify(edits));
 console.log('[painted-signboard] '+JSON.stringify(edits));
