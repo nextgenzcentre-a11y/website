@@ -62,7 +62,7 @@ function transform(file) {
  }
  if(!isHome&&!isShop){
    const opening=main.find('[data-ng-full-bleed],[data-ng-public-hero],.wc-hero,.sc-hero').first();
-   opening.find('a.button,a.ep-btn,a.nz-button,a.sc-button,a.wc-button,a.wc-action,a.wc-ghost,a.ng-btn,[data-ng-action]').each((_,n)=>{
+   main.find('a.button,a.btn,a.ep-btn,a.nz-button,a.nz-action,a.sc-button,a.wc-button,a.wc-action,a.wc-ghost,a.ng-btn,a.ecd-button,[data-ng-action]').each((_,n)=>{
       const el=$(n), c=el.attr('class')||'';
       el.attr('data-ps-control',/ghost|outline|secondary|btn-alt|\balt\b/.test(c)?'secondary':'primary');
    });
