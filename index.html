@@ -3233,10 +3233,10 @@ const NGStudyPlan = () => (
   <div className="ng-study-plan-inner">
     <h2 id="ng-study-plan-title">Plan your studies in Malaysia</h2>
     <ol className="ng-study-plan-steps" role="list">
-      <li><span className="ng-study-plan-step" aria-hidden="true">01</span><div><h3><a href="/programmes/">Choose a course</a></h3><p>Compare programmes by subject, level and entry requirements.</p></div></li>
-      <li><span className="ng-study-plan-step" aria-hidden="true">02</span><div><h3><a href="/guides/cost-of-studying-in-malaysia.html">Check costs and intakes</a></h3><p>Budget for tuition and living costs. Confirm the next intake with your university.</p></div></li>
-      <li><span className="ng-study-plan-step" aria-hidden="true">03</span><div><h3><a href="/guides/how-to-study-in-malaysia.html">Prepare your documents</a></h3><p>Check the passport, academic records and English evidence required for your course.</p></div></li>
-      <li><span className="ng-study-plan-step" aria-hidden="true">04</span><div><h3><a href="/guides/malaysia-student-visa-emgs-guide.html">Understand the student visa steps</a></h3><p>See what happens after your offer, from the student pass application to arrival.</p></div></li>
+      <li><img className="ps-step-art" src="/assets/painted-signboard/art/programme-research.webp" width={620} height={420} alt="" loading="lazy" decoding="async"/><span className="ng-study-plan-step" aria-hidden="true">01</span><div><h3><a href="/programmes/">Choose a course</a></h3><p>Compare programmes by subject, level and entry requirements.</p></div></li>
+      <li><img className="ps-step-art" src="/assets/painted-signboard/art/business-case-study.webp" width={620} height={420} alt="" loading="lazy" decoding="async"/><span className="ng-study-plan-step" aria-hidden="true">02</span><div><h3><a href="/guides/cost-of-studying-in-malaysia.html">Check costs and intakes</a></h3><p>Budget for tuition and living costs. Confirm the next intake with your university.</p></div></li>
+      <li><img className="ps-step-art" src="/assets/painted-signboard/art/application-checklist.webp" width={620} height={420} alt="" loading="lazy" decoding="async"/><span className="ng-study-plan-step" aria-hidden="true">03</span><div><h3><a href="/guides/how-to-study-in-malaysia.html">Prepare your documents</a></h3><p>Check the passport, academic records and English evidence required for your course.</p></div></li>
+      <li><img className="ps-step-art" src="/assets/painted-signboard/art/student-airport-arrival.webp" width={620} height={420} alt="" loading="lazy" decoding="async"/><span className="ng-study-plan-step" aria-hidden="true">04</span><div><h3><a href="/guides/malaysia-student-visa-emgs-guide.html">Understand the student visa steps</a></h3><p>See what happens after your offer, from the student pass application to arrival.</p></div></li>
     </ol>
   </div>
 </section>
@@ -3269,11 +3269,22 @@ const NGInstitutionMark: React.FC<{uni: any; large?: boolean}> = ({uni, large = 
 };
 const NG_MARK_CODES = new Set(["ACE", "APU", "ELS", "EMS", "Erican", "ICLS", "IIUM", "ILC", "IMU", "IUKL", "LUC", "MAHSA", "MEDIU", "MMU", "MSU", "Meritus", "Nilai", "OUM", "Sunway", "Taylor", "UCSI", "UKM", "UM", "UMPSA", "UNITEN", "UPM", "UPSI", "USIM", "USM", "UTM", "UTeM", "UUM", "UniKL", "UniRazak"]);
 
+const NG_PORTRAIT_ART = [
+  'campus-walkway.webp','university-open-day.webp','engineering-robotics.webp',
+  'postgraduate-research.webp','health-sciences.webp','business-case-study.webp'
+];
+const NG_ENGLISH_ART = ['english-group-class.webp','english-conversation.webp','english-feedback.webp'];
 const NGUniversityVisual: React.FC<{uni:any; compact?:boolean}> = ({uni,compact=false}) => {
  const fallback=uni.type==='Language Centre' ? NG_VISUALS.serviceEnglish : (NG_VISUALS.uniCovers[uni.shortName] || NG_VISUALS.universities);
  const isReal = Boolean(readImageOverrides()['uni-campus-'+uni.shortName]);
+ const code = String(uni.shortName || '').toUpperCase();
+ const illustrative = Boolean(NG_LOCAL_ART.universityMedia?.[code]?.kind === 'illustration' || /illustrat/i.test(NG_LOCAL_ART.universityMedia?.[code]?.alt?.en || ''));
+ const gallery = uni.type==='Language Centre' ? NG_ENGLISH_ART : NG_PORTRAIT_ART;
+ const campusIndex = Array.from(code).reduce((num,ch)=>num*7+ch.charCodeAt(0),0);
+ const art = !isReal && illustrative && NG_PUBLIC_HOME ? '/assets/painted-signboard/art/'+gallery[campusIndex%gallery.length] : '';
+
  return <div className={'ng-v7-uni-visual '+(compact?'ng-v7-uni-compact':'')}>
-   <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={fallback} alt={isReal ? uni.university+' campus image' : (NG_LOCAL_ART.universityMedia?.[String(uni.shortName).toUpperCase()]?.alt?.en || 'Students in a Malaysian university learning setting')} />
+   <EditableImage id={'uni-campus-'+uni.shortName} wrapperClassName="ng-v7-uni-image-wrap" imgClassName="ng-v7-uni-image" src={art || fallback} alt={art ? "Illustrative study scene" : isReal ? uni.university+' campus image' : (NG_LOCAL_ART.universityMedia?.[String(uni.shortName).toUpperCase()]?.alt?.en || 'Students in a Malaysian university learning setting')} />
    <div className="ng-v7-uni-visual-shade" aria-hidden="true"></div>
    <div className="ng-v7-uni-visual-top">{isReal && <span className="ng-v7-uni-art-label">Campus image</span>}<i className="fa-solid fa-arrow-up-right-from-square" style={{marginInlineStart:'auto'}}></i></div>
    <div className="ng-v7-uni-overlay"><NGInstitutionMark uni={uni} large/><div><strong>{uni.university}</strong><span><i className="fa-solid fa-location-dot"></i> {uni.location}, Malaysia</span></div></div>
