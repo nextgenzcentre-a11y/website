@@ -8,6 +8,8 @@ for (const locale of ['', 'ar/', 'zh/']) {
   routes.set(`/guides/${locale}english-courses-in-malaysia.html`, `/guides/${locale}english-courses-in-malaysia/`);
   routes.set(`/guides/${locale}summer-winter-camps-malaysia.html`, `/guides/${locale}winter-camp-malaysia/`);
 }
+const {extraCampLocales,sourcePath,cleanPath}=require('./winter-camp-locales.cjs');
+for(const code of extraCampLocales)routes.set(sourcePath(code),cleanPath(code));
 routes.set('/guides/english-summer-camp-malaysia.html', '/guides/summer-camp-malaysia/');
 const matcher = new RegExp([...routes.keys()].map(key => key.replaceAll('.', '\\.')).join('|'), 'g');
 const replace = str => str.replace(matcher, old => routes.get(old));

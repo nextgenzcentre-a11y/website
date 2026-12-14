@@ -33,6 +33,8 @@ const fileFor=url=>url.replace(/^\//,'')+(url.endsWith('/')?'index.html':'');
 const {editions,asianEditions,homeAlternates}=require('./edition-config.cjs');
 const {writeAsianPlacements}=require('./asia-placement.cjs');
 const allLangs=Object.keys(editions);
+const {writeWinterCampLocales,campLocales,sourceName,sourcePath,cleanPath,homeLabel}=require('./winter-camp-locales.cjs');
+writeWinterCampLocales();
 writeAsianPlacements();
 const rawFooter=read('programmes/site-assets/footer.fragment').replace('<footer ', '<span id="contact" aria-hidden="true"></span><footer ');
 const footerFor = lang=>rawFooter;
@@ -66,7 +68,9 @@ let sitemap=read(sitemapFile);
 // Editorial guide language editions. Wire the picker before rendering the shared
 // header, without changing the English body or sending users to unrelated pages.
 for(const name of ['english-courses-in-malaysia.html','summer-winter-camps-malaysia.html']){
-  const routes={en:'/guides/'+name,ar:'/guides/ar/'+name,'zh-Hans':'/guides/zh/'+name};
+  const routes=name===sourceName
+    ? Object.fromEntries(campLocales.map(code=>[editions[code].tag,sourcePath(code)]))
+    : {en:'/guides/'+name,ar:'/guides/ar/'+name,'zh-Hans':'/guides/zh/'+name};
   const defaultRoute=routes.en;
   const cluster={...routes,'x-default':defaultRoute};
   const headers=Object.entries(cluster).map(([lang,url])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+url+'">').join('');
@@ -101,6 +105,12 @@ function putHeaderOnHome(document,lang){
   const publicHeader=header(lang,routes,true);
   root.before(lang==='en'?publicHeader:localize(publicHeader,lang,''));
   $('head').append(headerStyles+navigationScript);
+  if(homeLabel[lang]){
+    const link='<a class="ng-home-winter-entry" href="'+cleanPath(lang)+'" lang="'+editions[lang].tag+'">'+esc(homeLabel[lang])+'</a>';
+    $('head').append('<link rel="stylesheet" href="/assets/winter-camp/discovery.css?v=1">');
+    // Keep the crawlable camp link outside the React mount so it also survives hydration.
+    root.after('<aside class="ng-home-winter-callout">'+link+'</aside>');
+  }
   return $.html();
 }
 for(const lang of allLangs){
