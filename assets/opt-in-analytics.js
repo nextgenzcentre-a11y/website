@@ -4,6 +4,7 @@
   const id=document.currentScript?.dataset.nextgenzGa4;
   if(!/^G-[A-Z0-9]{6,15}$/.test(id||''))return;
   const current=new URL(location.href);
+  if(current.origin!=='https://www.nextgenzcentre.space')return;
   const isPrivate=p=>/(?:^|\/)(?:admin|portal(?:-app)?|account|login|student(?:portal)?|agent(?:portal)?|register(?:as)?(?:agent|student)|checkout|dashboard|payments?|apply)(?:\/|\.|$)/i.test(p);
   if(isPrivate(current.pathname)||isPrivate(current.hash.slice(1).replace(/^\//,''))||current.searchParams.has('open'))return;
   // Suppress analytics completely if an unexpected parameter could hold private data.
@@ -14,7 +15,7 @@
   const save=value=>{try{localStorage.setItem(key,value);return localStorage.getItem(key)===value}catch{return false}};
   const locale=(document.documentElement.lang||'en').split('-')[0];
   const strings={
-    en:['Optional analytics','Allow anonymous visitor and link-click measurement on public pages. This is optional.','Allow analytics','No thanks','Analytics preferences','Privacy & cookies'],
+    en:['Optional analytics','Allow aggregate visit and link-click measurement on public pages. This is optional.','Allow analytics','No thanks','Analytics preferences','Privacy & cookies'],
     ar:['تحليلات اختيارية','يمكنك السماح بقياس زيارات الصفحات العامة والنقرات. هذا الخيار اختياري.','السماح بالتحليلات','لا، شكراً','تفضيلات التحليلات','الخصوصية وملفات تعريف الارتباط'],
     zh:['可选的网站分析','允许我们统计公共页面的访问量和链接点击。您可以拒绝。','允许网站分析','不用了','分析设置','隐私和 Cookie'],
     fr:['Analyse d’audience facultative','Autorisez la mesure des visites et des clics sur les pages publiques. Ce choix est facultatif.','Autoriser la mesure','Non merci','Préférences de mesure','Confidentialité et cookies'],
