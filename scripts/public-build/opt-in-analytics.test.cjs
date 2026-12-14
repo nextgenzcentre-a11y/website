@@ -4,11 +4,11 @@ const source=fs.readFileSync(path.resolve(__dirname,'../../assets/opt-in-analyti
 function visit(route,initial=null){
  let stored=initial, network=[], page=[], handlers={}, location=new URL('https://www.nextgenzcentre.space'+route);
  const node=()=>({dataset:{},children:[],events:{},setAttribute(){},addEventListener(n,f){this.events[n]=f},append(...args){this.children.push(...args)},focus(){}});
- const document={currentScript:{dataset:{nextgenzGa4:'G-TESTQA123'}},documentElement:{lang:'en'},head:{append(e){network.push(e.src)}},body:{append(...a){page.push(...a)}},referrer:'https://instagram.com/p/private?email=unsafe@example.com',cookie:'',createElement:node,addEventListener(n,f){handlers[n]=f}};
+ const document={currentScript:{dataset:{nextgenzGa4:'G-TESTQA123'}},documentElement:{lang:'en',setAttribute(){}},querySelectorAll:()=>[],querySelector:()=>null,head:{append(e){network.push(e.src)}},body:{append(...a){page.push(...a)}},referrer:'https://instagram.com/p/private?email=unsafe@example.com',cookie:'',createElement:node,addEventListener(n,f){(handlers[n]??=[]).push(f)}};
  const window={addEventListener(){}};
  vm.runInNewContext(source,{document,window,location,URL,URLSearchParams,localStorage:{getItem(){return stored},setItem(k,v){stored=v}}});
- const button=i=>page[1]?.children[3]?.children[i]?.events.click();
- const click=(href,apply=false)=>handlers.click?.({target:{closest:()=>({href,dataset:apply?{ngAction:'apply'}:{}})}});
+ const button=i=>page[0]?.children[3]?.children[i]?.events.click();
+ const click=(href,apply=false)=>handlers.click?.forEach(fn=>fn({target:{closest:selector=>selector==='a[href]'?{href,dataset:apply?{ngAction:'apply'}:{}}:null}}));
  const events=()=>Array.from(window.dataLayer??[]).filter(x=>x[0]==='event').map(x=>[x[1],x[2]]);
  return {button,click,events,page,network,window};
 }

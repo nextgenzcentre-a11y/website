@@ -212,7 +212,7 @@ for(const url of pages){
     const editorial=main.find('img[src*="vibrant_university_campus_walkway"]').first();if(editorial.length)editorial.replaceWith(media(assets.editorial.library,lang,'(max-width: 700px) 94vw, 540px'));
   }
   if($('head link[href*="site-footer.css"]').length===0)$('head').append(footerStyles);
-  $('head link[href*="site-footer.css"]').attr('href','/programmes/site-assets/site-footer.css?v=20261209-footer');
+  $('head link[href*="site-footer.css"]').attr('href','/programmes/site-assets/site-footer.css?v=20261214-footer');
   $('head').append(publicStyles+navigationScript);
   if(!course && !stays){
     let brandedHero=main.children('.hero,.ng-dir-cover,.ep-hero,.ng-why-hero').first();

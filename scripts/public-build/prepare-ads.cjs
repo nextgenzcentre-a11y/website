@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
 const {configureHomeArtwork}=require('./public-editorial-art.cjs');
+const {css:footerLayoutCss}=require('./footer-layout.cjs');
 const publisher = 'ca-pub-4481064346396356';
 const meta = '<meta name="google-adsense-account" content="'+publisher+'">';
 const ad = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+publisher+'" crossorigin="anonymous"></script>';
@@ -13,7 +14,7 @@ if (!bundle.includes('Reconnecting automatically') || /Could not (?:establish|ve
   throw Error('Firebase bundle is stale; stop publishing');
 }
 if (!index.includes(meta) || /<script[^>]+src=["'][^"']*adsbygoogle\.js/i.test(index)) throw Error('Expected clean source document');
-const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '').replace('src="/programmes/site-assets/public-app.js"','src="/programmes/site-assets/public-app.js?v=20261211-editorial-art"');
+const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '').replace('src="/programmes/site-assets/public-app.js"','src="/programmes/site-assets/public-app.js?v=20261214-footer"').replace('</head>','<style id="ng-footer-layout">'+footerLayoutCss+'</style></head>');
 if (documentHtml.length >= index.length || documentHtml.includes('id="app-source"')) throw Error('Could not strip duplicate app source from deployed HTML');
 const publicSections = '<script>(function(){function returnToPublic(){if(location.search)return;var key=location.hash.slice(1).toLowerCase();if(key==="home"){location.replace("/");return;}if(["services","universities","process","accommodation","contact","student-life","portals","agents","articles"].includes(key))location.replace("/#"+key);}returnToPublic();window.addEventListener("hashchange",returnToPublic);})();</script>';
 const privateDoc = documentHtml.replace('<script defer src="/assets/language-choice.js"></script>','').replace(meta,'').replace('<head>','<head>'+publicSections).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');

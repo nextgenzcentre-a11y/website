@@ -74,21 +74,35 @@
     }
   }
   const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n;};
-  const toggle=el('button',settings);toggle.type='button';toggle.className='ng-analytics-prefs';toggle.setAttribute('aria-controls','ng-analytics-preferences');
+  let invoker=null;
   const panel=el('section');panel.id='ng-analytics-preferences';panel.className='ng-analytics-card';panel.setAttribute('aria-label',heading);
   panel.hidden=consent()==='yes'||consent()==='no';
-  toggle.setAttribute('aria-expanded',String(!panel.hidden));
   const link=el('a',privacy);link.href='/privacy-policy.html#ng-analytics-policy';
   const buttons=el('div');buttons.className='ng-analytics-actions';
   const allow=el('button',yes), decline=el('button',no);
   allow.type=decline.type='button';
   buttons.append(decline,allow);panel.append(el('h2',heading),el('p',copy),link,buttons);
-  const show=open=>{panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));};
-  toggle.addEventListener('click',()=>{show(panel.hidden);if(!panel.hidden)decline.focus()});
-  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){show(false);toggle.focus()}});
-  allow.addEventListener('click',()=>{if(save('yes')){if(running)location.reload();else start();}show(false);toggle.focus()});
-  decline.addEventListener('click',()=>{save('no');if(running)stop();show(false);toggle.focus()});
+  const show=open=>{panel.hidden=!open;if(invoker)invoker.setAttribute('aria-expanded',String(open));};
+  document.addEventListener('click',e=>{
+    const control=e.target.closest?.('[data-ng-analytics-control]');
+    if(!control)return;
+    e.preventDefault();
+    invoker=control;
+    control.setAttribute('aria-label',settings);
+    show(panel.hidden);
+    if(!panel.hidden)decline.focus();
+  });
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){show(false);invoker?.focus()}});
+  allow.addEventListener('click',()=>{if(save('yes')){if(running)location.reload();else start();}show(false);invoker?.focus()});
+  decline.addEventListener('click',()=>{save('no');if(running)stop();show(false);invoker?.focus()});
   window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!=='yes'&&running)stop()});
-  document.body.append(toggle,panel);
+  document.body.append(panel);
+  document.documentElement.setAttribute('data-ng-analytics-ready','');
+  const localizeControls=()=>document.querySelectorAll('[data-ng-analytics-control]').forEach(control=>{if(control.textContent!==settings)control.textContent=settings;});
+  localizeControls();
+  if(document.querySelector('#root')){
+    const observer=new MutationObserver(localizeControls);
+    observer.observe(document.querySelector('#root'),{childList:true,subtree:true});
+  }
   if(consent()==='yes')start();
 })();
