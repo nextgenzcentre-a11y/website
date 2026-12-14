@@ -1,51 +1,71 @@
-// Keep each public URL stable. Suggest an edition without redirecting a visitor or crawler.
+// Keep each URL crawlable and never guess-and-redirect. An explicit choice
+// always overrides the IP suggestion; only the edition code is saved locally.
 (() => {
+  'use strict';
   const key = 'nextgenz-language';
-  const path = location.pathname;
-  const catalogue = path.startsWith('/programmes/');
-  const home = path === '/' || path === '/index.html';
-  const here = document.documentElement.lang.split('-')[0];
-  const normalize = value => (value || '').toLowerCase().split('-')[0];
-  function saved() { try { return localStorage.getItem(key); } catch { return null; } }
-  function remember(code) { try { localStorage.setItem(key,code); } catch {} }
+  const dismissKey = 'nextgenz-language-suggestion-dismissed';
+  const official = new Set(['en','ar','zh','fr','ms','ko','ja','kk']);
+  const home = /^\/(?:index\.html|(?:ar|zh|fr|ms|ko|ja|kk)\/?)?$/.test(location.pathname);
+  const source = location.pathname === '/' || location.pathname === '/index.html';
+  const normalise = value => String(value || '').trim().toLowerCase().split('-')[0];
+  const here = normalise(document.documentElement.lang);
+  const read = (storage,k) => { try { return window[storage].getItem(k); } catch { return null; } };
+  const write = (storage,k,v) => { try { window[storage].setItem(k,v); } catch {} };
+  const clearTranslate = () => {
+    document.cookie = 'googtrans=; Max-Age=0; path=/;';
+    document.cookie = 'googtrans=; Max-Age=0; path=/; domain='+location.hostname;
+  };
   document.addEventListener('click',event => {
-    const a = event.target.closest('a[lang],a[data-edition]');
-    if (a) remember(normalize(a.lang || a.dataset.edition));
+    const a=event.target.closest('a[lang],a[data-edition]');
+    if (!a || !a.closest('[data-site-header], [data-edition-suggestion], .ng-brand-language, .ng-mobile-lang')) return;
+    const code=normalise(a.lang || a.dataset.edition);
+    if (official.has(code)) {
+      write('localStorage',key,code);
+      clearTranslate();
+    }
   });
-  async function findLanguage() {
-    if (saved()) return saved();
+  // A direct locale URL has priority over IP; never prompt a visitor away from it.
+  if (home && !source || here !== 'en' || location.search || (home && location.hash)) return;
+  if (read('localStorage',key) || read('sessionStorage',dismissKey)) return;
+  const text = {
+    ko:['한국어로 보시겠어요?','한국어로 보기','닫기'],
+    ja:['日本語で表示しますか？','日本語で見る','閉じる'],
+    kk:['Сайтты қазақша көргіңіз келе ме?','Қазақша көру','Жабу'],
+    ar:['هل تفضّل العربية؟','العرض بالعربية','إغلاق'],
+    zh:['要用简体中文浏览吗？','查看简体中文版','关闭']
+  };
+  const homeTargets = {ko:'/ko/',ja:'/ja/',kk:'/kk/',ar:'/ar/',zh:'/zh/'};
+  async function preferred() {
+    let regional;
+    if (source) {
+      try {
+        const response = await fetch('/api/language-region',{credentials:'omit',cache:'no-store'});
+        if (response.ok) regional=(await response.json()).language;
+      } catch {}
+      if (['ko','ja','kk'].includes(regional)) return regional;
+    }
     for (const language of navigator.languages || [navigator.language]) {
-      const base = normalize(language);
-      if (base === 'ar' || base === 'zh') return base;
-      if (base === 'en') break;
+      const code=normalise(language);
+      if (text[code]) return code;
+      if (code==='en') break;
     }
-    try {
-      const response = await fetch('/api/language-region',{credentials:'omit'});
-      if (response.ok) return (await response.json()).language;
-    } catch {}
-    return null;
+    return regional;
   }
-  findLanguage().then(lang => {
-    if (!['ar','zh','en'].includes(lang) || lang === here) return;
-    const alternate = document.querySelector('link[hreflang="'+(lang === 'zh' ? 'zh-Hans' : lang)+'"]') ||
-      document.querySelector('link[hreflang="'+(lang === 'zh' ? 'zh-CN' : lang)+'"]');
-    const href = alternate?.href || (lang === 'en' ? '/programmes/' : '/programmes/'+lang+'/');
-    function render() {
-      if (document.querySelector('[data-edition-suggestion]')) return;
-      if (home && (location.hash || location.search)) return;
-      const box = document.querySelector(home ? '.ng-hero-bottom-actions' : 'main .hero .wrap,main .article');
-      if (!box) return;
-      const a = document.createElement('a');
-      a.dataset.editionSuggestion = ''; a.lang = lang; a.dir = lang === 'ar' ? 'rtl' : 'ltr'; a.href = href;
-      a.textContent = lang === 'ar' ? (catalogue || alternate ? 'عرض هذه الصفحة بالعربية' : 'تصفّح التخصصات بالعربية') :
-        lang === 'zh' ? (catalogue || alternate ? '查看简体中文版' : '用简体中文浏览专业') : 'View in English';
-      a.className = home ? 'text-[#C5A059] hover:text-white' : 'button secondary';
-      box.appendChild(a);
-    }
-    render();
-    if (home) {
-      const observer = new MutationObserver(render);
-      observer.observe(document.getElementById('root') || document.body,{subtree:true,childList:true});
-    }
+  preferred().then(lang => {
+    if (!Object.hasOwn(text,lang) || read('localStorage',key) || read('sessionStorage',dismissKey)) return;
+    const tag=lang==='zh'?'zh-Hans':lang;
+    const alternate=[...document.querySelectorAll('link[rel="alternate"][hreflang]')].find(link=>normalise(link.hreflang)===lang);
+    if (!source && !alternate) return;
+    const [question,button,close] = text[lang];
+    const box=document.createElement('aside');
+    box.dataset.editionSuggestion='';box.lang=tag;box.dir=lang==='ar'?'rtl':'ltr';
+    box.setAttribute('aria-label',question);
+    const p=document.createElement('span');p.textContent=question;
+    const a=document.createElement('a');a.lang=tag;a.href=alternate?.href||homeTargets[lang];a.textContent=button;
+    const dismiss=document.createElement('button');dismiss.type='button';dismiss.setAttribute('aria-label',close);dismiss.textContent='×';
+    dismiss.addEventListener('click',()=>{write('sessionStorage',dismissKey,'1');box.remove();});
+    box.append(p,a,dismiss);
+    if (source) document.body.append(box);
+    else (document.querySelector('main')||document.body).prepend(box);
   });
 })();

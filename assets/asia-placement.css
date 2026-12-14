@@ -1,0 +1,18 @@
+html {scroll-behavior:smooth}
+html:lang(ko),html:lang(ja),html:lang(kk) {
+  --nz-font:system-ui,"Noto Sans KR","Noto Sans JP","Noto Sans",sans-serif;
+}
+.ng-asia-landing {margin:auto; max-width:1250px; padding:clamp(1.4rem,4vw,4rem);color:#fff1d8}
+html[data-ng-painted] .ng-asia-landing :is(h1,h2,h3,p) {color:#fff1d8}
+.ng-asia-landing .ng-asia-kicker,html[data-ng-painted] .ng-asia-landing .ng-asia-kicker {color:#edcc88;letter-spacing:.12em;font-size:.85rem;font-weight:800}
+.ng-asia-intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;margin-bottom:3rem}
+.ng-asia-intro img {display:block; width:100%; height:auto;border-radius:12px}
+.ng-asia-landing h1 {font-size:clamp(2rem,4.2vw,3.9rem);line-height:1.15;margin:.5rem 0 1.1rem;overflow-wrap:anywhere}
+.ng-asia-landing h2 {font-size:clamp(1.5rem,3.2vw,2.4rem);margin:0 0 1.1rem}
+.ng-asia-landing p {line-height:1.65}
+.ng-asia-steps {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.ng-asia-step {background:#172b44;border:1px solid #c5a05966;border-radius:10px;padding:1.2rem}
+.ng-asia-step h3 {margin:0 0 .5rem}
+.ng-asia-actions {display:flex; flex-wrap:wrap; gap:.75rem; margin:1.35rem 0 .75rem}
+.ng-asia-note {font-size:.95rem}
+@media(max-width:740px){.ng-asia-intro,.ng-asia-steps{grid-template-columns:1fr}.ng-asia-intro{gap:1rem;margin-bottom:2.25rem}}

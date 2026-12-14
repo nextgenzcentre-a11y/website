@@ -16,7 +16,7 @@ if (!index.includes(meta) || /<script[^>]+src=["'][^"']*adsbygoogle\.js/i.test(i
 const documentHtml = index.replace(/<script type="text\/plain" id="app-source">[\s\S]*?<\/script>/, '').replace('src="/programmes/site-assets/public-app.js"','src="/programmes/site-assets/public-app.js?v=20261211-editorial-art"');
 if (documentHtml.length >= index.length || documentHtml.includes('id="app-source"')) throw Error('Could not strip duplicate app source from deployed HTML');
 const publicSections = '<script>(function(){function returnToPublic(){if(location.search)return;var key=location.hash.slice(1).toLowerCase();if(key==="home"){location.replace("/");return;}if(["services","universities","process","accommodation","contact","student-life","portals","agents","articles"].includes(key))location.replace("/#"+key);}returnToPublic();window.addEventListener("hashchange",returnToPublic);})();</script>';
-const privateDoc = documentHtml.replace(meta,'').replace('<head>','<head>'+publicSections).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');
+const privateDoc = documentHtml.replace('<script defer src="/assets/language-choice.js"></script>','').replace(meta,'').replace('<head>','<head>'+publicSections).replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,nofollow">');
 if (!privateDoc.includes('content="noindex,nofollow"')) throw Error('Missing portal robots directive');
 fs.writeFileSync(path.join(root,'portal-app.html'),privateDoc);
 // Old links from the static catalogue and Google results remain functional.
@@ -41,9 +41,10 @@ const translateStart=home.indexOf('<!-- Google Translate Script -->',firebaseSta
 if(firebaseStart<0||translateStart<firebaseStart)throw Error('Missing Firebase bootstrap block');
 home=home.slice(0,firebaseStart)+home.slice(translateStart);
 const origin='https://www.nextgenzcentre.space';
-const editions=[['en','/'],['ar','/ar/'],['zh-Hans','/zh/'],['fr','/fr/'],['ms','/ms/'],['x-default','/']];
+const {editions:editionConfig,homePath}=require('./edition-config.cjs');
+const editions=[...Object.entries(editionConfig).map(([code,entry])=>[entry.tag,homePath(code)]),['x-default','/']];
 const alternates=editions.map(([lang,route])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+route+'">').join('\n');
-home=home.replace('<head>','<head>\n'+router+'\n').replace('</head>',alternates+'\n'+ad+'\n</head>');
+home=home.replace('<script defer src="/assets/language-choice.js"></script>', '<link rel="stylesheet" href="/assets/edition-suggestion.css?v=1">\n<script defer src="/assets/language-choice.js?v=2"></script>').replace('<head>','<head>\n'+router+'\n').replace('</head>',alternates+'\n'+ad+'\n</head>');
 if(!home.includes('data-ng-public-home>') || /<script[^>]+src=["'][^"']*firebase-(?:app|auth|database)-compat\.js/i.test(home) || !home.includes(ad) || /classList\.add\('ng-boot'\)/.test(home)) throw Error('Homepage isolation check failed');
 fs.writeFileSync(path.join(root,'index.html'),configureHomeArtwork(home));
 console.log('AdSense homepage enabled; portal document is ad-free and private Firebase SDKs are not loaded on the homepage.');

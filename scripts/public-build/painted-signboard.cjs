@@ -187,7 +187,7 @@ function responsiveComparisons($, content, lang) {
 function transform(file) {
  const src=fs.readFileSync(path.join(root,file),'utf8');
  if(!src.includes('data-site-header'))return;
- const isHome=/^(?:(en|ar|zh|fr|ms)\/)?index\.html$/.test(file);
+ const isHome=/^(?:(en|ar|zh|fr|ms|ko|ja|kk)\/)?index\.html$/.test(file);
  const isShop=file==='shop/index.html';
  const $=load(src);
  if (!$('[data-site-header]').length||$('html[data-ng-painted]').length) return;
@@ -294,7 +294,7 @@ function transform(file) {
  fs.writeFileSync(path.join(root,file),$.html()); edits.documents++;
 }
 const all=['index.html','about-nextgenz-centre.html','why-malaysia.html','privacy-policy.html','shop/index.html'];
-for(const dir of ['programmes','guides','services','ar','zh','fr','ms']){
+for(const dir of ['programmes','guides','services','ar','zh','fr','ms','ko','ja','kk']){
  for(const name of fs.readdirSync(path.join(root,dir),{recursive:true})){
    if(name.endsWith('.html'))all.push(dir+'/'+name);
  }

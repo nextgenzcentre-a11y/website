@@ -5,13 +5,13 @@ const origin = 'https://www.nextgenzcentre.space';
 const stays = '/services/student-accommodation-malaysia/';
 const booking = 'https://stay.naibnb.com/book/nextgenz-centr-bh3jec';
 const crest = '/assets/brand/nextgenz-official-crest-fallback.png';
-const languageNames = {en:'English', ar:'العربية', zh:'简体中文', fr:'Français', ms:'Bahasa Melayu'};
+const {editions,homePath} = require('./edition-config.cjs');
+const languageNames = Object.fromEntries(Object.entries(editions).map(([code,entry])=>[code,entry.name]));
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const homePath = lang => lang === 'en' ? '/' : '/' + lang + '/';
 const cataloguePath = (url, lang) => ['ar','zh'].includes(lang) && url.startsWith('/programmes/') && !/^\/programmes\/(?:ar|zh|find)\//.test(url) ? url.replace('/programmes/', '/programmes/'+lang+'/') : url;
 function media(entry, lang, sizes, hero=false) {
   if (!entry) throw Error('Missing image metadata');
-  const img = `<img src="${esc(entry.src)}" srcset="${esc(entry.srcset)}" sizes="${esc(sizes)}" width="${entry.width}" height="${entry.height}" alt="${esc(entry.alt[lang])}" decoding="async" ${hero?'loading="eager" fetchpriority="high"':'loading="lazy"'}>`;
+  const img = `<img src="${esc(entry.src)}" srcset="${esc(entry.srcset)}" sizes="${esc(sizes)}" width="${entry.width}" height="${entry.height}" alt="${esc(entry.alt[lang] || entry.alt.en || '')}" decoding="async" ${hero?'loading="eager" fetchpriority="high"':'loading="lazy"'}>`;
   return img;
 }
 function links(items) {

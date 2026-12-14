@@ -4,13 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '../..');
-const editions = {
-  en: {name: 'English', tag: 'en'},
-  ar: {name: 'العربية', tag: 'ar'},
-  zh: {name: '简体中文', tag: 'zh-Hans'},
-  fr: {name: 'Français', tag: 'fr'},
-  ms: {name: 'Bahasa Melayu', tag: 'ms'}
-};
+const {editions,asianEditions,homeAlternates} = require('./edition-config.cjs');
 const tables = new Map();
 for (const file of fs.readdirSync(path.join(root, 'scripts/site-locales')).sort()) {
   if (!file.endsWith('.tsv')) continue;
@@ -24,6 +18,23 @@ for (const file of fs.readdirSync(path.join(root, 'scripts/site-locales')).sort(
     if (tables.has(values[0])) throw Error('Duplicate English key in '+file+': '+values[0]);
     tables.set(values[0], Object.fromEntries(columns.map((key,j) => [key, values[j]])));
   }
+}
+// Independent locale files retain the exact keys and interpolation tokens.
+const placeholders = value => [...value.matchAll(/\{[a-zA-Z]+\}/g)].map(m=>m[0]).sort().join(',');
+for (const code of asianEditions) {
+  const file = path.join(root,'scripts/site-locales-asia',code+'.tsv');
+  const rows = fs.readFileSync(file,'utf8').trimEnd().split(/\r?\n/);
+  if (rows.shift() !== 'en\t'+code) throw Error('Invalid edition header: '+code);
+  const seen = new Set();
+  for (const [i,line] of rows.entries()) {
+    const parts=line.split('\t'), [source,copy]=parts;
+    if (parts.length!==2||!copy?.trim()||!tables.has(source)||seen.has(source)||placeholders(source)!==placeholders(copy)) {
+      throw Error('Invalid translation in '+code+'.tsv on line '+(i+2)+' for '+source);
+    }
+    seen.add(source);
+    tables.get(source)[code]=copy;
+  }
+  if(seen.size!==tables.size) throw Error('Incomplete translation: '+code+' '+seen.size+'/'+tables.size);
 }
 const escapeText = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const escapeAttr = value => escapeText(value).replaceAll('"','&quot;').replaceAll("'","&#39;");
@@ -128,7 +139,7 @@ function localize(html, lang, pathname='') {
              .replace(/<header\b[^>]*>/i, tag=>attribute(tag,'dir','rtl'))
              .replace(/<span class="ng-brand-wordmark">/g,'<span class="ng-brand-wordmark" dir="ltr">');
   }
-  if (['/','/ar/','/zh/','/fr/','/ms/'].includes(pathname)) {
+  if (Object.values(homeAlternates).includes(pathname)) {
     html=html.replace(/(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi, (_,open,body,close)=>{
       const doc=JSON.parse(body);
       // A shared organization and website keep one identity across all editions.
