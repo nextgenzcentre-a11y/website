@@ -14,7 +14,7 @@ const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
 const routes=new Set(urls.filter(u=>u.origin===origin&&!u.search&&!u.hash&&isPublic(u.pathname)).map(u=>u.pathname));
 routes.add('/privacy-policy.html');
-const insert='<link rel="stylesheet" href="/assets/opt-in-analytics.css?v=1"><script defer data-nextgenz-ga4="'+id+'" src="/assets/opt-in-analytics.js?v=1"></script>';
+const insert='<link rel="stylesheet" href="/assets/opt-in-analytics.css?v=2"><script defer data-nextgenz-ga4="'+id+'" src="/assets/opt-in-analytics.js?v=2"></script>';
 let changed=0;
 for(const route of routes){
   const rel=route.slice(1)+(route.endsWith('/')?'index.html':'');
