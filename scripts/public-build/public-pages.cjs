@@ -30,7 +30,10 @@ for(const [code,titles] of Object.entries(listings)){
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const write=(f,v)=>fs.writeFileSync(path.join(root,f),v);
 const fileFor=url=>url.replace(/^\//,'')+(url.endsWith('/')?'index.html':'');
-const allLangs=['en','ar','zh','fr','ms'];
+const {editions,asianEditions,homeAlternates}=require('./edition-config.cjs');
+const {writeAsianPlacements}=require('./asia-placement.cjs');
+const allLangs=Object.keys(editions);
+writeAsianPlacements();
 const rawFooter=read('programmes/site-assets/footer.fragment').replace('<footer ', '<span id="contact" aria-hidden="true"></span><footer ');
 const footerFor = lang=>rawFooter;
 const getHtml = file => load(read(file));
@@ -104,17 +107,36 @@ for(const lang of allLangs){
   const p=homePath(lang);
   // prepare-ads owns the original English landing app, including its programme matcher.
   if(lang==='en')write(fileFor(p),putHeaderOnHome(landingDocument,lang));
-  else write(fileFor(p),putHeaderOnHome(sharedHome(landingDocument,homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])),lang,sitemapPaths),lang));
+  else {
+    fs.mkdirSync(path.dirname(path.join(root,fileFor(p))),{recursive:true});
+    write(fileFor(p),putHeaderOnHome(sharedHome(landingDocument,homepage(lang,assets,footerFor(lang),source,[...oldLinks].map(([url,name])=>[name,url])),lang,sitemapPaths),lang));
+  }
   if(!sitemapPaths.has(p)){sitemap=sitemap.replace('</urlset>', '<url><loc>'+origin+p+'</loc></url>\n</urlset>');sitemapPaths.add(p);}
+}
+// Ship trustworthy reciprocal alternates for homepage editions only. English
+// catalogue and portal destinations are not falsely listed as translations.
+const homeSitemapLinks=Object.entries({...homeAlternates,'x-default':'/'}).map(([code,url])=>
+  '<xhtml:link rel="alternate" hreflang="'+(editions[code]?.tag||code)+'" href="'+origin+url+'" />').join('');
+for (const home of Object.values(homeAlternates)) {
+  const loc='<loc>'+origin+home+'</loc>';
+  sitemap=sitemap.replace(/<url>[^]*?<\/url>/g,item=>item.includes(loc)
+    ?item.replace(/<xhtml:link\b[^>]*\/>/g,'').replace('</url>',homeSitemapLinks+'</url>'):item);
+}
+for(const code of asianEditions){
+  const route='/'+code+'/free-university-placement-malaysia.html';
+  if(!sitemapPaths.has(route)){
+    sitemap=sitemap.replace('</urlset>', '<url><loc>'+origin+route+'</loc></url>\n</urlset>');
+    sitemapPaths.add(route);
+  }
 }
 write(sitemapFile,sitemap);
 const pages=new Set([...sitemapPaths,'/privacy-policy.html']);
-for(const folder of ['programmes','guides','services','ar','zh','fr','ms']){
+for(const folder of ['programmes','guides','services',...allLangs.filter(code=>code!=='en')]){
   for(const f of fs.readdirSync(path.join(root,folder),{recursive:true})){
     if(f.endsWith('.html'))pages.add('/'+(folder+'/'+f).replace(/index\.html$/,''));
   }
 }
-const stats={documents:5,courses:0,universities:0,stays:0,other:0,fullBleed:0};
+const stats={documents:allLangs.length,courses:0,universities:0,stays:0,other:0,fullBleed:0};
 const rootUrls=new Set(allLangs.map(homePath));
 for(const url of pages){
   if(rootUrls.has(url))continue;

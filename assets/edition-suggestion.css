@@ -1,0 +1,24 @@
+[data-edition-suggestion] {
+  align-items:center; background:#0f1f38; border:1px solid #c5a059;
+  border-radius:12px; box-shadow:0 8px 35px #080f24a6; color:#fff1d8;
+  display:flex; flex-wrap:wrap; font:600 14px/1.45 system-ui,sans-serif;
+  gap:.4rem .75rem; max-width:38rem; padding:.55rem .75rem;
+}
+body > [data-edition-suggestion] {
+  position:fixed; z-index:54;
+  bottom:max(5rem,env(safe-area-inset-bottom,0px)); inset-inline-start:clamp(.75rem,3vw,2rem);
+  max-inline-size:min(38rem,calc(100% - 1.5rem));
+}
+main > [data-edition-suggestion]{margin:1rem auto}
+[data-edition-suggestion] a {
+  color:#111d33; background:#e8c989; border-radius:5px; padding:.48rem .65rem;
+  text-decoration:none; font-weight:800; white-space:normal;
+}
+[data-edition-suggestion] button {
+  background:none; border:0; color:#fff1d8; cursor:pointer;
+  font:700 22px/1 system-ui,sans-serif; min-width:36px; min-height:36px; margin-inline-start:auto;
+}
+[data-edition-suggestion] :is(button,a):focus-visible {outline:2px solid #fff;outline-offset:2px}
+@media(max-width:480px){
+  body > [data-edition-suggestion]{bottom:max(5.75rem,env(safe-area-inset-bottom,0px))}
+}

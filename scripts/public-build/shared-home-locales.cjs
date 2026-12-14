@@ -2,7 +2,8 @@
 // retain their translated indexable fallback, canonical, hreflang and schema.
 const {load}=require('cheerio');
 const {browserLabels}=require('./site-locales.cjs');
-const tagNames={ar:'ar',zh:'zh-Hans',fr:'fr',ms:'ms'};
+const {editions}=require('./edition-config.cjs');
+const tagNames=Object.fromEntries(Object.entries(editions).filter(([code])=>code!=='en').map(([code,entry])=>[code,entry.tag]));
 const textBlock=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 const publicLocales=new Set(Object.keys(tagNames));
 
