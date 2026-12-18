@@ -61,6 +61,14 @@ def header_html(lang: str = "en", catalogue_path: str = "", page_path: str = "")
              "Same programme or catalogue page in " + name)
             for (name, _), code in zip(LANG_OPTIONS, ("en", "ar", "zh"))
         )
+    elif page_path == "/zh/study-in-malaysia-from-taiwan.html":
+        active = "繁體中文"
+        options = (
+            ("繁體中文 · 台灣留學指南", page_path, "zh-Hant-TW", "目前頁面：台灣學生留學指南"),
+            ("中文 · 留学指南", "/zh/study-in-malaysia.html", "zh-CN", "相關簡體中文留學指南"),
+            ("English · study guide", "/guides/how-to-study-in-malaysia.html", "en", "Related English study guide, not a translation of this page"),
+            ("العربية · دليل الدراسة", "/ar/study-in-malaysia.html", "ar", "Related Arabic study guide, not a translation of this page"),
+        )
     elif page_path in ("/guides/how-to-study-in-malaysia.html",
                        "/ar/study-in-malaysia.html", "/zh/study-in-malaysia.html"):
         options = (
