@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Sitemap: https://www.nextgenzcentre.space/sitemap.xml
+Sitemap: https://www.nextgenzcentre.space/sitemap-country-guides.xml
