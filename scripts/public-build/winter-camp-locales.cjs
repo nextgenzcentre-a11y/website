@@ -47,7 +47,8 @@ function writeWinterCampLocales(){
  zh('.wc-cover-copy>p').first().text('按孩子的年龄、英语水平和出行日期，比较吉隆坡的三种寒假英语课程。查看1–4周费用、每日课时和活动包含项目；住宿另计。');
  const hero=zh('.wc-cover-copy .wc-buttons').first();
  if(!hero.length)throw Error('Chinese winter camp contact panel missing');
- hero.append('<a class="wc-action alt" href="mailto:'+adm+'">发邮件咨询</a>');
+ hero.prepend('<a class="wc-action" href="mailto:'+adm+'?subject='+encodeURIComponent('中国大陆家庭｜吉隆坡寒假英语冬令营')+'">发邮件查询营期和费用</a>');
+ hero.after('<p class="wc-caption">从中国大陆出发？如果不便使用 WhatsApp，可以直接发邮件告知孩子的年龄、英语水平、出行日期与希望参加的周数。请先确认分班、活动安排和书面总费用，再预订机票。</p>');
  zh('script[type="application/ld+json"]').each((_, el)=>{
    const tag=zh(el), data=JSON.parse(tag.html());
    if(data['@type']==='BlogPosting')tag.text(JSON.stringify({...data,headline:title,description,dateModified:'2026-12-14'}).replace(/</g,'\\u003c'));
