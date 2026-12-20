@@ -69,7 +69,7 @@ let sitemap=read(sitemapFile);
 // header, without changing the English body or sending users to unrelated pages.
 for(const name of ['english-courses-in-malaysia.html','summer-winter-camps-malaysia.html']){
   const routes=name===sourceName
-    ? Object.fromEntries(campLocales.map(code=>[editions[code].tag,sourcePath(code)]))
+    ? {'en-LK':'/guides/winter-camp-malaysia-from-sri-lanka.html',...Object.fromEntries(campLocales.map(code=>[editions[code].tag,sourcePath(code)]))}
     : {en:'/guides/'+name,ar:'/guides/ar/'+name,'zh-Hans':'/guides/zh/'+name};
   const defaultRoute=routes.en;
   const cluster={...routes,'x-default':defaultRoute};
