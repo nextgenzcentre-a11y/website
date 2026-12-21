@@ -117,6 +117,10 @@ function localDestination(href, lang) {
     return '/'+lang+'/'+suffix;
   }
   if (pathname==='/services/free-university-placement-malaysia.html') return '/'+lang+'/free-university-placement-malaysia.html'+suffix;
+  if ((lang==='ja' || lang==='ko') &&
+      /^\/guides\/(?:winter-camp-malaysia|summer-winter-camps-malaysia)(?:\.html|\/)?$/.test(pathname)) {
+    return '/guides/'+lang+'/winter-camp-malaysia/'+suffix;
+  }
   if (lang!=='ar' && lang!=='zh') return href;
   if (pathname==='/guides/how-to-study-in-malaysia.html' || pathname==='/guides/') return '/'+lang+'/study-in-malaysia.html'+suffix;
   if (pathname.startsWith('/programmes/') && !/^\/programmes\/(ar|zh)\//.test(pathname)) {
