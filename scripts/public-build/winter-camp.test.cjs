@@ -8,6 +8,7 @@ const {campLocales,cleanPath} = require('./winter-camp-locales.cjs');
 const root = path.resolve(__dirname,'../..');
 const route = lang => lang==='en-LK' ? '/guides/winter-camp-malaysia-from-sri-lanka.html' : cleanPath(lang)+'index.html';
 const read = lang => load(fs.readFileSync(path.join(root,route(lang)),'utf8'));
+assert.doesNotMatch(read('ar')('style').text(),/\.wc-scene[^{}]*\{[^}]*scale\s*:\s*-/i,'Arabic winter artwork must keep its original orientation');
 const en = read('en');
 const {editions}=require('./edition-config.cjs');
 assert.deepEqual([...campLocales].sort(),Object.keys(editions).sort(),'Every homepage must have a camp edition');
