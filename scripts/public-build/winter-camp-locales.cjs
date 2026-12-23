@@ -73,6 +73,10 @@ function writeWinterCampLocales(){
      master(panel).find(contactSelector).attr('href',href);
    }
    page('main').replaceWith(master.html('main'));
+   if(lang==='ar'){
+     // The artwork pass replaces the picture element later in the build.
+     page('head').append('<style id="wc-static-banner">#winter-camp-malaysia :is(.wc-scene,.wc-scene img,.wc-cover-copy,#winter-title){animation:none!important;transition:none!important;transform:none!important}</style>');
+   }
    fs.writeFileSync(target,page.html());
  }
  const file=path.join(root,sourcePath('zh')), zh=load(fs.readFileSync(file,'utf8'));

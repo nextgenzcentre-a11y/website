@@ -12,6 +12,7 @@ const en = read('en');
 const {editions}=require('./edition-config.cjs');
 assert.deepEqual([...campLocales].sort(),Object.keys(editions).sort(),'Every homepage must have a camp edition');
 for(const lang of Object.keys(editions)){
+  assert.equal(read(lang)("style#wc-static-banner").length,lang==="ar"?1:0,lang+" static banner scope");
   const home=load(fs.readFileSync(path.join(root,lang==='en'?'':lang,'index.html'),'utf8'));
   const menus=home('header a[href*="winter-camp-malaysia/"]');
   assert(menus.length>=2,lang+' desktop and mobile camp links');
