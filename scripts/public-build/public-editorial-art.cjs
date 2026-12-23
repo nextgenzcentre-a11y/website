@@ -50,7 +50,7 @@ function configureHomeArtwork(html){
 }
 const disk=src=>fs.existsSync(path.join(root,src.slice(1)));
 function applyArtwork($,content,file){
- const resource=file.replace(/(^|\/)(?:ar|zh|fr|ms)\//g,'$1');
+ const resource=file.replace(/(^|\/)(?:ar|zh|fr|ms|ko|ja|kk)\//g,'$1');
  // Do not replace a named property's real image, logos, diagrams, or storefront photos.
  if(/^shop\//.test(resource)||trueProperty.test(resource))return;
  const lang=($('html').attr('lang')||'en').split('-')[0];

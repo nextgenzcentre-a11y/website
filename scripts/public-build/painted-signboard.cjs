@@ -9,7 +9,7 @@ const {coverage,counts}=require('./painted-coverage.cjs');
 const {primary,secondary}=require('../../assets/painted-signboard/surfaces.js');
 const arp='/assets/painted-signboard/art/';
 const artExists=name=>fs.existsSync(path.join(root,arp.slice(1),name));
-const winterAlt={en:'Children and a camp guide explore Kuala Lumpur',ar:'أطفال ومرشد المخيم يستكشفون كوالالمبور',zh:'孩子们与营地向导一起探索吉隆坡'};
+const winterAlt={ja:'子どもたちとガイドがクアラルンプールを探索する様子',ko:'캠프 가이드와 함께 쿠알라룸푸르를 탐방하는 아이들',fr:'Des enfants explorent Kuala Lumpur avec leur guide',en:'Children and a camp guide explore Kuala Lumpur',ar:'أطفال ومرشد المخيم يستكشفون كوالالمبور',zh:'孩子们与营地向导一起探索吉隆坡'};
 const sceneLinks={
  'campus-walkway.webp':['/programmes/#ng-university-directory','Browse Malaysian universities'],
  'university-open-day.webp':['/programmes/#ng-university-directory','Compare universities'],
@@ -93,7 +93,7 @@ function resourceButtons($, main) {
  });
 }
 function inferArt(file) {
- const key=file.replace(/(^|\/)(ar|zh|fr|ms)\//,(_,prefix)=>prefix);
+ const key=file.replace(/(^|\/)(ar|zh|fr|ms|ko|ja|kk)\//,(_,prefix)=>prefix);
  const groups=[
   [/stay|accommodation|apartment|housing|rent|bukit-bintang/, 'homes',['kl-neighbourhood.webp','room-daylight-check.webp','room-commute-check.webp']],
   [/summer|winter|camp-/,'camps'], [/english|ielts|toefl/,'english'],
@@ -236,7 +236,7 @@ function transform(file) {
       const el=$(n), c=el.attr('class')||'';
       el.attr('data-ps-control',/ghost|outline|secondary|btn-alt|\balt\b/.test(c)?'secondary':'primary');
    });
-   const localized=file.replace(/(^|\/)(ar|zh|fr|ms)\//,(_,pre)=>pre);
+   const localized=file.replace(/(^|\/)(ar|zh|fr|ms|ko|ja|kk)\//,(_,pre)=>pre);
    const key=localized==='guides/english-courses-in-malaysia.html'?'english':localized==='guides/how-to-study-in-malaysia.html'?'study':localized==='why-malaysia.html'?'why':null;
    if(localized==='guides/summer-winter-camps-malaysia.html'&&artExists('hero-winter-1680.webp')){
      const winter=opening.find('picture.wc-scene').first();
@@ -258,26 +258,27 @@ function transform(file) {
        edits.hero++;
      }
    }
-   // Editorial images only in the English section in phase one, so multilingual
-   // course, price and admissions layouts continue to use the same factual content.
-   // Do not use images of fictional rooms for named booking listings.
-   const group=catalog[file];
-   if(lang==='en'&&group&&main.length){
+   // Share the gallery with translated guides that have local captions.
+   const group=catalog[localized];
+   const labels=group && require('./guide-scenes.cjs')[group[0]]?.[lang];
+   if(group && (lang==='en'||labels) && main.length){
+     const heading=labels?.[0]||group[1];
      const selected=file==='guides/how-to-study-in-malaysia.html'?['campus-walkway.webp','english-group-class.webp','engineering-robotics.webp']:null;
      const rows=(selected?selected.map(name=>paletteArt.find(x=>x.file===name)):paletteArt.filter(x=>x.family===group[0])).filter(x=>artExists(x.file));
      if(rows.length){
-       const section=$('<section class="ps-scenes"></section>').attr('aria-label',group[1]);
-       section.append($('<h2></h2>').text(group[1]));
+       const section=$('<section class="ps-scenes"></section>').attr('aria-label',heading);
+       section.append($('<h2></h2>').text(heading));
        const grid=$('<div class="ps-scene-grid"></div>');
        if(file==='why-malaysia.html')section.attr('id','life-between-classes');
-       rows.slice(group[2]||0,(group[2]||0)+3).forEach(item=>{
+       rows.slice(group[2]||0,(group[2]||0)+3).forEach((item,i)=>{
          const image=$('<img>').attr({src:arp+item.file,width:'620',height:'420',alt:'',loading:'lazy',decoding:'async'});
-         const title=$('<strong>').text(item.caption);
-         const href=sceneLinks[item.file];
+         const title=$('<strong>').text(labels ? labels[1+2*i] : item.caption);
+         const href=sceneLinks[item.file]?.slice();
+         if(labels && href?.[0]==='/'+localized)href[0]='/'+file+(i===1?'#camp-experience':'#camp-study');
          if(!href)throw Error('Missing editorial scene destination for '+item.file);
          checkedSceneLinks.add(href[0]);
          const figure=$('<figure></figure>');
-         const content=$('<a class="ps-scene-link"></a>').attr('href',href[0]).append(image,$('<span class="ps-scene-caption"></span>').append(title,$('<span class="ps-scene-next"></span>').text(href[1]+' →')));
+         const content=$('<a class="ps-scene-link"></a>').attr('href',href[0]).append(image,$('<span class="ps-scene-caption"></span>').append(title,$('<span class="ps-scene-next"></span>').text((labels ? labels[2+2*i] : href[1])+(lang==='ar'?' ←':' →'))));
          figure.append(content);
          grid.append(figure);
        });

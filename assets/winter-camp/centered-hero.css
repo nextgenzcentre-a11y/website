@@ -9,6 +9,8 @@
 }
 .ng-winter-full .wc .wc-hero::after {content:none}
 .ng-winter-full .wc .wc-hero .wc-scene {
+  /* Keep the artwork crop anchored to the same edge in RTL. */
+  direction:ltr;
   position:relative;
   inset:auto;
   grid-row:1;

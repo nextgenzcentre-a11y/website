@@ -1,0 +1,832 @@
+{
+  "placement": {
+    "FREE UNIVERSITY PLACEMENT IN MALAYSIA": {
+      "zh": "马来西亚大学免费升学咨询",
+      "ar": "إرشاد جامعي مجاني في ماليزيا",
+      "ja": "マレーシアの大学進学を無料でサポート",
+      "ko": "말레이시아 대학 무료 진학 상담",
+      "fr": "Orientation universitaire gratuite en Malaisie",
+      "ms": "Khidmat penempatan universiti percuma di Malaysia",
+      "kk": "Малайзия университеттеріне түсу бойынша тегін кеңес"
+    },
+    "Get into the right Malaysian university with": {
+      "zh": "选择适合你的马来西亚大学，享受",
+      "ar": "اختر الجامعة الماليزية المناسبة مع",
+      "ja": "自分に合う大学を見つけるための",
+      "ko": "나에게 맞는 말레이시아 대학을 찾는",
+      "fr": "Trouvez votre université en Malaisie avec un",
+      "ms": "Pilih universiti yang sesuai dengan",
+      "kk": "Өзіңізге сай университетті таңдауға арналған"
+    },
+    "free admissions guidance.": {
+      "zh": "免费申请指导",
+      "ar": "إرشاد مجاني للقبول",
+      "ja": "無料進学相談",
+      "ko": "무료 입학 상담",
+      "fr": "accompagnement gratuit",
+      "ms": "bimbingan kemasukan percuma",
+      "kk": "тегін кеңес"
+    },
+    "NextGenz Centre helps international students explore courses, understand admission requirements, and plan a study journey in Malaysia. Our core university placement advice is free to students.": {
+      "zh": "NextGenz Centre 协助国际学生了解课程、入学条件及留学安排，基本升学咨询免费。",
+      "ar": "يساعدك مركز NextGenz على مقارنة البرامج وفهم شروط القبول والتخطيط للدراسة في ماليزيا مجاناً.",
+      "ja": "NextGenz Centreでは留学生のコース選びや入学条件の確認、留学計画を無料でお手伝いします。",
+      "ko": "NextGenz Centre가 유학생의 과정 선택과 입학 요건 확인, 유학 계획 수립을 무료로 도와드립니다.",
+      "fr": "NextGenz Centre aide les étudiants internationaux à choisir une formation, à comprendre les conditions d’admission et à préparer leur séjour sans frais de conseil de base.",
+      "ms": "NextGenz Centre membantu pelajar antarabangsa memilih kursus, memahami syarat kemasukan dan merancang pengajian di Malaysia secara percuma.",
+      "kk": "NextGenz Centre шетелдік студенттерге оқу бағдарламасын таңдауға, қабылдау талаптарын түсінуге және оқуды жоспарлауға тегін көмектеседі."
+    },
+    "Free Consultation on WhatsApp": {
+      "zh": "通过 WhatsApp 免费咨询",
+      "ar": "استشارة مجانية عبر واتساب",
+      "ja": "WhatsAppで無料相談",
+      "ko": "WhatsApp 무료 상담",
+      "fr": "Conseil gratuit sur WhatsApp",
+      "ms": "Rundingan percuma melalui WhatsApp",
+      "kk": "WhatsApp арқылы тегін кеңес алу"
+    },
+    "Apply Now": {
+      "zh": "立即申请",
+      "ar": "قدّم الآن",
+      "ja": "出願する",
+      "ko": "지원하기",
+      "fr": "Postuler",
+      "ms": "Mohon sekarang",
+      "kk": "Өтініш беру"
+    },
+    "Read the admissions guide ↗": {
+      "zh": "查看申请指南 ↗",
+      "ar": "دليل التقديم ↗",
+      "ja": "出願ガイド ↗",
+      "ko": "지원 안내 보기 ↗",
+      "fr": "Guide des admissions ↗",
+      "ms": "Panduan kemasukan ↗",
+      "kk": "Қабылдау жөніндегі нұсқаулық ↗"
+    },
+    "OUR ADMISSIONS SUPPORT": {
+      "zh": "升学服务",
+      "ar": "دعم القبول",
+      "ja": "進学サポート",
+      "ko": "입학 지원 서비스",
+      "fr": "Accompagnement",
+      "ms": "Sokongan kemasukan",
+      "kk": "Қабылдау бойынша көмек"
+    },
+    "How we help international students study in Malaysia": {
+      "zh": "我们如何协助国际学生赴马留学",
+      "ar": "كيف نساعد الطلاب الدوليين على الدراسة في ماليزيا؟",
+      "ja": "マレーシア留学に向けた支援",
+      "ko": "말레이시아 유학을 어떻게 도와드리나요?",
+      "fr": "Notre aide aux étudiants internationaux",
+      "ms": "Cara kami membantu pelajar antarabangsa",
+      "kk": "Шетелдік студенттерге қалай көмектесеміз?"
+    },
+    "Choosing a university takes more than picking a name. Compare programmes and requirements against your qualification, preferred intake, career goals, and budget.": {
+      "zh": "结合学历、入学时间、职业规划和预算比较课程与入学要求。",
+      "ar": "قارن البرامج والشروط وفق مؤهلاتك وموعد بدء الدراسة وأهدافك وميزانيتك.",
+      "ja": "学歴、入学希望時期、将来の目標、予算に合わせてコースや条件を比較しましょう。",
+      "ko": "학력과 입학 희망 시기, 진로, 예산에 맞춰 과정과 요건을 비교하세요.",
+      "fr": "Comparez les formations et les critères selon votre diplôme, la rentrée, votre projet professionnel et votre budget.",
+      "ms": "Bandingkan program dan syarat berdasarkan kelayakan, sesi kemasukan, kerjaya dan bajet anda.",
+      "kk": "Біліміңізге, оқуды бастау уақытына, кәсіби мақсатыңызға және бюджетіңізге сай бағдарламаларды салыстырыңыз."
+    },
+    "01 · PROGRAMME OPTIONS": {
+      "zh": "01 · 课程选择",
+      "ar": "01 · البرامج",
+      "ja": "01 · コース選び",
+      "ko": "01 · 과정 선택",
+      "fr": "01 · Formations",
+      "ms": "01 · Pilihan program",
+      "kk": "01 · Бағдарламалар"
+    },
+    "Find suitable universities and degrees": {
+      "zh": "寻找适合的大学与学位",
+      "ar": "اختر الجامعة والتخصص المناسبين",
+      "ja": "大学と専攻を探す",
+      "ko": "나에게 맞는 대학과 전공 찾기",
+      "fr": "Choisir une université et un diplôme",
+      "ms": "Cari universiti dan bidang yang sesuai",
+      "kk": "Университет пен мамандық таңдау"
+    },
+    "Explore foundation, diploma, bachelor's, master's, PhD and English-pathway options. Compare course duration, university location, tuition structure and intake dates before applying.": {
+      "zh": "了解预科、文凭、本科、硕士、博士及英语衔接课程。申请前请比较学制、校区、学费和开学时间。",
+      "ar": "قارن السنة التأسيسية والدبلوم والبكالوريوس والماجستير والدكتوراه ومسارات الإنجليزية من حيث المدة والموقع والرسوم والمواعيد.",
+      "ja": "大学準備課程、ディプロマ、学士、修士、博士、英語準備コースの期間、場所、学費、入学時期を比較します。",
+      "ko": "대학 예비 과정, 디플로마, 학사, 석사, 박사, 영어 준비 과정의 기간과 위치, 학비, 입학 시기를 비교하세요.",
+      "fr": "Comparez les cursus préparatoires, diplômes courts, licences, masters, doctorats et cours d’anglais selon la durée, le campus, les frais et la rentrée.",
+      "ms": "Bandingkan tempoh, lokasi, yuran dan tarikh bagi program asasi, diploma, sarjana muda, sarjana, doktor falsafah dan bahasa Inggeris.",
+      "kk": "Дайындық, диплом, бакалавриат, магистратура, докторантура және ағылшын тілі курстарының ұзақтығын, орналасқан жерін, ақысын және басталу мерзімін салыстырыңыз."
+    },
+    "International admissions": {
+      "zh": "国际学生招生",
+      "ar": "قبول الطلاب الدوليين",
+      "ja": "留学生の受け入れ",
+      "ko": "유학생 입학",
+      "fr": "Admissions internationales",
+      "ms": "Kemasukan antarabangsa",
+      "kk": "Шетелдік студенттерді қабылдау"
+    },
+    "NextGenz Centre · University admission guidance": {
+      "zh": "NextGenz Centre · 大学申请指导",
+      "ar": "NextGenz Centre · إرشاد للقبول الجامعي",
+      "ja": "NextGenz Centre · 大学進学相談",
+      "ko": "NextGenz Centre · 대학 진학 안내",
+      "fr": "NextGenz Centre · Orientation universitaire",
+      "ms": "NextGenz Centre · Bimbingan kemasukan universiti",
+      "kk": "NextGenz Centre · Университетке түсу бойынша кеңес"
+    },
+    "02 · ADMISSIONS": {
+      "zh": "02 · 入学申请",
+      "ar": "02 · القبول",
+      "ja": "02 · 出願",
+      "ko": "02 · 입학",
+      "fr": "02 · Admission",
+      "ms": "02 · Kemasukan",
+      "kk": "02 · Қабылдау"
+    },
+    "Prepare your application": {
+      "zh": "准备申请材料",
+      "ar": "جهّز طلبك",
+      "ja": "出願書類を準備する",
+      "ko": "지원 서류 준비",
+      "fr": "Préparer votre candidature",
+      "ms": "Sediakan permohonan",
+      "kk": "Өтініш дайындау"
+    },
+    "Understand academic transcripts, passport details, English proficiency and programme-specific requirements. Check offer-letter conditions and any application deadlines.": {
+      "zh": "核对成绩单、护照、英语水平与专业要求，留意录取条件和申请截止日期。",
+      "ar": "راجع كشف الدرجات وجواز السفر ومستوى الإنجليزية ومتطلبات التخصص وشروط العرض والمواعيد النهائية.",
+      "ja": "成績証明書、パスポート、英語力、専攻別の要件、合格通知の条件や出願期限を確認します。",
+      "ko": "성적표와 여권, 영어 능력, 전공별 요건을 확인하고 입학 허가 조건과 지원 마감일을 살펴보세요.",
+      "fr": "Vérifiez les relevés de notes, le passeport, le niveau d’anglais, les prérequis, les conditions de l’offre et les délais.",
+      "ms": "Semak transkrip, pasport, penguasaan bahasa Inggeris, syarat program, surat tawaran dan tarikh tutup.",
+      "kk": "Транскрипт, төлқұжат, ағылшын тілі деңгейі және мамандық талаптарын тексеріңіз. Қабылдау шарттары мен мерзімдеріне назар аударыңыз."
+    },
+    "03 · ARRIVAL PLANNING": {
+      "zh": "03 · 抵达前准备",
+      "ar": "03 · قبل الوصول",
+      "ja": "03 · 渡航準備",
+      "ko": "03 · 출국 준비",
+      "fr": "03 · Arrivée",
+      "ms": "03 · Perancangan ketibaan",
+      "kk": "03 · Сапарға дайындық"
+    },
+    "Understand student visa steps": {
+      "zh": "了解学生签证流程",
+      "ar": "تعرّف على إجراءات تأشيرة الطالب",
+      "ja": "学生ビザの手続きを知る",
+      "ko": "학생 비자 절차 이해하기",
+      "fr": "Comprendre le visa étudiant",
+      "ms": "Fahami proses visa pelajar",
+      "kk": "Студенттік виза алу тәртібі"
+    },
+    "Learn what to check with Education Malaysia Global Services (EMGS), which documents may be needed and the steps to follow after a university offer. Visa decisions rest with the relevant authorities.": {
+      "zh": "了解马来西亚教育全球服务中心（EMGS）的要求、所需材料及录取后的步骤。签证由主管部门审批。",
+      "ar": "تحقق من متطلبات هيئة خدمات التعليم الماليزية العالمية (EMGS) والوثائق اللازمة بعد القبول. قرار التأشيرة للجهات المختصة.",
+      "ja": "合格後の手続きと必要書類をマレーシア教育グローバルサービス（EMGS）で確認します。ビザは当局が審査します。",
+      "ko": "합격 후 말레이시아 교육 글로벌 서비스(EMGS)에서 필요 서류와 절차를 확인하세요. 비자는 관계 당국이 심사합니다.",
+      "fr": "Vérifiez auprès d’Education Malaysia Global Services (EMGS) les documents et les démarches après admission. Les autorités décident de l’octroi du visa.",
+      "ms": "Semak dokumen dan langkah selepas tawaran dengan Education Malaysia Global Services (EMGS). Kelulusan visa ditentukan oleh pihak berkuasa.",
+      "kk": "Қабылдау хатын алған соң қажетті құжаттар мен рәсімдерді Education Malaysia Global Services (EMGS) арқылы тексеріңіз. Виза туралы шешімді құзырлы органдар қабылдайды."
+    },
+    "PRICING EXPLAINED": {
+      "zh": "收费说明",
+      "ar": "التكاليف",
+      "ja": "料金について",
+      "ko": "비용 안내",
+      "fr": "Tarifs",
+      "ms": "Kos",
+      "kk": "Шығындар"
+    },
+    "Is university placement really free?": {
+      "zh": "大学申请咨询真的免费吗？",
+      "ar": "هل الإرشاد الجامعي مجاني حقاً؟",
+      "ja": "進学相談は本当に無料ですか？",
+      "ko": "대학 진학 상담은 정말 무료인가요?",
+      "fr": "L’orientation est-elle vraiment gratuite ?",
+      "ms": "Adakah khidmat penempatan benar-benar percuma?",
+      "kk": "Кеңес шынымен тегін бе?"
+    },
+    "Our core university placement advice is free for students.": {
+      "zh": "我们的基本升学咨询对学生免费。",
+      "ar": "لا نفرض على الطالب رسوماً مقابل الإرشاد الأساسي.",
+      "ja": "基本の進学相談は無料です。",
+      "ko": "기본 진학 상담은 무료입니다.",
+      "fr": "Nos conseils de base sont gratuits pour les étudiants.",
+      "ms": "Khidmat nasihat asas kami percuma untuk pelajar.",
+      "kk": "Негізгі кеңес студенттер үшін тегін."
+    },
+    "Where applicable, consultancy services may be supported by university recruitment or referral arrangements rather than student consultancy charges.": {
+      "zh": "部分服务由大学招生或推荐合作项目提供支持。",
+      "ar": "قد تدعم الجامعات هذه الخدمات من خلال اتفاقيات الاستقطاب أو الإحالة.",
+      "ja": "大学との学生募集や紹介に関する提携により運営費を賄う場合があります。",
+      "ko": "대학과의 학생 모집 또는 소개 협약으로 서비스를 지원받기도 합니다.",
+      "fr": "Des accords de recrutement ou de mise en relation avec les universités peuvent financer ces services.",
+      "ms": "Universiti mungkin menyokong perkhidmatan ini melalui kerjasama pengambilan atau rujukan pelajar.",
+      "kk": "Университеттер студент тарту жөніндегі келісімдер аясында қызметке қолдау көрсетуі мүмкін."
+    },
+    "Free consultancy does not mean free education. Universities and authorities may charge tuition fees, deposits, registration fees, visa or EMGS-related fees, health insurance and other official costs. Confirm every charge with the institution before making a payment.": {
+      "zh": "免费咨询不等于免费就读。学费、押金、注册费、签证或EMGS费用、保险等请在付款前向相关机构确认。",
+      "ar": "الاستشارة المجانية لا تعني أن الدراسة مجانية. تأكد من الرسوم الدراسية والتأمين والودائع والتسجيل والتأشيرة ورسوم EMGS قبل الدفع.",
+      "ja": "留学費用は別途必要です。学費、保証金、登録料、ビザやEMGSの手数料、保険料などを支払い前に各機関にご確認ください。",
+      "ko": "상담이 무료여도 학비는 별도입니다. 납부 전에 대학 또는 관계 기관에 학비, 보증금, 등록 수수료, 비자와 EMGS 비용, 보험료를 확인하세요.",
+      "fr": "Les études restent payantes. Confirmez les frais de scolarité, cautions, inscriptions, démarches EMGS, visa et assurance avant tout paiement.",
+      "ms": "Kos pengajian tetap dikenakan. Sahkan yuran pengajian, deposit, pendaftaran, visa, EMGS dan insurans sebelum membuat bayaran.",
+      "kk": "Тегін кеңес оқудың тегін екенін білдірмейді. Төлем жасамас бұрын оқу ақысын, депозитті, тіркеу, виза, EMGS және сақтандыру шығындарын нақтылаңыз."
+    },
+    "Important:": {
+      "zh": "请注意",
+      "ar": "تنبيه",
+      "ja": "ご注意",
+      "ko": "유의 사항",
+      "fr": "À retenir",
+      "ms": "Penting",
+      "kk": "Маңызды"
+    },
+    "Admissions, scholarship awards, discounts and student visa approvals are subject to separate decisions by institutions and authorities; none are guaranteed by NextGenz Centre.": {
+      "zh": "录取、奖学金、折扣和签证由院校或主管部门独立决定，NextGenz 不作保证。",
+      "ar": "تقرر الجامعات والجهات المختصة القبول والمنح والخصومات والتأشيرات ولا يضمنها المركز.",
+      "ja": "入学、奨学金、割引、ビザは各機関が判断するため、当センターでは保証できません。",
+      "ko": "입학, 장학금, 할인 및 비자는 각 기관이 결정하므로 당사는 보장할 수 없습니다.",
+      "fr": "Les établissements et les autorités décident des admissions, bourses, réductions et visas. Nous ne pouvons les garantir.",
+      "ms": "Kemasukan, biasiswa, diskaun dan visa ditentukan oleh institusi dan pihak berkuasa. Kami tidak menjamin kelulusan.",
+      "kk": "Қабылдау, шәкіртақы, жеңілдік пен визаны тиісті мекемелер шешеді. Біз кепілдік бермейміз."
+    },
+    "STARTING YOUR APPLICATION": {
+      "zh": "开始申请",
+      "ar": "بدء الطلب",
+      "ja": "出願の流れ",
+      "ko": "지원 시작",
+      "fr": "Votre candidature",
+      "ms": "Permohonan anda",
+      "kk": "Өтініш беру"
+    },
+    "Three simple steps": {
+      "zh": "简单三步",
+      "ar": "ثلاث خطوات بسيطة",
+      "ja": "3つのステップ",
+      "ko": "간단한 세 단계",
+      "fr": "Trois étapes simples",
+      "ms": "Tiga langkah mudah",
+      "kk": "Үш қарапайым қадам"
+    },
+    "STEP 1": {
+      "zh": "第一步",
+      "ar": "الخطوة الأولى",
+      "ja": "ステップ1",
+      "ko": "1단계",
+      "fr": "Étape 1",
+      "ms": "Langkah 1",
+      "kk": "1-қадам"
+    },
+    "Tell us your goals": {
+      "zh": "说明学习目标",
+      "ar": "أخبرنا بأهدافك",
+      "ja": "目標を伝える",
+      "ko": "목표 알려주기",
+      "fr": "Décrivez votre projet",
+      "ms": "Kongsi matlamat anda",
+      "kk": "Мақсатыңызды айтыңыз"
+    },
+    "Share your latest qualification, preferred programme, intended intake, language level and approximate study budget.": {
+      "zh": "告诉我们你的学历、意向课程、开学时间、语言水平和预算。",
+      "ar": "اذكر مؤهلك والبرنامج والموعد ومستوى اللغة والميزانية.",
+      "ja": "最終学歴、希望コース、入学時期、語学力、予算をお知らせください。",
+      "ko": "최종 학력, 희망 전공, 입학 시기, 언어 수준과 예산을 알려 주세요.",
+      "fr": "Indiquez votre diplôme, la formation, la rentrée, votre niveau de langue et votre budget.",
+      "ms": "Nyatakan kelayakan, program, sesi kemasukan, tahap bahasa dan bajet.",
+      "kk": "Біліміңізді, бағдарламаңызды, оқу мерзімін, тіл деңгейін және бюджетіңізді көрсетіңіз."
+    },
+    "STEP 2": {
+      "zh": "第二步",
+      "ar": "الخطوة الثانية",
+      "ja": "ステップ2",
+      "ko": "2단계",
+      "fr": "Étape 2",
+      "ms": "Langkah 2",
+      "kk": "2-қадам"
+    },
+    "Compare the options": {
+      "zh": "比较选择",
+      "ar": "قارن الخيارات",
+      "ja": "候補を比較する",
+      "ko": "선택지 비교",
+      "fr": "Comparez les options",
+      "ms": "Bandingkan pilihan",
+      "kk": "Нұсқаларды салыстырыңыз"
+    },
+    "Review the programmes and locations matching your preferences. Check English requirements, tuition schedules and application conditions.": {
+      "zh": "比较符合条件的专业及校区。",
+      "ar": "راجع البرامج والمواقع المناسبة لك.",
+      "ja": "条件に合ったコースや立地を比較します。",
+      "ko": "조건에 맞는 과정과 지역을 비교하세요.",
+      "fr": "Examinez les formations et les villes qui vous conviennent.",
+      "ms": "Semak program dan lokasi yang sesuai.",
+      "kk": "Сізге қолайлы бағдарламалар мен қалаларды қараңыз."
+    },
+    "STEP 3": {
+      "zh": "第三步",
+      "ar": "الخطوة الثالثة",
+      "ja": "ステップ3",
+      "ko": "3단계",
+      "fr": "Étape 3",
+      "ms": "Langkah 3",
+      "kk": "3-қадам"
+    },
+    "Prepare for admission": {
+      "zh": "准备入学",
+      "ar": "استعد للقبول",
+      "ja": "入学に備える",
+      "ko": "입학 준비",
+      "fr": "Préparez votre admission",
+      "ms": "Bersedia untuk kemasukan",
+      "kk": "Оқуға дайындалыңыз"
+    },
+    "Organise your documents, plan your application and review the steps that follow an offer from your chosen university.": {
+      "zh": "整理材料，安排申请并确认后续步骤。",
+      "ar": "رتب وثائقك وخطط لتقديم الطلب وتابع الخطوات التالية.",
+      "ja": "書類を整理し、出願計画とその後の手順を確認します。",
+      "ko": "서류를 정리하고 지원 계획과 다음 절차를 확인하세요.",
+      "fr": "Rassemblez les documents et planifiez le dépôt du dossier et la suite.",
+      "ms": "Susun dokumen serta rancang permohonan dan langkah seterusnya.",
+      "kk": "Құжаттарыңызды реттеп, өтініш беру мен келесі қадамдарды жоспарлаңыз."
+    },
+    "QUESTIONS AND ANSWERS": {
+      "zh": "答疑",
+      "ar": "أسئلة وأجوبة",
+      "ja": "Q&A",
+      "ko": "질문과 답변",
+      "fr": "Questions et réponses",
+      "ms": "Soal jawab",
+      "kk": "Сұрақтар мен жауаптар"
+    },
+    "Frequently asked questions": {
+      "zh": "常见问题",
+      "ar": "الأسئلة الشائعة",
+      "ja": "よくある質問",
+      "ko": "자주 묻는 질문",
+      "fr": "Questions fréquentes",
+      "ms": "Soalan lazim",
+      "kk": "Жиі қойылатын сұрақтар"
+    },
+    "Can international students apply to Malaysian universities with a free education consultant?": {
+      "zh": "国际学生可以免费申请吗？",
+      "ar": "هل يستطيع الطالب الدولي التقديم مجاناً؟",
+      "ja": "留学生は無料で出願できますか？",
+      "ko": "유학생도 무료로 지원할 수 있나요?",
+      "fr": "Les étudiants internationaux peuvent-ils postuler gratuitement ?",
+      "ms": "Bolehkah pelajar antarabangsa memohon secara percuma?",
+      "kk": "Шетелдік студенттер тегін өтініш бере ала ма?"
+    },
+    "Yes. NextGenz Centre offers free core placement advisory and application guidance. Tuition and other official charges are separate.": {
+      "zh": "基本咨询免费，院校可能收取申请费。",
+      "ar": "الإرشاد الأساسي مجاني وقد تفرض الجامعة رسوم تقديم.",
+      "ja": "基本相談は無料ですが、大学が出願料を請求する場合があります。",
+      "ko": "기본 상담은 무료지만 대학에서 별도 지원비를 받을 수 있습니다.",
+      "fr": "Nos conseils de base sont gratuits. Des frais de dossier peuvent s’appliquer.",
+      "ms": "Nasihat asas percuma tetapi universiti mungkin mengenakan yuran permohonan.",
+      "kk": "Кеңес тегін, бірақ университет өтініш үшін ақы алуы мүмкін."
+    },
+    "Where can I get free help applying to a university in Malaysia?": {
+      "zh": "哪里可以获得免费申请协助？",
+      "ar": "أين أحصل على مساعدة مجانية؟",
+      "ja": "無料の出願サポートはどこで受けられますか？",
+      "ko": "어디에서 무료로 도움을 받을 수 있나요?",
+      "fr": "Où trouver une aide gratuite ?",
+      "ms": "Di manakah saya boleh mendapatkan bantuan percuma?",
+      "kk": "Тегін көмекті қайдан аламын?"
+    },
+    "NextGenz Centre can help international students shortlist courses, understand entry requirements and prepare an application. Share your latest qualification, preferred subject and intake to start. Our core admissions advice is free. Ask the university whether it charges a separate application fee.": {
+      "zh": "NextGenz Centre 可协助筛选课程和准备申请。",
+      "ar": "يساعدك فريق NextGenz في اختيار البرامج وتجهيز الطلب.",
+      "ja": "NextGenz Centreがコース選びと出願準備をお手伝いします。",
+      "ko": "NextGenz Centre가 과정 선택과 지원 준비를 도와드립니다.",
+      "fr": "NextGenz Centre vous aide à choisir vos formations et à préparer votre dossier.",
+      "ms": "NextGenz Centre membantu anda memilih program dan menyediakan permohonan.",
+      "kk": "NextGenz Centre бағдарлама таңдауға және өтінішті дайындауға көмектеседі."
+    },
+    "Which universities and courses can I choose?": {
+      "zh": "可以选择哪些院校和课程？",
+      "ar": "ما الجامعات والبرامج المتاحة لي؟",
+      "ja": "どの大学やコースを選べますか？",
+      "ko": "어떤 대학과 과정을 선택할 수 있나요?",
+      "fr": "Quelles universités et formations puis-je choisir ?",
+      "ms": "Universiti dan program manakah yang boleh saya pilih?",
+      "kk": "Қай университеттер мен бағдарламаларды таңдай аламын?"
+    },
+    "Options depend on your previous education, intended course, available intake and the university's current entry requirements. Start with your qualifications and preferred field so suitable options can be discussed.": {
+      "zh": "取决于学历、目标、预算和入学要求。",
+      "ar": "تعتمد الخيارات على مؤهلاتك وأهدافك وميزانيتك وشروط القبول.",
+      "ja": "学歴、希望、予算、入学条件により異なります。",
+      "ko": "학력, 목표, 예산, 입학 요건에 따라 다릅니다.",
+      "fr": "Cela dépend de vos études, de vos objectifs, du budget et des prérequis.",
+      "ms": "Pilihan bergantung pada kelayakan, matlamat, bajet dan syarat kemasukan.",
+      "kk": "Таңдау біліміңізге, мақсатыңызға, бюджетіңізге және қабылдау талаптарына байланысты."
+    },
+    "Is IELTS always required to study in Malaysia?": {
+      "zh": "一定要考雅思吗？",
+      "ar": "هل اختبار آيلتس إلزامي دائماً؟",
+      "ja": "IELTSは必須ですか？",
+      "ko": "IELTS가 항상 필요한가요?",
+      "fr": "L’IELTS est-il obligatoire ?",
+      "ms": "Adakah IELTS sentiasa diperlukan?",
+      "kk": "IELTS міндетті ме?"
+    },
+    "No single rule applies to all programmes. Universities may accept different English qualifications or offer language pathways. Check the specific programme's current requirements before applying.": {
+      "zh": "各课程要求不同，请向大学确认认可的考试及豁免条件。",
+      "ar": "تختلف المتطلبات. اسأل الجامعة عن الاختبارات المقبولة والإعفاءات.",
+      "ja": "コースによって異なります。認定試験や免除条件を大学にご確認ください。",
+      "ko": "과정마다 다릅니다. 인정 시험과 면제 기준을 대학에 확인하세요.",
+      "fr": "Les règles varient. Vérifiez les tests acceptés et les dispenses auprès de l’université.",
+      "ms": "Syarat berbeza. Semak ujian yang diterima dan pengecualian dengan universiti.",
+      "kk": "Талаптар әртүрлі. Қабылданатын тестілер мен босату шарттарын университеттен сұраңыз."
+    },
+    "Can NextGenz Centre guarantee admission or a visa?": {
+      "zh": "能保证录取或签证吗？",
+      "ar": "هل تضمنون القبول أو التأشيرة؟",
+      "ja": "入学やビザ取得は保証されますか？",
+      "ko": "입학이나 비자를 보장하나요?",
+      "fr": "Garantissez-vous l’admission ou le visa ?",
+      "ms": "Adakah kemasukan atau visa dijamin?",
+      "kk": "Оқуға түсуге немесе визаға кепілдік бар ма?"
+    },
+    "No. Universities decide admissions and the relevant authorities decide visa and student pass outcomes. We help you understand the process but cannot guarantee an outcome.": {
+      "zh": "不能。大学决定录取，主管部门审批签证。",
+      "ar": "لا. الجامعة تقرر القبول والسلطات تقرر التأشيرة.",
+      "ja": "いいえ。入学は大学、ビザは当局が判断します。",
+      "ko": "아니요. 입학은 대학이, 비자는 당국이 결정합니다.",
+      "fr": "Non. L’université décide de l’admission et les autorités du visa.",
+      "ms": "Tidak. Universiti memutuskan kemasukan dan pihak berkuasa memutuskan visa.",
+      "kk": "Жоқ. Қабылдауды университет, визаны құзырлы органдар шешеді."
+    },
+    "What expenses should students budget for?": {
+      "zh": "应预留哪些费用？",
+      "ar": "ما النفقات التي ينبغي احتسابها؟",
+      "ja": "どの費用を見込むべきですか？",
+      "ko": "어떤 비용을 예상해야 하나요?",
+      "fr": "Quelles dépenses prévoir ?",
+      "ms": "Apakah kos yang perlu dianggarkan?",
+      "kk": "Қандай шығындарды ескеру керек?"
+    },
+    "More": {
+      "zh": "了解详情",
+      "ar": "المزيد",
+      "ja": "詳しく見る",
+      "ko": "자세히 보기",
+      "fr": "En savoir plus",
+      "ms": "Maklumat lanjut",
+      "kk": "Толығырақ"
+    },
+    "Review tuition by semester, year or total programme, plus any registration fees, tax, student pass fees, insurance, housing and daily living expenses. Always confirm current quotations.": {
+      "zh": "核对每学期、每年或全程学费，另计住宿、生活、保险和签证费用。",
+      "ar": "تحقق من رسوم الفصل أو السنة أو البرنامج كاملاً وأضف السكن والمعيشة والتأمين والتأشيرة.",
+      "ja": "学期、年、全課程の学費を確認し、家賃、生活費、保険、ビザ費用を加えましょう。",
+      "ko": "학기, 연간 또는 전체 학비와 숙소, 생활비, 보험, 비자 비용을 계산하세요.",
+      "fr": "Vérifiez les frais par semestre, année ou cursus et ajoutez le logement, la vie courante, l’assurance et le visa.",
+      "ms": "Semak yuran setiap semester, tahun atau keseluruhan program serta penginapan, sara hidup, insurans dan visa.",
+      "kk": "Семестрлік, жылдық немесе толық оқу ақысын, баспана, тұрмыс, сақтандыру және виза шығындарын есептеңіз."
+    },
+    "Related resources:": {
+      "zh": "相关资料",
+      "ar": "مصادر مفيدة",
+      "ja": "関連情報",
+      "ko": "관련 자료",
+      "fr": "Ressources",
+      "ms": "Sumber berkaitan",
+      "kk": "Пайдалы ақпарат"
+    },
+    "How to study in Malaysia": {
+      "zh": "马来西亚留学指南",
+      "ar": "الدراسة في ماليزيا",
+      "ja": "マレーシア留学ガイド",
+      "ko": "말레이시아 유학 안내",
+      "fr": "Étudier en Malaisie",
+      "ms": "Belajar di Malaysia",
+      "kk": "Малайзияда оқу"
+    },
+    "Malaysia study costs": {
+      "zh": "留学费用",
+      "ar": "تكاليف الدراسة",
+      "ja": "留学費用",
+      "ko": "유학 비용",
+      "fr": "Coût des études",
+      "ms": "Kos pengajian",
+      "kk": "Оқу шығындары"
+    },
+    "EMGS visa guide": {
+      "zh": "EMGS签证指南",
+      "ar": "دليل تأشيرة EMGS",
+      "ja": "EMGSビザガイド",
+      "ko": "EMGS 비자 안내",
+      "fr": "Guide du visa EMGS",
+      "ms": "Panduan visa EMGS",
+      "kk": "EMGS виза нұсқаулығы"
+    },
+    "English courses": {
+      "zh": "英语课程",
+      "ar": "دورات الإنجليزية",
+      "ja": "英語コース",
+      "ko": "영어 과정",
+      "fr": "Cours d’anglais",
+      "ms": "Kursus bahasa Inggeris",
+      "kk": "Ағылшын тілі курстары"
+    },
+    "Request your free university placement consultation": {
+      "zh": "预约免费升学咨询",
+      "ar": "اطلب استشارتك الجامعية المجانية",
+      "ja": "無料進学相談を申し込む",
+      "ko": "대학 진학 무료 상담 신청",
+      "fr": "Demandez un entretien gratuit",
+      "ms": "Dapatkan rundingan universiti percuma",
+      "kk": "Университетке түсу бойынша тегін кеңес алыңыз"
+    },
+    "Share your qualification, field of interest, preferred intake and budget. NextGenz Centre can help you plan the next steps.": {
+      "zh": "请提供学历、意向专业、入学时间和预算。",
+      "ar": "أرسل مؤهلك والتخصص والموعد المفضل والميزانية.",
+      "ja": "学歴、希望分野、入学時期、予算をお知らせください。",
+      "ko": "학력, 희망 전공, 입학 시기와 예산을 알려 주세요.",
+      "fr": "Précisez votre diplôme, le domaine, la rentrée et votre budget.",
+      "ms": "Nyatakan kelayakan, bidang pilihan, sesi kemasukan dan bajet.",
+      "kk": "Біліміңізді, мамандықты, қабылдау мерзімін және бюджетіңізді көрсетіңіз."
+    },
+    "Talk to an advisor ↗": {
+      "zh": "联系顾问 ↗",
+      "ar": "تواصل مع مستشار ↗",
+      "ja": "担当者に相談 ↗",
+      "ko": "상담사에게 문의 ↗",
+      "fr": "Contacter un conseiller ↗",
+      "ms": "Hubungi penasihat ↗",
+      "kk": "Кеңесшіге хабарласу ↗"
+    }
+  },
+  "study": {
+    "Home": {
+      "zh": "首页",
+      "ar": "الرئيسية"
+    },
+    "Study guides": {
+      "zh": "留学指南",
+      "ar": "أدلة الدراسة"
+    },
+    "/ Admissions": {
+      "zh": "/ 入学申请",
+      "ar": "/ القبول"
+    },
+    "Admissions · 6 min read": {
+      "zh": "入学申请 · 阅读约6分钟",
+      "ar": "القبول · 6 دقائق للقراءة"
+    },
+    "How to Apply to Malaysian Universities as an International Student": {
+      "zh": "国际学生如何申请马来西亚大学",
+      "ar": "كيف يتقدم الطالب الدولي إلى الجامعات الماليزية؟"
+    },
+    "From choosing a university to preparing documents and planning your arrival.": {
+      "zh": "从选择学校、准备材料到办理学生签证，逐步了解申请流程。",
+      "ar": "تعرّف على الخطوات من اختيار الجامعة وتجهيز المستندات إلى تأشيرة الطالب."
+    },
+    "Free Consultation on WhatsApp": {
+      "zh": "WhatsApp 免费咨询",
+      "ar": "استشارة مجانية عبر واتساب"
+    },
+    "Apply Now": {
+      "zh": "立即申请",
+      "ar": "قدّم الآن"
+    },
+    "Published 13 November 2026 · By NextGenz Centre Editorial Team": {
+      "zh": "2026年11月13日发布 · NextGenz Centre",
+      "ar": "نُشر في 13 نوفمبر 2026 · NextGenz Centre"
+    },
+    "Start with a shortlist of programmes that match your qualifications and budget. For each choice, record the academic and English requirements, the application deadline and the documents the admissions office asks for.": {
+      "zh": "先按学历、预算和入学时间列出合适的课程，再向学校核实最新条件。",
+      "ar": "اختر مجموعة برامج تناسب مؤهلاتك وميزانيتك والموعد المطلوب ثم تحقق من شروط كل جامعة."
+    },
+    "Read this study guide in": {
+      "zh": "其他语言版本",
+      "ar": "اقرأ الدليل بلغة أخرى"
+    },
+    "or": {
+      "zh": "或",
+      "ar": "أو"
+    },
+    "1. Choose your level and field of study": {
+      "zh": "1. 选择学习阶段和专业",
+      "ar": "1. اختر المرحلة والتخصص"
+    },
+    "Explore the": {
+      "zh": "通过",
+      "ar": "استخدم"
+    },
+    "Malaysia university programme directory": {
+      "zh": "马来西亚大学课程目录",
+      "ar": "دليل البرامج الجامعية في ماليزيا"
+    },
+    "to search 1,182 existing programme listings by university and study level, then confirm each title with the institution. Decide whether you are looking for a foundation, diploma, bachelor's degree, master's degree, PhD or English language course. For undergraduate options, browse": {
+      "zh": "按学校和学科查找现有的1,182项课程，也可查看",
+      "ar": "للبحث ضمن 1,182 برنامجاً حسب الجامعة والتخصص، واطّلع على"
+    },
+    "bachelor degree programmes in Malaysia": {
+      "zh": "马来西亚本科课程",
+      "ar": "برامج البكالوريوس في ماليزيا"
+    },
+    ". If you need language preparation before applying, review": {
+      "zh": "。如需语言准备，可了解",
+      "ar": ". وإذا كنت تحتاج إلى إعداد لغوي فراجع"
+    },
+    "English language courses in Malaysia": {
+      "zh": "马来西亚英语课程",
+      "ar": "دورات الإنجليزية في ماليزيا"
+    },
+    ". Compare the actual programme curriculum, duration, teaching language, campus location, accreditation and entry requirements rather than choosing a university based on its name alone.": {
+      "zh": "。比较课程内容、学制和授课地点。",
+      "ar": ". قارن المناهج والمدة ومكان الدراسة."
+    },
+    "Ask each institution for the latest programme brochure and a written fee schedule. Tuition may be displayed per semester, per year or for the full programme; these figures are not interchangeable.": {
+      "zh": "向各校索取最新课程介绍和收费标准。",
+      "ar": "اطلب من كل مؤسسة أحدث دليل للبرنامج والرسوم."
+    },
+    "If you are comparing postgraduate business programmes, use our": {
+      "zh": "若计划攻读商科研究生，可参考",
+      "ar": "لدراسة إدارة الأعمال بعد التخرج، راجع"
+    },
+    "MBA comparison by university in Malaysia": {
+      "zh": "马来西亚各大学MBA课程比较",
+      "ar": "مقارنة برامج ماجستير إدارة الأعمال حسب الجامعة"
+    },
+    "to shortlist formats and check prerequisites, and": {
+      "zh": "，筛选授课模式和入学条件，或在申请前",
+      "ar": "لتحديد أسلوب الدراسة وشروط القبول، ويمكنك"
+    },
+    "compare English language centres": {
+      "zh": "比较英语培训中心",
+      "ar": "مقارنة مراكز الإنجليزية"
+    },
+    "if you need preparation before applying.": {
+      "zh": "，安排语言学习。",
+      "ar": "إذا احتجت إلى إعداد لغوي قبل التقديم."
+    },
+    "2. Check eligibility before applying": {
+      "zh": "2. 申请前确认资格",
+      "ar": "2. تحقق من أهليتك قبل التقديم"
+    },
+    "Universities may ask for academic certificates, transcripts, evidence of English proficiency and programme-specific documents. Some courses have interviews, portfolios or prerequisite subjects. A conditional offer is not the same as final admission.": {
+      "zh": "学校可能要求学历证书、成绩单、护照、英语证明及专业所需的其他材料。",
+      "ar": "قد تطلب الجامعات شهاداتك وكشوف الدرجات وجواز السفر وإثبات اللغة ووثائق خاصة بالتخصص."
+    },
+    "Prepare clear copies of your passport's biodata page and academic records.": {
+      "zh": "准备护照资料页和学历文件的清晰扫描件。",
+      "ar": "جهّز نسخاً واضحة من صفحة بيانات جواز السفر والوثائق الأكاديمية."
+    },
+    "Keep course names, university names and intake dates consistent across your application.": {
+      "zh": "确保课程名称、学校及入学日期一致。",
+      "ar": "طابق أسماء البرامج والجامعات ومواعيد الالتحاق في طلبك."
+    },
+    "Check whether your certificates need translations or verification.": {
+      "zh": "确认是否需要翻译或认证证书。",
+      "ar": "تحقق من متطلبات ترجمة الشهادات وتصديقها."
+    },
+    "Confirm any English-language test or exemption directly with the university.": {
+      "zh": "查明英语考试或豁免证明要求。",
+      "ar": "تأكد من اختبار اللغة أو وثائق الإعفاء المطلوبة."
+    },
+    "3. Compare your complete budget": {
+      "zh": "3. 计算完整预算",
+      "ar": "3. احسب الميزانية كاملة"
+    },
+    "More": {
+      "zh": "了解详情",
+      "ar": "المزيد"
+    },
+    "Include tuition, registration and administrative fees, applicable taxes, accommodation, transport, meals, health insurance and visa-related fees. Also make room for a deposit and unexpected expenses. Ask what must be paid before the visa application, after approval and at enrolment.": {
+      "zh": "计入学费、注册费、行政费、签证、保险、住宿、交通及日常开支。",
+      "ar": "احسب الرسوم الدراسية والتسجيل والإدارة والتأشيرة والتأمين والسكن والمواصلات والمعيشة."
+    },
+    "If you are offered a scholarship, request its written terms. The percentage, duration, eligible fees and renewal conditions can make a major difference.": {
+      "zh": "如获奖学金，请索取书面条款并确认续领要求。",
+      "ar": "إذا حصلت على منحة فاطلب شروطها وتجديدها كتابةً."
+    },
+    "4. Submit the application and review the offer": {
+      "zh": "4. 提交申请并核对录取条件",
+      "ar": "4. قدّم الطلب وراجع العرض"
+    },
+    "When your documents are ready, apply to the institution and wait for its admission decision. Before accepting an offer, check the exact programme, campus, intake, tuition structure, refund policy and any conditions that remain to be satisfied.": {
+      "zh": "材料齐全后向学校提交申请。接受录取前确认课程、入学时间、费用、截止日期和退款政策。",
+      "ar": "أرسل الوثائق للجامعة ثم تحقق من البرنامج والموعد والرسوم والمواعيد النهائية وسياسة الاسترداد قبل قبول العرض."
+    },
+    "5. Understand the student pass process": {
+      "zh": "5. 了解学生准证办理流程",
+      "ar": "5. تعرّف على إجراءات تصريح الطالب"
+    },
+    "International students generally need to follow the applicable student pass process. Education Malaysia Global Services (EMGS) explains the stages from offer letter to application, assessment, eVAL approval and post-arrival requirements. Requirements vary by nationality and institution, so avoid making travel arrangements based on assumptions.": {
+      "zh": "国际学生通常需按学校及EMGS的要求办理学生准证。签证由有关部门审批。",
+      "ar": "يتبع الطلاب الدوليون عادة تعليمات الجامعة وهيئة EMGS للحصول على تصريح الطالب. القرار للسلطات المختصة."
+    },
+    "Read our": {
+      "zh": "预订机票前请查看",
+      "ar": "اقرأ"
+    },
+    "Malaysia student visa and EMGS guide": {
+      "zh": "马来西亚学生签证与EMGS指南",
+      "ar": "دليل تأشيرة الطالب الماليزية وإجراءات EMGS"
+    },
+    "before planning flights.": {
+      "zh": "。",
+      "ar": "قبل حجز الرحلات."
+    },
+    "6. Prepare to arrive and settle in": {
+      "zh": "6. 准备抵达与安顿",
+      "ar": "6. استعد للوصول والاستقرار"
+    },
+    "After receiving the required approvals, confirm the relevant entry-visa rules and arrival instructions. Arrange accommodation, organise your documents and contact the university about orientation, medical screening and registration. Keep digital and printed copies of important approvals.": {
+      "zh": "取得必要批准后确认住宿、接机、报到和体检安排。",
+      "ar": "بعد الموافقات المطلوبة، أكد ترتيبات السكن والاستقبال والتسجيل والفحص الطبي."
+    },
+    "How NextGenz Centre can help": {
+      "zh": "NextGenz Centre 如何协助你",
+      "ar": "كيف يساعدك مركز NextGenz؟"
+    },
+    "Our advisory team helps you shortlist suitable Malaysian study options, organise application documents and understand admissions steps. Our core university-placement advisory is free to students; university, immigration and third-party charges may still apply.": {
+      "zh": "我们协助筛选大学、核对要求和准备申请。",
+      "ar": "نساعدك في اختيار الجامعات والتحقق من الشروط وتجهيز الطلب."
+    },
+    "Work with an education consultant in Malaysia": {
+      "zh": "联系马来西亚留学顾问",
+      "ar": "تواصل مع مستشار تعليم في ماليزيا"
+    },
+    "request free guidance": {
+      "zh": "申请免费咨询",
+      "ar": "اطلب إرشاداً مجانياً"
+    },
+    "and tell us your preferred programme and qualifications.": {
+      "zh": "，说明目标课程和学历。",
+      "ar": "واذكر البرنامج المفضل ومؤهلاتك."
+    },
+    "Important:": {
+      "zh": "请注意",
+      "ar": "تنبيه"
+    },
+    "Requirements, fees and policies can change. Confirm the latest details with the institution and relevant authorities.": {
+      "zh": "要求、费用和政策可能变化，请向院校及官方机构确认。",
+      "ar": "قد تتغير الشروط والرسوم والسياسات. تحقق منها لدى المؤسسات والجهات الرسمية."
+    },
+    "Official reference ↗": {
+      "zh": "官方参考资料 ↗",
+      "ar": "مرجع رسمي ↗"
+    },
+    "← Explore more study guides": {
+      "zh": "← 查看更多留学指南",
+      "ar": "المزيد من أدلة الدراسة ←"
+    },
+    "Your student journey": {
+      "zh": "你的留学之路",
+      "ar": "رحلتك الدراسية"
+    },
+    "NextGenz Centre · University admission guidance": {
+      "zh": "NextGenz Centre · 大学申请指导",
+      "ar": "NextGenz Centre · إرشاد للقبول الجامعي"
+    },
+    "Choosing your next step?": {
+      "zh": "下一步如何选择？",
+      "ar": "ما خطوتك التالية؟"
+    },
+    "Tell us your qualification, preferred programme and intended intake. Our team can explain your options.": {
+      "zh": "告诉我们你的学历、目标课程和入学时间。",
+      "ar": "أخبرنا بمؤهلك والبرنامج وموعد الالتحاق المفضل."
+    },
+    "Free guidance ↗": {
+      "zh": "免费咨询 ↗",
+      "ar": "إرشاد مجاني ↗"
+    },
+    "Core university placement advisory is free. Other charges may apply.": {
+      "zh": "基本升学咨询免费。院校及其他机构可能另外收费。",
+      "ar": "الإرشاد الجامعي الأساسي مجاني وقد تفرض الجامعات والجهات الأخرى رسوماً."
+    },
+    "From first visit to first class": {
+      "zh": "从初访校园到第一堂课",
+      "ar": "من زيارة الحرم إلى أول محاضرة"
+    },
+    "Students on a Malaysian campus walkway": {
+      "zh": "学生漫步马来西亚校园",
+      "ar": "طلاب في ممر جامعي بماليزيا"
+    },
+    "Browse Malaysian universities →": {
+      "zh": "浏览马来西亚大学 →",
+      "ar": "تصفح الجامعات الماليزية ←"
+    },
+    "Spoken English in a small group": {
+      "zh": "小组英语口语课",
+      "ar": "محادثة بالإنجليزية ضمن مجموعة صغيرة"
+    },
+    "Explore English courses →": {
+      "zh": "探索英语课程 →",
+      "ar": "استكشف دورات الإنجليزية ←"
+    },
+    "A hands-on robotics teaching lab": {
+      "zh": "机器人实验课",
+      "ar": "مختبر عملي للروبوتات"
+    },
+    "Explore Intelligent Robotics at MMU →": {
+      "zh": "了解多媒体大学的智能机器人课程 →",
+      "ar": "استكشف الروبوتات الذكية في جامعة MMU ←"
+    }
+  }
+}

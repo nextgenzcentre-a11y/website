@@ -1802,6 +1802,10 @@ return __imageOverridesCache;
 // but show the redesigned artwork by default until an admin explicitly edits it in V7.
 const NG_V7_VISUAL_REFRESH_IDS = new Set(['service-university-placement','service-english-centres','service-visa-flight','about-students-image','agents-hero-bg']);
 function ngV7VisualSource(id:string,src:string,map:Record<string,string>):string {
+  // This legacy Drive crest is also bundled locally. A blocked Drive response
+  // must not leave the public footer blank. Keep newer admin choices intact.
+  if (NG_PUBLIC_HOME && (id === 'logo-header' || id === 'logo-footer') &&
+      map[id]?.includes('1QPIdU8NlpZLeubnnToccwANIMaWn-Prq')) return src;
   return NG_V7_VISUAL_REFRESH_IDS.has(id) ? (map[id+'-v7'] || src) : (map[id] || src);
 }
 function ngV7VisualSave(id:string,resolved:string):Record<string,string> {

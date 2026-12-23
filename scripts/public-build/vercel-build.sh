@@ -17,6 +17,10 @@ npm ci --prefix scripts/public-build --no-audit --no-fund
 npm install --prefix scripts/public-image-build --no-package-lock --no-audit --no-fund
 npm run --prefix scripts/public-build build
 node scripts/public-build/guide-clean-urls.cjs
+node scripts/public-build/multilingual-guides.cjs
+node scripts/public-build/winter-camp-regional.cjs
+node scripts/public-build/winter-camp.test.cjs
+node scripts/public-build/multilingual-guides.test.cjs
 node scripts/public-build/opt-in-analytics.test.cjs
 node scripts/public-build/opt-in-analytics.cjs
 rm -rf scripts/public-build/node_modules scripts/public-image-build/node_modules
