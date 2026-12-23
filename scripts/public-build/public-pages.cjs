@@ -92,6 +92,8 @@ for(const name of ['english-courses-in-malaysia.html','summer-winter-camps-malay
 const sitemapPaths=new Set([...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
 function putHeaderOnHome(document,lang){
   const $=load(document);
+  // Public navigation loads the widget only after an explicit machine translation choice.
+  $('script[src^="https://translate.google.com/translate_a/"]').remove();
   const root=$('#root');
   if(root.length!==1)throw Error('Missing homepage mount '+lang);
   // Keep the original public discoverability links without a second visible site header.

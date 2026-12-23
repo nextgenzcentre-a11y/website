@@ -45,7 +45,7 @@ const origin='https://www.nextgenzcentre.space';
 const {editions:editionConfig,homePath}=require('./edition-config.cjs');
 const editions=[...Object.entries(editionConfig).map(([code,entry])=>[entry.tag,homePath(code)]),['x-default','/']];
 const alternates=editions.map(([lang,route])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+route+'">').join('\n');
-home=home.replace('<script defer src="/assets/language-choice.js"></script>', '<link rel="stylesheet" href="/assets/edition-suggestion.css?v=1">\n<script defer src="/assets/language-choice.js?v=2"></script>').replace('<head>','<head>\n'+router+'\n').replace('</head>',alternates+'\n'+ad+'\n</head>');
+home=home.replace('<script defer src="/assets/language-choice.js"></script>', '<link rel="stylesheet" href="/assets/edition-suggestion.css?v=1">\n<script defer src="/assets/language-choice.js?v=3"></script>').replace('<head>','<head>\n'+router+'\n').replace('</head>',alternates+'\n'+ad+'\n</head>');
 if(!home.includes('data-ng-public-home>') || /<script[^>]+src=["'][^"']*firebase-(?:app|auth|database)-compat\.js/i.test(home) || !home.includes(ad) || /classList\.add\('ng-boot'\)/.test(home)) throw Error('Homepage isolation check failed');
 fs.writeFileSync(path.join(root,'index.html'),configureHomeArtwork(home));
 console.log('AdSense homepage enabled; portal document is ad-free and private Firebase SDKs are not loaded on the homepage.');

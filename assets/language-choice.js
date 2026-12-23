@@ -12,6 +12,9 @@
   const read = (storage,k) => { try { return window[storage].getItem(k); } catch { return null; } };
   const write = (storage,k,v) => { try { window[storage].setItem(k,v); } catch {} };
   const clearTranslate = () => {
+    try { sessionStorage.removeItem('ng-auto-language'); } catch {}
+    if (/(^|\.)nextgenzcentre\.space$/.test(location.hostname))
+      document.cookie = 'googtrans=; Max-Age=0; path=/; domain=nextgenzcentre.space';
     document.cookie = 'googtrans=; Max-Age=0; path=/;';
     document.cookie = 'googtrans=; Max-Age=0; path=/; domain='+location.hostname;
   };

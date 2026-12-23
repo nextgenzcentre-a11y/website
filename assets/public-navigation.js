@@ -21,24 +21,51 @@
       menus.forEach(menu=>{menu.open=false;});
     });
     if(header.hasAttribute('data-ng-home-header')){
+      const key='ng-auto-language';
+      const supported=['es','ru','tr','id'];
+      const clear=()=>{
+        try { sessionStorage.removeItem(key); } catch {}
+        const expire='googtrans=; Max-Age=0; path=/';
+        document.cookie=expire;
+        document.cookie=expire+'; domain='+location.hostname;
+        if(/(^|\.)nextgenzcentre\.space$/.test(location.hostname))
+          document.cookie=expire+'; domain=nextgenzcentre.space';
+      };
+      const selected=()=>{try{return sessionStorage.getItem(key);}catch{return null;}};
+      const active=selected();
+      const english=location.pathname==='/'||location.pathname==='/index.html';
+      if(english && supported.includes(active)){
+        document.cookie='googtrans=/en/'+active+'; path=/';
+        const widget=document.createElement('script');
+        widget.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        document.head.append(widget);
+      }else clear();
+      window.addEventListener('pageshow',event=>{
+        if(event.persisted && english && active!==selected())location.reload();
+      });
       header.addEventListener('click', event => {
         const auto=event.target.closest('[data-ng-autotranslate]');
         const link=event.target.closest('a[data-edition]');
         if(auto){
           const code=auto.dataset.ngAutotranslate;
-          if(!['es','ru','tr','id'].includes(code))return;
-          document.cookie='googtrans=/en/'+code+'; path=/';
-          document.cookie='googtrans=/en/'+code+'; path=/; domain='+location.hostname;
-          menus.forEach(menu=>{menu.open=false;});
-          const select=document.querySelector('.goog-te-combo');
-          if(select && [...select.options].some(option=>option.value===code)){
-            select.value=code;select.dispatchEvent(new Event('change'));
-          }else if(location.pathname==='/')location.reload();
+          if(!supported.includes(code))return;
+          clear();
+          try { sessionStorage.setItem(key,code); } catch {
+            const url=new URL('https://translate.google.com/translate');
+            url.searchParams.set('tl',code);
+            url.searchParams.set('u','https://www.nextgenzcentre.space/');
+            location.assign(url.href);
+            return;
+          }
+          if(english)location.reload();
           else location.assign('/');
         }else if(link && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey){
-          if(link.hreflang==='en'){
-            document.cookie='googtrans=; Max-Age=0; path=/';
-            document.cookie='googtrans=; Max-Age=0; path=/; domain='+location.hostname;
+          clear();
+          // A same-document hash navigation leaves the translated DOM in place.
+          if(link.hreflang==='en' && english){
+            event.preventDefault();
+            location.reload();
+            return;
           }
           if(/^#(?:universities|services|process|faq|contact|articles|student-life)$/.test(location.hash)){
             const next=new URL(link.href);
