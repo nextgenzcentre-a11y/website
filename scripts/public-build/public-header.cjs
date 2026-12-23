@@ -3,20 +3,23 @@ const fs=require('node:fs'),path=require('node:path');
 const {load}=require('cheerio'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const {transformSync}=require('esbuild'),postcss=require('postcss'),tailwind=require('tailwindcss');
 const el=React.createElement,root=path.resolve(__dirname,'../..');
-const {editions,asianEditions,homeAlternates:homes}=require('./edition-config.cjs');
+const {editions,homeAlternates:homes}=require('./edition-config.cjs');
 const languages=Object.fromEntries(Object.entries(editions).map(([code,{flag,name,tag}])=>[code,[flag,name,tag]]));
 const escape=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prefix='ng-shared-header';
 function language(lang,alternates,home=false) {
  const [flag,label]=languages[lang];
  const available=Object.keys(alternates).length>1;
- const links=Object.entries(languages).filter(([code])=>!available||alternates[code]).map(([code,[f,l,tag]])=>`<a href="${escape(alternates[code]||homes[code])}" lang="${tag}" hreflang="${tag}" data-edition class="block px-4 py-2 text-xs text-white hover:bg-[#1a2f50]"${alternates[code]&&code===lang?' aria-current="page"':''}><span aria-hidden="true">${f}</span> ${l}</a>`).join('');
- const otherHomes=available&&!home ? asianEditions.filter(code=>!alternates[code]).map(code=>{const [f,l,tag]=languages[code];return '<a href="'+homes[code]+'" lang="'+tag+'" data-edition class="block px-4 py-2 text-xs text-white"><span aria-hidden="true">'+f+'</span> '+l+'</a>';}).join('') : '';
+ const links=Object.entries(languages).filter(([code])=>!available||alternates[code]).map(([code,[f,l,tag]])=>`<a href="${escape(alternates[code]||homes[code])}" lang="${tag}" ${available?'hreflang="'+tag+'" ':''}data-edition class="block px-4 py-2 text-xs text-white hover:bg-[#1a2f50]"${alternates[code]&&code===lang?' aria-current="page"':''}><span aria-hidden="true">${f}</span> ${l}</a>`).join('');
+ const otherHomes=available&&!home ? Object.keys(languages).filter(code=>!alternates[code]).map(code=>{const [f,l,tag]=languages[code];return '<a href="'+homes[code]+'" lang="'+tag+'" data-edition class="block px-4 py-2 text-xs text-white"><span aria-hidden="true">'+f+'</span> '+l+'</a>';}).join('') : '';
  const other=otherHomes ? '<div class="ng-auto-languages"><span>Homepage languages</span>'+otherHomes+'</div>' : '';
+ const missing=Object.keys(languages).filter(code=>code!==lang&&!alternates[code]);
+ const translated={en:'Automatic translations',ar:'ترجمة آلية',zh:'自动翻译',fr:'Traduction automatique',ms:'Terjemahan automatik',ja:'自動翻訳',ko:'자동 번역',kk:'Автоматты аударма'};
+ const onDemand=missing.length?'<div class="ng-auto-languages"><span>'+translated[lang]+' · Google ↗</span>'+missing.map(code=>'<button type="button" lang="'+languages[code][2]+'" data-translate-page="'+code+'">'+languages[code][1]+'</button>').join('')+'</div>':'';
  const automatic=home
   ? '<div class="ng-auto-languages"><span>Automatic translations</span>'+[['es','Español'],['ru','Русский'],['tr','Türkçe'],['id','Bahasa Indonesia']].map(([code,name])=>`<button type="button" data-ng-autotranslate="${code}">${name}</button>`).join('')+'</div>'
-  : '';
- return `<details class="relative inline-block text-left ng-shared-language"><summary aria-label="Select Language" class="bg-[#0A1633] hover:bg-[#1a2f50] text-white border border-[#C5A059]/60 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"><span class="text-sm" aria-hidden="true">${flag}</span><span class="ng-nav-language-current hidden sm:inline-block font-semibold">${label}</span><i class="fa-solid fa-chevron-down text-[10px] text-[#C5A059]" aria-hidden="true"></i></summary><div class="absolute mt-2 w-52 rounded-2xl bg-[#0A1633] border border-[#C5A059]/40 shadow-2xl py-2 z-50 ng-language-panel divide-y divide-gray-800"><div class="px-3 py-1.5 text-[10px] font-bold text-[#C5A059] uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-globe" aria-hidden="true"></i> ${available?'Select Language':'Homepage languages'}</div><div class="max-h-64 overflow-y-auto py-1">${links}${other}${automatic}</div></div></details>`;
+  : onDemand;
+ return `<details class="relative inline-block text-left ng-shared-language"><summary aria-label="Select Language" class="bg-[#0A1633] hover:bg-[#1a2f50] text-white border border-[#C5A059]/60 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-2 shadow-sm transition cursor-pointer"><span class="text-sm" aria-hidden="true">${flag}</span><span class="ng-nav-language-current hidden sm:inline-block font-semibold">${label}</span><i class="fa-solid fa-chevron-down text-[10px] text-[#C5A059]" aria-hidden="true"></i></summary><div class="absolute mt-2 w-52 rounded-2xl bg-[#0A1633] border border-[#C5A059]/40 shadow-2xl py-2 z-50 ng-language-panel divide-y divide-gray-800"><div class="px-3 py-1.5 text-[10px] font-bold text-[#C5A059] uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-globe" aria-hidden="true"></i> ${available?'Select Language':'Homepage languages'}</div><div class="max-h-64 overflow-y-auto py-1">${links}${automatic}${other}</div></div></details>`;
 }
 function createRenderer(source) {
  const begin=source.indexOf('const englishProgrammeOptions'),end=source.indexOf('// ==== components/Footer.tsx ====');
@@ -130,4 +133,4 @@ function get(lang,alternates,home=false){
  }
  $('.ng-shared-language').replaceWith(language(Object.hasOwn(languages,lang)?lang:'en',alternates,home));return $.html();
 }
-module.exports={generate,get};
+module.exports={generate,get,language};

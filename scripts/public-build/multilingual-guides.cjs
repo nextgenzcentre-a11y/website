@@ -14,8 +14,8 @@ const localRoutes = ['ar','zh'];
 
 function destination(href,lang) {
   if(href==='/') return '/'+lang+'/';
-  if(!localRoutes.includes(lang)) return href;
   if(href==='/guides/how-to-study-in-malaysia.html')return '/'+lang+'/study-in-malaysia.html';
+  if(!localRoutes.includes(lang)) return href;
   if(href==='/guides/english-courses-in-malaysia/')return '/guides/'+lang+'/english-courses-in-malaysia/';
   if(href.startsWith('/programmes/')){
     const route=href.replace('/programmes/','/programmes/'+lang+'/');
@@ -36,7 +36,7 @@ function admissions(name,source,route,lang) {
     return value;
   };
   const main=master('main');
-  const consult=$('main a[href^="https://wa.me/"]').first().attr('href');
+  const consult=name==='placement'&&$('main a[href^="https://wa.me/"]').first().attr('href');
   const apply=$('main a[data-ng-action="apply"],main a[href*="registerasstudent"],main a[href*="?programme="]').first().attr('href');
   main.find('*').addBack().contents().each((_,node)=>{
     if(node.type!=='text')return;
@@ -80,7 +80,17 @@ function admissions(name,source,route,lang) {
 }
 for(const lang of Object.keys(editions).filter(l=>l!=='en')){
   admissions('placement','services/'+placement,lang+'/'+placement,lang);
-  if(localRoutes.includes(lang))admissions('study','guides/how-to-study-in-malaysia.html',lang+'/study-in-malaysia.html',lang);
+  if(!localRoutes.includes(lang)){
+    const shell=read('guides/how-to-study-in-malaysia.html');
+    const localized=read(lang+'/'+placement);
+    for(const selector of ['header[data-site-header]','#ng-site-footer','.nz-skip']){
+      shell(selector).replaceWith(localized(selector).toString());
+    }
+    shell('main [data-ng-action="apply"]').attr('href','/?programme='+encodeURIComponent(messages.study[shell('h1').first().text().trim()][lang])+'#/registerasstudent');
+    shell('main [data-ng-action="consult"]').removeAttr('href');
+    save(lang+'/study-in-malaysia.html',shell);
+  }
+  admissions('study','guides/how-to-study-in-malaysia.html',lang+'/study-in-malaysia.html',lang);
 }
 
 // Search-intent additions run on English documents after the catalogue has

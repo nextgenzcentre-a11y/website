@@ -56,7 +56,8 @@
       const candidate=p.replace('/programmes/','/programmes/'+lang+'/');
       if(available.has(candidate))next=candidate;
     } else if(p==='/services/free-university-placement-malaysia.html')next='/'+lang+'/free-university-placement-malaysia.html';
-    else if((lang==='ar'||lang==='zh')&&p==='/guides/how-to-study-in-malaysia.html')next='/'+lang+'/study-in-malaysia.html';
+    else if(['/guides/summer-camp-malaysia/','/guides/english-summer-camp-malaysia.html'].includes(p))next='/guides/'+lang+'/summer-camp-malaysia/';
+    else if(p==='/guides/how-to-study-in-malaysia.html')next='/'+lang+'/study-in-malaysia.html';
     else if(config.campPath&&/^\/guides\/(?:winter-camp-malaysia\/|summer-winter-camps-malaysia\.html)$/.test(p))next=config.campPath;
     if(next!==p)a.setAttribute('href',next+u.search+u.hash);
   }

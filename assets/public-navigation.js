@@ -8,6 +8,18 @@
     document.addEventListener('click', event => {
       if (!header.contains(event.target) || event.target.closest('a')) menus.forEach(menu => {menu.open=false;});
     });
+    // Send only the published page URL after an explicit translation request.
+    header.addEventListener('click', event => {
+      const button=event.target.closest('[data-translate-page]');
+      if(!button)return;
+      const page=new URL(document.querySelector('link[rel="canonical"]')?.href || location.href);
+      const target=new URL('https://translate.google.com/translate');
+      target.searchParams.set('sl','auto');
+      target.searchParams.set('tl',button.dataset.translatePage);
+      target.searchParams.set('u','https://www.nextgenzcentre.space'+page.pathname);
+      window.open(target.href,'_blank','noopener,noreferrer');
+      menus.forEach(menu=>{menu.open=false;});
+    });
     if(header.hasAttribute('data-ng-home-header')){
       header.addEventListener('click', event => {
         const auto=event.target.closest('[data-ng-autotranslate]');

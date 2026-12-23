@@ -121,8 +121,10 @@ function localDestination(href, lang) {
       /^\/guides\/(?:winter-camp-malaysia|summer-winter-camps-malaysia)(?:\.html|\/)?$/.test(pathname)) {
     return '/guides/'+lang+'/winter-camp-malaysia/'+suffix;
   }
+  if (['/guides/summer-camp-malaysia/','/guides/english-summer-camp-malaysia.html'].includes(pathname)) return '/guides/'+lang+'/summer-camp-malaysia/'+suffix;
+  if (pathname==='/guides/how-to-study-in-malaysia.html') return '/'+lang+'/study-in-malaysia.html'+suffix;
   if (lang!=='ar' && lang!=='zh') return href;
-  if (pathname==='/guides/how-to-study-in-malaysia.html' || pathname==='/guides/') return '/'+lang+'/study-in-malaysia.html'+suffix;
+  if (pathname==='/guides/') return '/'+lang+'/study-in-malaysia.html'+suffix;
   if (pathname.startsWith('/programmes/') && !/^\/programmes\/(ar|zh)\//.test(pathname)) {
     const alt=pathname.replace('/programmes/','/programmes/'+lang+'/');
     if (exists(alt)) return alt+suffix;

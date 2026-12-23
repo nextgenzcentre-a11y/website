@@ -562,271 +562,606 @@
   "study": {
     "Home": {
       "zh": "首页",
-      "ar": "الرئيسية"
+      "ar": "الرئيسية",
+      "kk": "Басты бет",
+      "fr": "Accueil",
+      "ja": "ホーム",
+      "ko": "홈",
+      "ms": "Laman utama"
     },
     "Study guides": {
       "zh": "留学指南",
-      "ar": "أدلة الدراسة"
+      "ar": "أدلة الدراسة",
+      "kk": "Оқу нұсқаулықтары",
+      "fr": "Guides pratiques",
+      "ja": "留学ガイド",
+      "ko": "유학 안내",
+      "ms": "Panduan pengajian"
     },
     "/ Admissions": {
       "zh": "/ 入学申请",
-      "ar": "/ القبول"
+      "ar": "/ القبول",
+      "kk": "/ Оқуға түсу",
+      "fr": "/ Admission",
+      "ja": "/ 出願",
+      "ko": "/ 입학",
+      "ms": "/ Kemasukan"
     },
     "Admissions · 6 min read": {
       "zh": "入学申请 · 阅读约6分钟",
-      "ar": "القبول · 6 دقائق للقراءة"
+      "ar": "القبول · 6 دقائق للقراءة",
+      "kk": "Оқуға түсу · 6 минут",
+      "fr": "Admission · 6 min de lecture",
+      "ja": "出願 · 約6分",
+      "ko": "입학 · 약 6분",
+      "ms": "Kemasukan · Bacaan 6 minit"
     },
     "How to Apply to Malaysian Universities as an International Student": {
       "zh": "国际学生如何申请马来西亚大学",
-      "ar": "كيف يتقدم الطالب الدولي إلى الجامعات الماليزية؟"
+      "ar": "كيف يتقدم الطالب الدولي إلى الجامعات الماليزية؟",
+      "kk": "Шетелдік талапкерлер Малайзия университеттеріне қалай өтініш береді?",
+      "fr": "Comment postuler dans une université malaisienne quand on vient de l’étranger",
+      "ja": "留学生のためのマレーシアの大学への出願方法",
+      "ko": "유학생을 위한 말레이시아 대학 지원 방법",
+      "ms": "Cara memohon ke universiti di Malaysia sebagai pelajar antarabangsa"
     },
     "From choosing a university to preparing documents and planning your arrival.": {
       "zh": "从选择学校、准备材料到办理学生签证，逐步了解申请流程。",
-      "ar": "تعرّف على الخطوات من اختيار الجامعة وتجهيز المستندات إلى تأشيرة الطالب."
+      "ar": "تعرّف على الخطوات من اختيار الجامعة وتجهيز المستندات إلى تأشيرة الطالب.",
+      "kk": "Университет таңдаудан бастап құжат жинау мен сапарға дайындалуға дейінгі қадамдар.",
+      "fr": "Du choix de l’université aux préparatifs du voyage, en passant par le dossier de candidature.",
+      "ja": "大学選びから書類の準備、渡航計画までを解説します。",
+      "ko": "대학 선택부터 서류 준비와 출국 계획까지 안내합니다.",
+      "ms": "Daripada memilih universiti hingga menyediakan dokumen dan merancang ketibaan anda."
     },
     "Free Consultation on WhatsApp": {
       "zh": "WhatsApp 免费咨询",
-      "ar": "استشارة مجانية عبر واتساب"
+      "ar": "استشارة مجانية عبر واتساب",
+      "kk": "WhatsApp арқылы тегін кеңес алу",
+      "fr": "Conseil gratuit sur WhatsApp",
+      "ja": "WhatsAppで無料相談",
+      "ko": "WhatsApp 무료 상담",
+      "ms": "Rundingan percuma melalui WhatsApp"
     },
     "Apply Now": {
       "zh": "立即申请",
-      "ar": "قدّم الآن"
+      "ar": "قدّم الآن",
+      "kk": "Өтініш беру",
+      "fr": "Postuler",
+      "ja": "出願する",
+      "ko": "지원하기",
+      "ms": "Mohon sekarang"
     },
     "Published 13 November 2026 · By NextGenz Centre Editorial Team": {
       "zh": "2026年11月13日发布 · NextGenz Centre",
-      "ar": "نُشر في 13 نوفمبر 2026 · NextGenz Centre"
+      "ar": "نُشر في 13 نوفمبر 2026 · NextGenz Centre",
+      "kk": "2026 жылғы 13 қараша · NextGenz Centre редакциясы",
+      "fr": "Publié le 13 novembre 2026 · Rédaction de NextGenz Centre",
+      "ja": "2026年11月13日公開 · NextGenz Centre 編集部",
+      "ko": "2026년 11월 13일 게시 · NextGenz Centre 편집팀",
+      "ms": "Diterbitkan pada 13 November 2026 · Pasukan editorial NextGenz Centre"
     },
     "Start with a shortlist of programmes that match your qualifications and budget. For each choice, record the academic and English requirements, the application deadline and the documents the admissions office asks for.": {
       "zh": "先按学历、预算和入学时间列出合适的课程，再向学校核实最新条件。",
-      "ar": "اختر مجموعة برامج تناسب مؤهلاتك وميزانيتك والموعد المطلوب ثم تحقق من شروط كل جامعة."
+      "ar": "اختر مجموعة برامج تناسب مؤهلاتك وميزانيتك والموعد المطلوب ثم تحقق من شروط كل جامعة.",
+      "kk": "Біліміңіз бен бюджетіңізге сай бағдарламаларды іріктеңіз. Әрқайсысы үшін оқу үлгерімі мен ағылшын тіліне қойылатын талаптарды, өтініш мерзімін және қажетті құжаттарды жазып алыңыз.",
+      "fr": "Retenez les formations adaptées à votre parcours et à votre budget. Pour chacune, notez les prérequis scolaires et linguistiques, la date limite et les pièces demandées par le service des admissions.",
+      "ja": "学歴や予算に合う課程を絞り込み、成績と英語力の基準、出願締切、必要書類をそれぞれ書き出しましょう。",
+      "ko": "학력과 예산에 맞는 과정을 추린 뒤 각 과정의 성적과 영어 요건, 지원 마감일, 입학처가 요구하는 서류를 정리하세요.",
+      "ms": "Senaraikan program yang sesuai dengan kelayakan dan bajet anda. Catat syarat akademik dan bahasa Inggeris, tarikh tutup permohonan serta dokumen yang diminta oleh pejabat kemasukan bagi setiap program."
     },
     "Read this study guide in": {
       "zh": "其他语言版本",
-      "ar": "اقرأ الدليل بلغة أخرى"
+      "ar": "اقرأ الدليل بلغة أخرى",
+      "kk": "Нұсқаулықтың басқа тілдердегі нұсқалары",
+      "fr": "Ce guide existe aussi en",
+      "ja": "このガイドの別言語版",
+      "ko": "다른 언어로 읽기",
+      "ms": "Baca panduan ini dalam bahasa"
     },
     "or": {
       "zh": "或",
-      "ar": "أو"
+      "ar": "أو",
+      "kk": "немесе",
+      "fr": "ou",
+      "ja": "または",
+      "ko": "또는",
+      "ms": "atau"
     },
     "1. Choose your level and field of study": {
       "zh": "1. 选择学习阶段和专业",
-      "ar": "1. اختر المرحلة والتخصص"
+      "ar": "1. اختر المرحلة والتخصص",
+      "kk": "1. Оқу деңгейі мен бағытын таңдаңыз",
+      "fr": "1. Choisissez votre niveau et votre domaine",
+      "ja": "1. 学位と専攻分野を選ぶ",
+      "ko": "1. 학위 단계와 전공 선택하기",
+      "ms": "1. Pilih peringkat dan bidang pengajian"
     },
     "Explore the": {
       "zh": "通过",
-      "ar": "استخدم"
+      "ar": "استخدم",
+      "kk": "Алдымен",
+      "fr": "Consultez le",
+      "ja": "まず、",
+      "ko": "먼저",
+      "ms": "Terokai"
     },
     "Malaysia university programme directory": {
       "zh": "马来西亚大学课程目录",
-      "ar": "دليل البرامج الجامعية في ماليزيا"
+      "ar": "دليل البرامج الجامعية في ماليزيا",
+      "kk": "Малайзия университеттерінің бағдарламалар каталогын",
+      "fr": "répertoire des formations universitaires en Malaisie",
+      "ja": "マレーシアの大学課程一覧",
+      "ko": "말레이시아 대학 과정 목록",
+      "ms": "direktori program universiti di Malaysia"
     },
     "to search 1,182 existing programme listings by university and study level, then confirm each title with the institution. Decide whether you are looking for a foundation, diploma, bachelor's degree, master's degree, PhD or English language course. For undergraduate options, browse": {
       "zh": "按学校和学科查找现有的1,182项课程，也可查看",
-      "ar": "للبحث ضمن 1,182 برنامجاً حسب الجامعة والتخصص، واطّلع على"
+      "ar": "للبحث ضمن 1,182 برنامجاً حسب الجامعة والتخصص، واطّلع على",
+      "kk": "қараңыз. 1 182 бағдарламаны университет пен оқу деңгейі бойынша іздеп, нақты атауын оқу орнынан тексеріңіз. Дайындық курсын, дипломдық бағдарламаны, бакалавриатты, магистратураны, докторантураны немесе ағылшын курсын таңдаңыз. Алғашқы жоғары білім үшін",
+      "fr": "pour filtrer 1 182 fiches par université et niveau. Confirmez les intitulés auprès de l’établissement. Choisissez entre année préparatoire, diplôme professionnel, licence, master, doctorat et cours d’anglais. Pour le premier cycle, découvrez les",
+      "ja": "で1,182件の課程を大学や教育段階から検索し、正式名称を各校に確認します。大学進学準備、ディプロマ、学士、修士、博士、英語コースのどれを目指すか考えましょう。学部進学なら",
+      "ko": "에서 1,182개 과정을 대학과 학위 단계별로 검색하고 정확한 명칭을 대학에 확인하세요. 대학 예비과정, 디플로마, 학사, 석사, 박사, 영어 과정 중 목표를 정하세요. 학부 진학을 원한다면",
+      "ms": "untuk mencari 1,182 program mengikut universiti dan peringkat pengajian. Sahkan nama program dengan institusi. Tentukan sama ada anda mahu mengikuti program asasi, diploma, ijazah sarjana muda, sarjana, PhD atau kursus bahasa Inggeris. Untuk pengajian prasiswazah, lihat"
     },
     "bachelor degree programmes in Malaysia": {
       "zh": "马来西亚本科课程",
-      "ar": "برامج البكالوريوس في ماليزيا"
+      "ar": "برامج البكالوريوس في ماليزيا",
+      "kk": "Малайзиядағы бакалавриат бағдарламаларын",
+      "fr": "licences en Malaisie",
+      "ja": "マレーシアの学士課程",
+      "ko": "말레이시아 학사 과정",
+      "ms": "program ijazah sarjana muda di Malaysia"
     },
     ". If you need language preparation before applying, review": {
       "zh": "。如需语言准备，可了解",
-      "ar": ". وإذا كنت تحتاج إلى إعداد لغوي فراجع"
+      "ar": ". وإذا كنت تحتاج إلى إعداد لغوي فراجع",
+      "kk": "қараңыз. Тілдік дайындық қажет болса,",
+      "fr": ". Pour vous préparer sur le plan linguistique, consultez les",
+      "ja": "を、出願前に語学力を伸ばしたい方は",
+      "ko": "을, 지원 전 영어 준비가 필요하다면",
+      "ms": ". Jika anda memerlukan persediaan bahasa, semak"
     },
     "English language courses in Malaysia": {
       "zh": "马来西亚英语课程",
-      "ar": "دورات الإنجليزية في ماليزيا"
+      "ar": "دورات الإنجليزية في ماليزيا",
+      "kk": "Малайзиядағы ағылшын курстарын",
+      "fr": "cours d’anglais en Malaisie",
+      "ja": "マレーシアの英語コース",
+      "ko": "말레이시아 영어 과정",
+      "ms": "kursus bahasa Inggeris di Malaysia"
     },
     ". Compare the actual programme curriculum, duration, teaching language, campus location, accreditation and entry requirements rather than choosing a university based on its name alone.": {
       "zh": "。比较课程内容、学制和授课地点。",
-      "ar": ". قارن المناهج والمدة ومكان الدراسة."
+      "ar": ". قارن المناهج والمدة ومكان الدراسة.",
+      "kk": "зерттеңіз. Университеттің атауымен шектелмей, оқу жоспарын, мерзімін, оқыту тілін, кампусты, аккредиттеуді және қабылдау талаптарын салыстырыңыз.",
+      "fr": ". Comparez le contenu des cours, la durée, la langue d’enseignement, le campus, l’accréditation et les critères d’admission au-delà de la réputation de l’université.",
+      "ja": "をご覧ください。大学の知名度だけで決めず、授業内容、修業期間、使用言語、キャンパスの場所、認定状況、入学条件を比較しましょう。",
+      "ko": "을 살펴보세요. 대학 이름만 보고 결정하기보다 교육과정, 기간, 수업 언어, 캠퍼스 위치, 인증 여부와 입학 요건을 비교하세요.",
+      "ms": ". Bandingkan kurikulum, tempoh, bahasa pengantar, lokasi kampus, akreditasi dan syarat kemasukan. Elakkan memilih berdasarkan nama universiti semata-mata."
     },
     "Ask each institution for the latest programme brochure and a written fee schedule. Tuition may be displayed per semester, per year or for the full programme; these figures are not interchangeable.": {
       "zh": "向各校索取最新课程介绍和收费标准。",
-      "ar": "اطلب من كل مؤسسة أحدث دليل للبرنامج والرسوم."
+      "ar": "اطلب من كل مؤسسة أحدث دليل للبرنامج والرسوم.",
+      "kk": "Әр оқу орнынан жаңа ақпараттық кітапша мен жазбаша төлем кестесін сұраңыз. Баға бір семестрге, бір жылға немесе бүкіл оқу мерзіміне көрсетілуі мүмкін.",
+      "fr": "Demandez la dernière brochure et une grille tarifaire écrite. Les tarifs peuvent couvrir un semestre, une année ou toute la formation. Vérifiez la période avant toute comparaison.",
+      "ja": "最新のパンフレットと学費明細を各校から取り寄せます。表示額が学期単位、年単位、全課程の総額のどれかを確認してください。",
+      "ko": "각 대학에 최신 안내서와 서면 비용 명세를 요청하세요. 등록금이 학기별인지, 연간인지, 전 과정 총액인지 확인해야 합니다.",
+      "ms": "Minta brosur terkini dan jadual yuran bertulis daripada setiap institusi. Pastikan sama ada yuran yang dipaparkan adalah untuk satu semester, setahun atau keseluruhan program."
     },
     "If you are comparing postgraduate business programmes, use our": {
       "zh": "若计划攻读商科研究生，可参考",
-      "ar": "لدراسة إدارة الأعمال بعد التخرج، راجع"
+      "ar": "لدراسة إدارة الأعمال بعد التخرج، راجع",
+      "kk": "Бизнес саласында оқуды жалғастыру үшін",
+      "fr": "Pour poursuivre vos études en gestion, utilisez notre",
+      "ja": "経営系の大学院を検討している方は、",
+      "ko": "경영대학원을 고려한다면",
+      "ms": "Untuk pengajian pascasiswazah dalam perniagaan, gunakan"
     },
     "MBA comparison by university in Malaysia": {
       "zh": "马来西亚各大学MBA课程比较",
-      "ar": "مقارنة برامج ماجستير إدارة الأعمال حسب الجامعة"
+      "ar": "مقارنة برامج ماجستير إدارة الأعمال حسب الجامعة",
+      "kk": "Малайзия университеттеріндегі MBA бағдарламаларын салыстырып,",
+      "fr": "comparatif des MBA par université en Malaisie",
+      "ja": "マレーシアの大学別MBA比較",
+      "ko": "말레이시아 대학별 MBA 비교",
+      "ms": "perbandingan MBA mengikut universiti di Malaysia"
     },
     "to shortlist formats and check prerequisites, and": {
       "zh": "，筛选授课模式和入学条件，或在申请前",
-      "ar": "لتحديد أسلوب الدراسة وشروط القبول، ويمكنك"
+      "ar": "لتحديد أسلوب الدراسة وشروط القبول، ويمكنك",
+      "kk": "оқу форматы мен талаптарын тексеріңіз. Сондай-ақ",
+      "fr": "pour sélectionner les formats et vérifier les prérequis, puis",
+      "ja": "で受講形式と出願条件を確認し、必要に応じて",
+      "ko": "에서 수업 방식과 선수 요건을 확인하고,",
+      "ms": "untuk memilih format dan menyemak prasyarat. Kemudian,"
     },
     "compare English language centres": {
       "zh": "比较英语培训中心",
-      "ar": "مقارنة مراكز الإنجليزية"
+      "ar": "مقارنة مراكز الإنجليزية",
+      "kk": "ағылшын тілі орталықтарын салыстырыңыз,",
+      "fr": "comparez les centres d’anglais",
+      "ja": "英語学校を比較",
+      "ko": "영어 교육기관 비교",
+      "ms": "bandingkan pusat bahasa Inggeris"
     },
     "if you need preparation before applying.": {
       "zh": "，安排语言学习。",
-      "ar": "إذا احتجت إلى إعداد لغوي قبل التقديم."
+      "ar": "إذا احتجت إلى إعداد لغوي قبل التقديم.",
+      "kk": "егер өтініш берер алдында дайындық қажет болса.",
+      "fr": "si vous avez besoin d’une préparation.",
+      "ja": "して出願に備えましょう。",
+      "ko": "를 통해 지원 전 필요한 준비 과정을 알아보세요.",
+      "ms": "jika anda memerlukan persediaan sebelum memohon."
     },
     "2. Check eligibility before applying": {
       "zh": "2. 申请前确认资格",
-      "ar": "2. تحقق من أهليتك قبل التقديم"
+      "ar": "2. تحقق من أهليتك قبل التقديم",
+      "kk": "2. Талаптарға сай екеніңізді тексеріңіз",
+      "fr": "2. Vérifiez les conditions d’admission",
+      "ja": "2. 出願資格を確認する",
+      "ko": "2. 지원 자격 확인하기",
+      "ms": "2. Semak kelayakan sebelum memohon"
     },
     "Universities may ask for academic certificates, transcripts, evidence of English proficiency and programme-specific documents. Some courses have interviews, portfolios or prerequisite subjects. A conditional offer is not the same as final admission.": {
       "zh": "学校可能要求学历证书、成绩单、护照、英语证明及专业所需的其他材料。",
-      "ar": "قد تطلب الجامعات شهاداتك وكشوف الدرجات وجواز السفر وإثبات اللغة ووثائق خاصة بالتخصص."
+      "ar": "قد تطلب الجامعات شهاداتك وكشوف الدرجات وجواز السفر وإثبات اللغة ووثائق خاصة بالتخصص.",
+      "kk": "Университет білім туралы құжат, бағалар тізімін, ағылшын деңгейін растайтын анықтама және қосымша құжаттар сұрауы мүмкін. Кейде сұхбат, портфолио немесе белгілі пәндерді алдын ала оқу қажет. Шартты ұсыныс түпкілікті қабылдауды білдірмейді.",
+      "fr": "Diplômes, relevés de notes, justificatifs du niveau d’anglais et pièces spécifiques peuvent être exigés. Certaines formations prévoient un entretien, un portfolio ou des matières obligatoires. Une offre conditionnelle reste à confirmer.",
+      "ja": "卒業証明書、成績証明書、英語力の証明や専攻別の書類を求められます。面接、作品集、特定科目の履修が必要な場合もあります。条件付き合格の段階では入学は確定していません。",
+      "ko": "졸업증명서, 성적증명서, 영어 성적과 전공별 서류가 필요할 수 있습니다. 면접, 포트폴리오나 선수 과목을 요구하는 경우도 있습니다. 조건부 합격은 입학이 확정된 단계가 아닙니다.",
+      "ms": "Universiti mungkin meminta sijil akademik, transkrip, bukti penguasaan bahasa Inggeris dan dokumen khusus program. Sesetengah kursus memerlukan temu duga, portfolio atau mata pelajaran prasyarat. Tawaran bersyarat belum menjamin kemasukan."
     },
     "Prepare clear copies of your passport's biodata page and academic records.": {
       "zh": "准备护照资料页和学历文件的清晰扫描件。",
-      "ar": "جهّز نسخاً واضحة من صفحة بيانات جواز السفر والوثائق الأكاديمية."
+      "ar": "جهّز نسخاً واضحة من صفحة بيانات جواز السفر والوثائق الأكاديمية.",
+      "kk": "Паспорттың жеке деректер беті мен оқу құжаттарының анық көшірмелерін дайындаңыз.",
+      "fr": "Préparez des copies lisibles de la page d’identité de votre passeport et de vos justificatifs scolaires.",
+      "ja": "パスポートの顔写真ページと学歴証明書の鮮明なコピーを用意します。",
+      "ko": "여권 인적 사항 면과 학력 서류를 선명하게 복사하세요.",
+      "ms": "Sediakan salinan jelas halaman biodata pasport dan rekod akademik."
     },
     "Keep course names, university names and intake dates consistent across your application.": {
       "zh": "确保课程名称、学校及入学日期一致。",
-      "ar": "طابق أسماء البرامج والجامعات ومواعيد الالتحاق في طلبك."
+      "ar": "طابق أسماء البرامج والجامعات ومواعيد الالتحاق في طلبك.",
+      "kk": "Барлық құжатта бағдарлама мен университет атауларын және оқу басталатын күнді бірдей көрсетіңіз.",
+      "fr": "Vérifiez la cohérence des intitulés, des noms d’universités et des dates de rentrée.",
+      "ja": "書類間で課程名、大学名、入学時期を統一します。",
+      "ko": "과정명, 대학명, 입학 시기를 모든 서류에 일관되게 기재하세요.",
+      "ms": "Pastikan nama kursus, nama universiti dan tarikh pengambilan konsisten dalam permohonan."
     },
     "Check whether your certificates need translations or verification.": {
       "zh": "确认是否需要翻译或认证证书。",
-      "ar": "تحقق من متطلبات ترجمة الشهادات وتصديقها."
+      "ar": "تحقق من متطلبات ترجمة الشهادات وتصديقها.",
+      "kk": "Құжаттарды аудару немесе куәландыру қажет пе екенін анықтаңыз.",
+      "fr": "Demandez si vos diplômes doivent être traduits ou authentifiés.",
+      "ja": "証明書の翻訳や認証の要否を確認します。",
+      "ko": "증명서 번역이나 인증이 필요한지 알아보세요.",
+      "ms": "Semak sama ada sijil perlu diterjemahkan atau disahkan."
     },
     "Confirm any English-language test or exemption directly with the university.": {
       "zh": "查明英语考试或豁免证明要求。",
-      "ar": "تأكد من اختبار اللغة أو وثائق الإعفاء المطلوبة."
+      "ar": "تأكد من اختبار اللغة أو وثائق الإعفاء المطلوبة.",
+      "kk": "Ағылшын емтиханы мен одан босату шарттарын университеттен сұраңыз.",
+      "fr": "Confirmez directement les tests d’anglais requis et les dispenses possibles.",
+      "ja": "英語試験と免除条件は大学に直接確認します。",
+      "ko": "영어 시험이나 면제 조건은 대학에 직접 확인하세요.",
+      "ms": "Sahkan ujian bahasa Inggeris atau pengecualian dengan universiti."
     },
     "3. Compare your complete budget": {
       "zh": "3. 计算完整预算",
-      "ar": "3. احسب الميزانية كاملة"
+      "ar": "3. احسب الميزانية كاملة",
+      "kk": "3. Барлық шығынды есептеңіз",
+      "fr": "3. Calculez le budget total",
+      "ja": "3. 総予算を比較する",
+      "ko": "3. 전체 예산 비교하기",
+      "ms": "3. Bandingkan jumlah perbelanjaan"
     },
     "More": {
       "zh": "了解详情",
-      "ar": "المزيد"
+      "ar": "المزيد",
+      "kk": "Толығырақ",
+      "fr": "En savoir plus",
+      "ja": "詳細",
+      "ko": "자세히 보기",
+      "ms": "Selanjutnya"
     },
     "Include tuition, registration and administrative fees, applicable taxes, accommodation, transport, meals, health insurance and visa-related fees. Also make room for a deposit and unexpected expenses. Ask what must be paid before the visa application, after approval and at enrolment.": {
       "zh": "计入学费、注册费、行政费、签证、保险、住宿、交通及日常开支。",
-      "ar": "احسب الرسوم الدراسية والتسجيل والإدارة والتأشيرة والتأمين والسكن والمواصلات والمعيشة."
+      "ar": "احسب الرسوم الدراسية والتسجيل والإدارة والتأشيرة والتأمين والسكن والمواصلات والمعيشة.",
+      "kk": "Оқу ақысын, тіркеу мен әкімшілік алымдарды, салықты, тұратын жерді, жолды, тамақты, сақтандыру мен виза шығындарын ескеріңіз. Кепілақы мен күтпеген шығынға қаражат қалдырыңыз. Визаға дейін, мақұлданған соң және тіркелу кезінде қандай төлем қажет екенін сұраңыз.",
+      "fr": "Comptez les frais de scolarité, d’inscription et de dossier, les taxes, le logement, les transports, les repas, l’assurance santé et le visa. Prévoyez une caution et les imprévus. Renseignez-vous sur les sommes dues avant la demande de visa, après son approbation et à l’inscription.",
+      "ja": "学費、登録料、事務手数料、税金、住居費、交通費、食費、医療保険、ビザ関連費用を含めます。保証金や急な出費にも備え、ビザ申請前、承認後、入学手続き時の支払額を確認しましょう。",
+      "ko": "등록금, 등록 및 행정 수수료, 세금, 주거비, 교통비, 식비, 건강보험료와 비자 비용을 포함하세요. 보증금과 비상금도 준비하고 비자 신청 전, 승인 후, 입학 등록 시 납부할 금액을 확인하세요.",
+      "ms": "Ambil kira yuran pengajian, pendaftaran dan pentadbiran, cukai, penginapan, pengangkutan, makanan, insurans kesihatan dan kos visa. Sediakan deposit dan dana kecemasan. Semak bayaran sebelum memohon visa, selepas kelulusan dan semasa pendaftaran."
     },
     "If you are offered a scholarship, request its written terms. The percentage, duration, eligible fees and renewal conditions can make a major difference.": {
       "zh": "如获奖学金，请索取书面条款并确认续领要求。",
-      "ar": "إذا حصلت على منحة فاطلب شروطها وتجديدها كتابةً."
+      "ar": "إذا حصلت على منحة فاطلب شروطها وتجديدها كتابةً.",
+      "kk": "Стипендия шарттарын жазбаша алыңыз. Үлесін, мерзімін, қандай төлемдерді өтейтінін және ұзарту талаптарын тексеріңіз.",
+      "fr": "Demandez les conditions écrites de toute bourse proposée. Vérifiez le taux, la durée, les frais couverts et les critères de renouvellement.",
+      "ja": "奨学金の条件は書面でもらい、支給割合、期間、対象費目、更新条件を確認します。",
+      "ko": "장학금 제안을 받으면 조건을 서면으로 요청하세요. 지원 비율, 기간, 적용 항목과 갱신 조건을 확인하세요.",
+      "ms": "Minta syarat biasiswa secara bertulis. Semak peratusan, tempoh, yuran yang ditanggung dan syarat pembaharuan."
     },
     "4. Submit the application and review the offer": {
       "zh": "4. 提交申请并核对录取条件",
-      "ar": "4. قدّم الطلب وراجع العرض"
+      "ar": "4. قدّم الطلب وراجع العرض",
+      "kk": "4. Өтініш беріп, ұсынысты тексеріңіз",
+      "fr": "4. Envoyez votre dossier et étudiez l’offre",
+      "ja": "4. 出願し、合格通知を確認する",
+      "ko": "4. 지원서 제출 및 합격 조건 검토하기",
+      "ms": "4. Hantar permohonan dan semak tawaran"
     },
     "When your documents are ready, apply to the institution and wait for its admission decision. Before accepting an offer, check the exact programme, campus, intake, tuition structure, refund policy and any conditions that remain to be satisfied.": {
       "zh": "材料齐全后向学校提交申请。接受录取前确认课程、入学时间、费用、截止日期和退款政策。",
-      "ar": "أرسل الوثائق للجامعة ثم تحقق من البرنامج والموعد والرسوم والمواعيد النهائية وسياسة الاسترداد قبل قبول العرض."
+      "ar": "أرسل الوثائق للجامعة ثم تحقق من البرنامج والموعد والرسوم والمواعيد النهائية وسياسة الاسترداد قبل قبول العرض.",
+      "kk": "Құжаттарды тапсырып, шешімді күтіңіз. Келіспес бұрын бағдарлама, кампус, қабылдау кезеңі, төлем тәртібі, ақшаны қайтару ережесі мен қалған талаптарды тексеріңіз.",
+      "fr": "Déposez votre dossier complet et attendez la décision. Avant d’accepter, vérifiez la formation, le campus, la rentrée, les modalités de paiement et de remboursement et les conditions restantes.",
+      "ja": "書類を提出し、大学の審査結果を待ちます。承諾前に課程、キャンパス、入学時期、学費体系、返金規定、未達成の条件を確認してください。",
+      "ko": "서류를 제출하고 대학의 결정을 기다리세요. 수락 전에 과정, 캠퍼스, 입학 시기, 등록금 체계, 환불 규정과 남은 조건을 확인하세요.",
+      "ms": "Hantar dokumen lengkap dan tunggu keputusan institusi. Sebelum menerima tawaran, semak program, kampus, sesi pengambilan, struktur yuran, dasar bayaran balik dan syarat yang masih perlu dipenuhi."
     },
     "5. Understand the student pass process": {
       "zh": "5. 了解学生准证办理流程",
-      "ar": "5. تعرّف على إجراءات تصريح الطالب"
+      "ar": "5. تعرّف على إجراءات تصريح الطالب",
+      "kk": "5. Студенттік рұқсат алу тәртібін біліңіз",
+      "fr": "5. Comprenez la procédure du Student Pass",
+      "ja": "5. 学生パスの手続きを理解する",
+      "ko": "5. 학생 체류 허가 절차 이해하기",
+      "ms": "5. Fahami proses pas pelajar"
     },
     "International students generally need to follow the applicable student pass process. Education Malaysia Global Services (EMGS) explains the stages from offer letter to application, assessment, eVAL approval and post-arrival requirements. Requirements vary by nationality and institution, so avoid making travel arrangements based on assumptions.": {
       "zh": "国际学生通常需按学校及EMGS的要求办理学生准证。签证由有关部门审批。",
-      "ar": "يتبع الطلاب الدوليون عادة تعليمات الجامعة وهيئة EMGS للحصول على تصريح الطالب. القرار للسلطات المختصة."
+      "ar": "يتبع الطلاب الدوليون عادة تعليمات الجامعة وهيئة EMGS للحصول على تصريح الطالب. القرار للسلطات المختصة.",
+      "kk": "Шетелдік студенттерге әдетте Student Pass қажет. Education Malaysia Global Services (EMGS) шақыру хатынан бастап өтініш беру, тексеру, eVAL мақұлдауы және келгеннен кейінгі қадамдарды түсіндіреді. Талаптар азаматтық пен оқу орнына байланысты. Сапар алдында бәрін нақтылаңыз.",
+      "fr": "Les étudiants internationaux ont généralement besoin d’un titre de séjour étudiant. Education Malaysia Global Services (EMGS) détaille les étapes, de la lettre d’admission au dépôt du dossier, à son examen, à l’approbation eVAL et aux formalités à l’arrivée. Vérifiez les règles liées à votre nationalité et à votre établissement avant de voyager.",
+      "ja": "留学生は通常、学生パスが必要です。Education Malaysia Global Services（EMGS）は合格通知から申請、審査、eVAL承認、到着後の手続きまでを案内しています。国籍や大学によって条件が異なるため、確認してから渡航を手配しましょう。",
+      "ko": "유학생에게는 일반적으로 학생 체류 허가가 필요합니다. Education Malaysia Global Services(EMGS)는 합격 통지부터 신청, 심사, eVAL 승인 및 입국 후 절차를 안내합니다. 국적과 대학에 따라 요건이 다르므로 확인 후 여행을 준비하세요.",
+      "ms": "Pelajar antarabangsa lazimnya perlu memohon pas pelajar. Education Malaysia Global Services (EMGS) menerangkan proses daripada surat tawaran hingga permohonan, penilaian, kelulusan eVAL dan prosedur selepas ketibaan. Syarat berbeza mengikut kewarganegaraan dan institusi. Buat pengesahan sebelum mengatur perjalanan."
     },
     "Read our": {
       "zh": "预订机票前请查看",
-      "ar": "اقرأ"
+      "ar": "اقرأ",
+      "kk": "Алдымен",
+      "fr": "Lisez notre",
+      "ja": "航空券を予約する前に、",
+      "ko": "항공편 예약 전에",
+      "ms": "Baca"
     },
     "Malaysia student visa and EMGS guide": {
       "zh": "马来西亚学生签证与EMGS指南",
-      "ar": "دليل تأشيرة الطالب الماليزية وإجراءات EMGS"
+      "ar": "دليل تأشيرة الطالب الماليزية وإجراءات EMGS",
+      "kk": "Малайзияның студенттік визасы мен EMGS туралы нұсқаулықты",
+      "fr": "guide du visa étudiant en Malaisie et d’EMGS",
+      "ja": "マレーシアの学生ビザとEMGSのガイド",
+      "ko": "말레이시아 학생 비자 및 EMGS 안내",
+      "ms": "panduan visa pelajar Malaysia dan EMGS"
     },
     "before planning flights.": {
       "zh": "。",
-      "ar": "قبل حجز الرحلات."
+      "ar": "قبل حجز الرحلات.",
+      "kk": "оқып, содан кейін әуе сапарын жоспарлаңыз.",
+      "fr": "avant de réserver vos vols.",
+      "ja": "をお読みください。",
+      "ko": "를 읽어보세요.",
+      "ms": "sebelum merancang penerbangan."
     },
     "6. Prepare to arrive and settle in": {
       "zh": "6. 准备抵达与安顿",
-      "ar": "6. استعد للوصول والاستقرار"
+      "ar": "6. استعد للوصول والاستقرار",
+      "kk": "6. Көшуге дайындалыңыз",
+      "fr": "6. Préparez votre installation",
+      "ja": "6. 渡航と新生活に備える",
+      "ko": "6. 입국과 정착 준비하기",
+      "ms": "6. Bersedia untuk tiba dan menetap"
     },
     "After receiving the required approvals, confirm the relevant entry-visa rules and arrival instructions. Arrange accommodation, organise your documents and contact the university about orientation, medical screening and registration. Keep digital and printed copies of important approvals.": {
       "zh": "取得必要批准后确认住宿、接机、报到和体检安排。",
-      "ar": "بعد الموافقات المطلوبة، أكد ترتيبات السكن والاستقبال والتسجيل والفحص الطبي."
+      "ar": "بعد الموافقات المطلوبة، أكد ترتيبات السكن والاستقبال والتسجيل والفحص الطبي.",
+      "kk": "Рұқсат алған соң кіру визасы мен келу тәртібін тексеріңіз. Тұратын жер тауып, құжаттарды жинаңыз. Таныстыру аптасы, медициналық тексеру және тіркелу туралы университетке хабарласыңыз. Рұқсаттардың қағаз және электрондық көшірмелерін сақтаңыз.",
+      "fr": "Après les autorisations nécessaires, vérifiez les règles de visa d’entrée et les consignes d’arrivée. Organisez votre logement et vos documents. Contactez l’université pour l’accueil, la visite médicale et l’inscription. Gardez les autorisations sur papier et en version numérique.",
+      "ja": "必要な承認を得たら入国ビザの規定と到着時の案内を確認します。住居と書類を準備し、説明会、健康診断、履修登録について大学に問い合わせましょう。重要な許可書は紙とデータで保管します。",
+      "ko": "필요한 승인을 받으면 입국 비자 규정과 도착 안내를 확인하세요. 숙소를 마련하고 서류를 정리한 다음 오리엔테이션, 건강검진, 등록에 대해 대학에 문의하세요. 중요 승인서는 파일과 인쇄본으로 보관하세요.",
+      "ms": "Selepas mendapat kelulusan, semak peraturan visa masuk dan arahan ketibaan. Atur penginapan, susun dokumen dan hubungi universiti tentang orientasi, pemeriksaan kesihatan dan pendaftaran. Simpan salinan digital dan bercetak bagi kelulusan penting."
     },
     "How NextGenz Centre can help": {
       "zh": "NextGenz Centre 如何协助你",
-      "ar": "كيف يساعدك مركز NextGenz؟"
+      "ar": "كيف يساعدك مركز NextGenz؟",
+      "kk": "NextGenz Centre қалай көмектеседі?",
+      "fr": "L’accompagnement de NextGenz Centre",
+      "ja": "NextGenz Centreのサポート",
+      "ko": "NextGenz Centre의 지원",
+      "ms": "Bantuan NextGenz Centre"
     },
     "Our advisory team helps you shortlist suitable Malaysian study options, organise application documents and understand admissions steps. Our core university-placement advisory is free to students; university, immigration and third-party charges may still apply.": {
       "zh": "我们协助筛选大学、核对要求和准备申请。",
-      "ar": "نساعدك في اختيار الجامعات والتحقق من الشروط وتجهيز الطلب."
+      "ar": "نساعدك في اختيار الجامعات والتحقق من الشروط وتجهيز الطلب.",
+      "kk": "Кеңесшілеріміз бағдарлама таңдап, құжат жинауға көмектеседі және қабылдау тәртібін түсіндіреді. Негізгі кеңес тегін. Университет, көші-қон қызметі және басқа ұйымдар ақы алуы мүмкін.",
+      "fr": "Nous vous aidons à choisir vos formations, à préparer votre dossier et à comprendre l’admission. Nos conseils de base sont gratuits. Des frais universitaires, administratifs ou de prestataires peuvent s’appliquer.",
+      "ja": "課程選び、出願書類の準備、入学手続きをサポートします。大学進学の基本相談は無料です。大学、入国管理当局、外部業者の料金は別途かかる場合があります。",
+      "ko": "과정을 추리고 지원 서류를 준비하도록 돕고 입학 절차를 안내합니다. 대학 진학 기본 상담은 무료입니다. 대학, 출입국 당국이나 외부 기관의 비용은 발생할 수 있습니다.",
+      "ms": "Kami membantu anda memilih program, menyusun dokumen dan memahami proses kemasukan. Khidmat nasihat asas penempatan universiti adalah percuma. Universiti, imigresen dan pihak ketiga mungkin mengenakan bayaran."
     },
     "Work with an education consultant in Malaysia": {
       "zh": "联系马来西亚留学顾问",
-      "ar": "تواصل مع مستشار تعليم في ماليزيا"
+      "ar": "تواصل مع مستشار تعليم في ماليزيا",
+      "kk": "Малайзиядағы білім беру кеңесшісіне жүгініңіз",
+      "fr": "Consultez un conseiller en orientation en Malaisie",
+      "ja": "マレーシアの留学アドバイザーに相談",
+      "ko": "말레이시아 유학 전문가와 상담하기",
+      "ms": "Dapatkan bantuan perunding pendidikan di Malaysia"
     },
     "request free guidance": {
       "zh": "申请免费咨询",
-      "ar": "اطلب إرشاداً مجانياً"
+      "ar": "اطلب إرشاداً مجانياً",
+      "kk": "тегін кеңес сұраңыз",
+      "fr": "demandez un accompagnement gratuit",
+      "ja": "無料相談を申し込む",
+      "ko": "무료 상담 신청하기",
+      "ms": "minta nasihat percuma"
     },
     "and tell us your preferred programme and qualifications.": {
       "zh": "，说明目标课程和学历。",
-      "ar": "واذكر البرنامج المفضل ومؤهلاتك."
+      "ar": "واذكر البرنامج المفضل ومؤهلاتك.",
+      "kk": "және қалаған бағдарламаңыз бен біліміңіз туралы айтыңыз.",
+      "fr": "et indiquez la formation souhaitée et vos diplômes.",
+      "ja": "から希望の課程と学歴をお知らせください。",
+      "ko": "를 통해 희망 과정과 학력을 알려주세요.",
+      "ms": "dan beritahu kami program pilihan serta kelayakan anda."
     },
     "Important:": {
       "zh": "请注意",
-      "ar": "تنبيه"
+      "ar": "تنبيه",
+      "kk": "Маңызды!",
+      "fr": "Important",
+      "ja": "ご注意",
+      "ko": "유의 사항",
+      "ms": "Penting"
     },
     "Requirements, fees and policies can change. Confirm the latest details with the institution and relevant authorities.": {
       "zh": "要求、费用和政策可能变化，请向院校及官方机构确认。",
-      "ar": "قد تتغير الشروط والرسوم والسياسات. تحقق منها لدى المؤسسات والجهات الرسمية."
+      "ar": "قد تتغير الشروط والرسوم والسياسات. تحقق منها لدى المؤسسات والجهات الرسمية.",
+      "kk": "Талаптар, төлемдер мен ережелер өзгеруі мүмкін. Соңғы мәліметті оқу орны мен тиісті органдардан алыңыз.",
+      "fr": "Les critères, tarifs et règles peuvent évoluer. Vérifiez-les auprès de l’établissement et des autorités compétentes.",
+      "ja": "条件、費用、規定は変更されることがあります。最新情報は大学と関係当局にご確認ください。",
+      "ko": "요건, 비용과 규정은 바뀔 수 있습니다. 대학과 관계 당국에 최신 정보를 확인하세요.",
+      "ms": "Syarat, yuran dan dasar boleh berubah. Sahkan maklumat terkini dengan institusi dan pihak berkuasa."
     },
     "Official reference ↗": {
       "zh": "官方参考资料 ↗",
-      "ar": "مرجع رسمي ↗"
+      "ar": "مرجع رسمي ↗",
+      "kk": "Ресми дереккөз ↗",
+      "fr": "Source officielle ↗",
+      "ja": "公式情報 ↗",
+      "ko": "공식 자료 ↗",
+      "ms": "Rujukan rasmi ↗"
     },
     "← Explore more study guides": {
       "zh": "← 查看更多留学指南",
-      "ar": "المزيد من أدلة الدراسة ←"
+      "ar": "المزيد من أدلة الدراسة ←",
+      "kk": "← Басқа нұсқаулықтар",
+      "fr": "← Voir les autres guides",
+      "ja": "← 他の留学ガイドを見る",
+      "ko": "← 다른 유학 안내 보기",
+      "ms": "← Terokai panduan lain"
     },
     "Your student journey": {
       "zh": "你的留学之路",
-      "ar": "رحلتك الدراسية"
+      "ar": "رحلتك الدراسية",
+      "kk": "Студенттік жолыңыз",
+      "fr": "Votre parcours étudiant",
+      "ja": "留学への道のり",
+      "ko": "나의 유학 여정",
+      "ms": "Perjalanan pengajian anda"
     },
     "NextGenz Centre · University admission guidance": {
       "zh": "NextGenz Centre · 大学申请指导",
-      "ar": "NextGenz Centre · إرشاد للقبول الجامعي"
+      "ar": "NextGenz Centre · إرشاد للقبول الجامعي",
+      "kk": "NextGenz Centre · Университетке түсу бойынша кеңес",
+      "fr": "NextGenz Centre · Conseils pour l’admission à l’université",
+      "ja": "NextGenz Centre · 大学進学相談",
+      "ko": "NextGenz Centre · 대학 입학 상담",
+      "ms": "NextGenz Centre · Panduan kemasukan universiti"
     },
     "Choosing your next step?": {
       "zh": "下一步如何选择？",
-      "ar": "ما خطوتك التالية؟"
+      "ar": "ما خطوتك التالية؟",
+      "kk": "Келесі қадамды ойластырып жүрсіз бе?",
+      "fr": "Quelle sera votre prochaine étape ?",
+      "ja": "次の一歩をお考えですか？",
+      "ko": "다음 단계를 고민하고 계신가요?",
+      "ms": "Sedang mempertimbangkan langkah seterusnya?"
     },
     "Tell us your qualification, preferred programme and intended intake. Our team can explain your options.": {
       "zh": "告诉我们你的学历、目标课程和入学时间。",
-      "ar": "أخبرنا بمؤهلك والبرنامج وموعد الالتحاق المفضل."
+      "ar": "أخبرنا بمؤهلك والبرنامج وموعد الالتحاق المفضل.",
+      "kk": "Біліміңізді, қалаған бағдарламаңызды және оқу бастайтын кезеңді көрсетіңіз. Мүмкіндіктеріңізді түсіндіреміз.",
+      "fr": "Indiquez vos diplômes, la formation et la rentrée souhaitées. Nous vous expliquerons vos possibilités.",
+      "ja": "学歴、希望課程、入学時期を教えてください。選択肢をご案内します。",
+      "ko": "학력과 희망 과정, 입학 시기를 알려주시면 선택지를 안내해 드립니다.",
+      "ms": "Beritahu kami kelayakan, program pilihan dan sesi pengambilan yang anda sasarkan. Kami boleh menerangkan pilihan anda."
     },
     "Free guidance ↗": {
       "zh": "免费咨询 ↗",
-      "ar": "إرشاد مجاني ↗"
+      "ar": "إرشاد مجاني ↗",
+      "kk": "Тегін кеңес ↗",
+      "fr": "Conseils gratuits ↗",
+      "ja": "無料相談 ↗",
+      "ko": "무료 상담 ↗",
+      "ms": "Nasihat percuma ↗"
     },
     "Core university placement advisory is free. Other charges may apply.": {
       "zh": "基本升学咨询免费。院校及其他机构可能另外收费。",
-      "ar": "الإرشاد الجامعي الأساسي مجاني وقد تفرض الجامعات والجهات الأخرى رسوماً."
+      "ar": "الإرشاد الجامعي الأساسي مجاني وقد تفرض الجامعات والجهات الأخرى رسوماً.",
+      "kk": "Негізгі кеңес тегін. Өзге төлемдер болуы мүмкін.",
+      "fr": "Les conseils de base sont gratuits. D’autres frais peuvent s’appliquer.",
+      "ja": "基本相談は無料です。別途費用がかかる場合があります。",
+      "ko": "기본 상담은 무료이며 별도 비용이 발생할 수 있습니다.",
+      "ms": "Khidmat nasihat asas adalah percuma. Caj lain mungkin dikenakan."
     },
     "From first visit to first class": {
       "zh": "从初访校园到第一堂课",
-      "ar": "من زيارة الحرم إلى أول محاضرة"
+      "ar": "من زيارة الحرم إلى أول محاضرة",
+      "kk": "Алғашқы сапардан алғашқы сабаққа дейін",
+      "fr": "De la première visite au premier cours",
+      "ja": "初めての訪問から最初の授業まで",
+      "ko": "첫 방문부터 첫 수업까지",
+      "ms": "Daripada lawatan pertama hingga kelas pertama"
     },
     "Students on a Malaysian campus walkway": {
       "zh": "学生漫步马来西亚校园",
-      "ar": "طلاب في ممر جامعي بماليزيا"
+      "ar": "طلاب في ممر جامعي بماليزيا",
+      "kk": "Малайзия университетінің кампусындағы студенттер",
+      "fr": "Étudiants sur une allée d’un campus malaisien",
+      "ja": "マレーシアの大学構内を歩く学生",
+      "ko": "말레이시아 대학 캠퍼스를 걷는 학생들",
+      "ms": "Pelajar di laluan kampus universiti di Malaysia"
     },
     "Browse Malaysian universities →": {
       "zh": "浏览马来西亚大学 →",
-      "ar": "تصفح الجامعات الماليزية ←"
+      "ar": "تصفح الجامعات الماليزية ←",
+      "kk": "Малайзия университеттерін қарау →",
+      "fr": "Découvrir les universités malaisiennes →",
+      "ja": "マレーシアの大学を見る →",
+      "ko": "말레이시아 대학 살펴보기 →",
+      "ms": "Lihat universiti di Malaysia →"
     },
     "Spoken English in a small group": {
       "zh": "小组英语口语课",
-      "ar": "محادثة بالإنجليزية ضمن مجموعة صغيرة"
+      "ar": "محادثة بالإنجليزية ضمن مجموعة صغيرة",
+      "kk": "Шағын топтағы ағылшынша әңгіме",
+      "fr": "Conversation anglaise en petit groupe",
+      "ja": "少人数での英会話",
+      "ko": "소그룹 영어 회화",
+      "ms": "Perbualan bahasa Inggeris dalam kumpulan kecil"
     },
     "Explore English courses →": {
       "zh": "探索英语课程 →",
-      "ar": "استكشف دورات الإنجليزية ←"
+      "ar": "استكشف دورات الإنجليزية ←",
+      "kk": "Ағылшын курстарын қарау →",
+      "fr": "Voir les cours d’anglais →",
+      "ja": "英語コースを見る →",
+      "ko": "영어 과정 보기 →",
+      "ms": "Terokai kursus bahasa Inggeris →"
     },
     "A hands-on robotics teaching lab": {
       "zh": "机器人实验课",
-      "ar": "مختبر عملي للروبوتات"
+      "ar": "مختبر عملي للروبوتات",
+      "kk": "Робототехника зертханасындағы тәжірибе",
+      "fr": "Travaux pratiques en laboratoire de robotique",
+      "ja": "ロボット工学の実習室",
+      "ko": "로봇공학 실습실",
+      "ms": "Makmal amali robotik"
     },
     "Explore Intelligent Robotics at MMU →": {
       "zh": "了解多媒体大学的智能机器人课程 →",
-      "ar": "استكشف الروبوتات الذكية في جامعة MMU ←"
+      "ar": "استكشف الروبوتات الذكية في جامعة MMU ←",
+      "kk": "MMU университетіндегі интеллектуалды робототехника →",
+      "fr": "Découvrir la robotique intelligente à MMU →",
+      "ja": "MMUの知能ロボット工学を見る →",
+      "ko": "MMU 지능형 로봇공학 과정 보기 →",
+      "ms": "Terokai Robotik Pintar di MMU →"
     }
   }
 }

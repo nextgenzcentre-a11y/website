@@ -19,6 +19,7 @@ npm run --prefix scripts/public-build build
 node scripts/public-build/guide-clean-urls.cjs
 node scripts/public-build/multilingual-guides.cjs
 node scripts/public-build/winter-camp-regional.cjs
+node scripts/public-build/guide-editions.cjs
 node scripts/public-build/winter-camp.test.cjs
 node scripts/public-build/multilingual-guides.test.cjs
 node scripts/public-build/opt-in-analytics.test.cjs
