@@ -117,7 +117,7 @@ function localDestination(href, lang) {
     return '/'+lang+'/'+suffix;
   }
   if (pathname==='/services/free-university-placement-malaysia.html') return '/'+lang+'/free-university-placement-malaysia.html'+suffix;
-  if ((lang==='ja' || lang==='ko') &&
+  if ((lang!=='en' && editions[lang]) &&
       /^\/guides\/(?:winter-camp-malaysia|summer-winter-camps-malaysia)(?:\.html|\/)?$/.test(pathname)) {
     return '/guides/'+lang+'/winter-camp-malaysia/'+suffix;
   }

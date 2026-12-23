@@ -1,6 +1,7 @@
 // The public React landing document is the single layout source. Local editions
 // retain their translated indexable fallback, canonical, hreflang and schema.
 const {load}=require('cheerio');
+const {cleanPath}=require('./winter-camp-locales.cjs');
 const {browserLabels}=require('./site-locales.cjs');
 const {editions}=require('./edition-config.cjs');
 const tagNames=Object.fromEntries(Object.entries(editions).filter(([code])=>code!=='en').map(([code,entry])=>[code,entry.tag]));
@@ -30,9 +31,9 @@ function sharedHome(landingDocument, localFallback, lang, availablePaths) {
     }
   });
   const localizedRoutes=Array.from(availablePaths).filter(p=>p.startsWith('/programmes/'+lang+'/'));
-  const payload={version:1,lang,labels:browserLabels(lang), routes:localizedRoutes};
+  const payload={version:1,lang,campPath:cleanPath(lang),labels:browserLabels(lang), routes:localizedRoutes};
   $('head').append('<script type="application/json" id="ng-shared-home-dictionary">'+textBlock(payload)+'</script>');
-  $('head').append('<link rel="stylesheet" href="/assets/shared-home-locales.css?v=4"><script src="/assets/shared-home-locales.js?v=2" defer></script>');
+  $('head').append('<link rel="stylesheet" href="/assets/shared-home-locales.css?v=4"><script src="/assets/shared-home-locales.js?v=3" defer></script>');
   const output=$.html();
   if(!output.includes('data-ng-public-home') || !output.includes('/programmes/site-assets/public-app.js') ||
      /<script[^>]+src=["'][^"']*firebase-(?:app|auth|database)-compat\.js/i.test(output) ||

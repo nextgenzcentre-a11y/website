@@ -9,6 +9,15 @@ const root = path.resolve(__dirname,'../..');
 const route = lang => lang==='en-LK' ? '/guides/winter-camp-malaysia-from-sri-lanka.html' : cleanPath(lang)+'index.html';
 const read = lang => load(fs.readFileSync(path.join(root,route(lang)),'utf8'));
 const en = read('en');
+const {editions}=require('./edition-config.cjs');
+assert.deepEqual([...campLocales].sort(),Object.keys(editions).sort(),'Every homepage must have a camp edition');
+for(const lang of Object.keys(editions)){
+  const home=load(fs.readFileSync(path.join(root,lang==='en'?'':lang,'index.html'),'utf8'));
+  const menus=home('header a[href*="winter-camp-malaysia/"]');
+  assert(menus.length>=2,lang+' desktop and mobile camp links');
+  menus.add(home('.ng-home-winter-entry')).each((_,a)=>assert.equal(home(a).attr('href'),cleanPath(lang),lang+' homepage link'));
+  if(lang!=='en')assert.equal(JSON.parse(home('#ng-shared-home-dictionary').text()).campPath,cleanPath(lang));
+}
 const list = ($,selector,attr) => $(selector).toArray().map(el=>attr ? $(el).attr(attr) : $(el).text().trim());
 const required = {
   '.wc-hero picture':1,'.wc-jump a':3,'.wc-booking-card':3,'.wc-booking-card dd':12,

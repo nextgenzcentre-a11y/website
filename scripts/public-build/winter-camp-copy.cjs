@@ -20,5 +20,19 @@ module.exports = {
     "name": "Stage d’anglais d’hiver en Malaisie",
     "email": "Poser une question par e-mail",
     "message": "Bonjour NextGenz, je souhaite un devis pour le stage d’anglais à Kuala Lumpur. Âge : __ / Niveau : __ / Dates et durée : __ / Parent accompagnant : __"
+  },
+  "kk": {
+    "title": "Малайзиядағы қысқы ағылшын тілі лагері 2026–2027 | NextGenz",
+    "description": "Куала-Лумпурдағы балаларға арналған үш қысқы бағдарламаның кестесін, жас топтарын, 1–4 апталық бағасын және іс-шараларын салыстырыңыз.",
+    "name": "Малайзиядағы қысқы ағылшын тілі лагері",
+    "email": "Электрондық пошта арқылы сұрау",
+    "message": "Сәлеметсіз бе! Куала-Лумпурдағы қысқы лагерьдің бағасын білгім келеді. Баланың жасы: __. Ағылшын тілі деңгейі: __. Күндері мен ұзақтығы: __. Ата-анасы бірге бара ма: __."
+  },
+  "ms": {
+    "title": "Kem Bahasa Inggeris Musim Sejuk Malaysia 2026–2027 | NextGenz",
+    "description": "Bandingkan tiga program kem bahasa Inggeris untuk kanak-kanak di Kuala Lumpur, termasuk tarikh, kumpulan umur, jadual, aktiviti dan yuran 1–4 minggu.",
+    "name": "Kem Bahasa Inggeris Musim Sejuk di Malaysia",
+    "email": "Tanya melalui e-mel",
+    "message": "Salam, saya ingin mendapatkan sebut harga kem musim sejuk di Kuala Lumpur. Umur anak: __. Tahap bahasa Inggeris: __. Tarikh dan tempoh: __. Ibu bapa turut serta: __."
   }
 };

@@ -9,7 +9,7 @@ const {coverage,counts}=require('./painted-coverage.cjs');
 const {primary,secondary}=require('../../assets/painted-signboard/surfaces.js');
 const arp='/assets/painted-signboard/art/';
 const artExists=name=>fs.existsSync(path.join(root,arp.slice(1),name));
-const winterAlt={ja:'子どもたちとガイドがクアラルンプールを探索する様子',ko:'캠프 가이드와 함께 쿠알라룸푸르를 탐방하는 아이들',fr:'Des enfants explorent Kuala Lumpur avec leur guide',en:'Children and a camp guide explore Kuala Lumpur',ar:'أطفال ومرشد المخيم يستكشفون كوالالمبور',zh:'孩子们与营地向导一起探索吉隆坡'};
+const winterAlt={kk:'Балалар жетекшімен бірге Куала-Лумпурды аралап жүр',ms:'Kanak-kanak meneroka Kuala Lumpur bersama pembimbing kem',ja:'子どもたちとガイドがクアラルンプールを探索する様子',ko:'캠프 가이드와 함께 쿠알라룸푸르를 탐방하는 아이들',fr:'Des enfants explorent Kuala Lumpur avec leur guide',en:'Children and a camp guide explore Kuala Lumpur',ar:'أطفال ومرشد المخيم يستكشفون كوالالمبور',zh:'孩子们与营地向导一起探索吉隆坡'};
 const sceneLinks={
  'campus-walkway.webp':['/programmes/#ng-university-directory','Browse Malaysian universities'],
  'university-open-day.webp':['/programmes/#ng-university-directory','Compare universities'],

@@ -4,867 +4,1115 @@
     "ar": "كوالالمبور · مخيم الإنجليزية للأطفال",
     "ko": "쿠알라룸푸르 · 어린이와 청소년",
     "ja": "クアラルンプール · 子ども向け英語キャンプ",
-    "fr": "Kuala Lumpur · Vacances d’hiver 2026–2027"
+    "fr": "Kuala Lumpur · Vacances d’hiver 2026–2027",
+    "kk": "Куала-Лумпур · Балаларға арналған ағылшын тілі лагері",
+    "ms": "Kuala Lumpur · Kem Bahasa Inggeris Kanak-kanak"
   },
   "2026–2027 season": {
     "zh": "2026–2027 季",
     "ar": "موسم 2026–2027",
     "ko": "2026–2027 시즌",
     "ja": "2026–2027年冬季",
-    "fr": "Saison 2026–2027"
+    "fr": "Saison 2026–2027",
+    "kk": "2026–2027 маусымы",
+    "ms": "Musim 2026–2027"
   },
   "Winter Camp": {
     "zh": "马来西亚",
     "ar": "المخيم الشتوي",
     "ko": "말레이시아",
     "ja": "マレーシア",
-    "fr": "Colonie d’hiver"
+    "fr": "Colonie d’hiver",
+    "kk": "Қысқы ағылшын тілі лагері",
+    "ms": "Kem Musim Sejuk"
   },
   "Malaysia": {
     "zh": "冬季英语营",
     "ar": "في ماليزيا",
     "ko": "겨울 영어캠프",
     "ja": "冬の英語キャンプ",
-    "fr": "en Malaisie"
+    "fr": "en Malaisie",
+    "kk": "Малайзияда",
+    "ms": "di Malaysia"
   },
   "Learn English with new friends, then take the adventure out into Kuala Lumpur.": {
     "zh": "和新朋友一起学英语，再走进吉隆坡探索城市。",
     "ar": "تعلّم الإنجليزية مع أصدقاء جدد، ثم انطلقوا معاً في مغامرة لاكتشاف كوالالمبور.",
     "ko": "쿠알라룸푸르에서 영어로 말하는 자신감을 키워 보세요. 오전 영어반, 말하기 집중반, 체험활동이 포함된 반을 비교해 자녀에게 맞는 프로그램을 선택할 수 있습니다.",
     "ja": "冬休みはクアラルンプールで英語を学ぼう。午前クラス、会話を重視する集中クラス、体験活動付きのコースから、お子さまに合うプランを選べます。",
-    "fr": "À Kuala Lumpur, votre enfant peut pratiquer l’anglais en classe et, selon la formule, participer à des ateliers et des sorties. Comparez les horaires et les tarifs avant de choisir."
+    "fr": "À Kuala Lumpur, votre enfant peut pratiquer l’anglais en classe et, selon la formule, participer à des ateliers et des sorties. Comparez les horaires et les tarifs avant de choisir.",
+    "kk": "Жаңа достармен бірге ағылшын тілін үйреніп, Куала-Лумпурды аралаңыз.",
+    "ms": "Belajar bahasa Inggeris bersama rakan baharu sambil meneroka Kuala Lumpur."
   },
   "Check my child’s dates on WhatsApp": {
     "zh": "通过 WhatsApp 确认孩子的营期",
     "ar": "تحقّق من مواعيد طفلك عبر واتساب",
     "ko": "WhatsApp으로 일정 문의",
     "ja": "WhatsAppで日程・空席を確認",
-    "fr": "Vérifier les dates sur WhatsApp"
+    "fr": "Vérifier les dates sur WhatsApp",
+    "kk": "Бос орындар мен күндерді WhatsApp арқылы сұрау",
+    "ms": "Semak tarikh anak saya melalui WhatsApp"
   },
   "See prices & hours": {
     "zh": "查看价格和课时",
     "ar": "الأسعار وساعات الدروس",
     "ko": "참가비와 수업 시간 보기",
     "ja": "料金・授業時間を見る",
-    "fr": "Voir les tarifs et horaires"
+    "fr": "Voir les tarifs et horaires",
+    "kk": "Бағалар мен сабақ уақыты",
+    "ms": "Lihat yuran dan jadual"
   },
   "Class day": {
     "zh": "课程日程",
     "ar": "اليوم الدراسي",
     "ko": "하루 수업 일정",
     "ja": "授業の一日",
-    "fr": "Journée type"
+    "fr": "Journée type",
+    "kk": "Күн тәртібі",
+    "ms": "Jadual harian"
   },
   "Activities": {
     "zh": "活动",
     "ar": "الأنشطة",
     "ko": "체험 활동",
     "ja": "体験活動",
-    "fr": "Activités"
+    "fr": "Activités",
+    "kk": "Іс-шаралар",
+    "ms": "Aktiviti"
   },
   "Family stays": {
     "zh": "家庭住宿",
     "ar": "سكن العائلات",
     "ko": "가족 숙소",
     "ja": "家族向け宿泊施設",
-    "fr": "Logements familiaux"
+    "fr": "Logements familiaux",
+    "kk": "Отбасылық баспана",
+    "ms": "Penginapan keluarga"
   },
   "01 · Pick a programme": {
     "zh": "01 · 选择课程",
     "ar": "01 · اختر البرنامج",
     "ko": "01 · 프로그램 선택",
     "ja": "01 · コース選び",
-    "fr": "01 · Choisir sa formule"
+    "fr": "01 · Choisir sa formule",
+    "kk": "01 · Бағдарлама таңдау",
+    "ms": "01 · Pilih program"
   },
   "Compare winter camp packages": {
     "zh": "比较冬令营方案",
     "ar": "قارن باقات المخيم الشتوي",
     "ko": "어떤 프로그램이 우리 아이에게 맞을까요?",
     "ja": "3つのコースを比較",
-    "fr": "Trois formules de stage à Kuala Lumpur"
+    "fr": "Trois formules de stage à Kuala Lumpur",
+    "kk": "Қысқы лагерь бағдарламаларын салыстырыңыз",
+    "ms": "Bandingkan pakej kem musim sejuk"
   },
   "Check the age groups, teaching time and price before choosing your Kuala Lumpur camp. Prices are per student. Dates shown are programme dates, not a guarantee of an available seat.": {
     "zh": "选择吉隆坡冬令营前，先查看适龄分组、教学时间与价格。价格按每位学员计算。所列为课程日期，不保证仍有名额。",
     "ar": "تحقّق من الفئات العمرية وساعات الدراسة والسعر قبل اختيار المخيم في كوالالمبور. الأسعار لكل طالب، والمواعيد المعروضة هي مواعيد البرامج وليست ضماناً لتوافر مقعد.",
     "ko": "연령별 반 편성, 수업 시간, 참가비를 비교해 보세요. 요금은 학생 1인 기준이며 공지된 일정이라도 마감될 수 있습니다.",
     "ja": "年齢区分、授業時間、料金をご確認ください。料金はお子さま1名分です。掲載日程は空席を保証するものではありません。",
-    "fr": "Comparez les groupes d’âge, les horaires et les tarifs par enfant. Les dates indiquées ne garantissent pas la disponibilité des places."
+    "fr": "Comparez les groupes d’âge, les horaires et les tarifs par enfant. Les dates indiquées ne garantissent pas la disponibilité des places.",
+    "kk": "Жас топтарын, сабақ ұзақтығын және бағасын салыстырыңыз. Баға бір балаға көрсетілген. Жарияланған күндер бос орын бар дегенді білдірмейді.",
+    "ms": "Semak kumpulan umur, waktu kelas dan yuran setiap peserta. Tarikh yang dinyatakan tidak menjamin kekosongan."
   },
   "Morning English": {
     "zh": "上午英语",
     "ar": "الإنجليزية الصباحية",
     "ko": "오전 영어반",
     "ja": "午前英語クラス",
-    "fr": "Anglais le matin"
+    "fr": "Anglais le matin",
+    "kk": "Таңғы ағылшын тілі курсы",
+    "ms": "Bahasa Inggeris pagi"
   },
   "for 1 week per student": {
     "zh": "每位学员一周费用",
     "ar": "لأسبوع واحد لكل طالب",
     "ko": "1인 1주 기준",
     "ja": "1名・1週間",
-    "fr": "par enfant pour une semaine"
+    "fr": "par enfant pour une semaine",
+    "kk": "бір балаға 1 аптаға",
+    "ms": "seorang untuk 1 minggu"
   },
   "Teaching time": {
     "zh": "教学时间",
     "ar": "ساعات الدراسة",
     "ko": "수업 시간",
     "ja": "授業時間",
-    "fr": "Horaires"
+    "fr": "Horaires",
+    "kk": "Сабақ уақыты",
+    "ms": "Waktu kelas"
   },
   "Mon–Thu 9 am–1 pm; Fri 9 am–noon · includes breaks": {
     "zh": "周一至周四 9:00–13:00；周五 9:00–12:00（含课间休息）",
     "ar": "الاثنين–الخميس: 9 صباحاً–1 ظهراً؛ الجمعة: 9 صباحاً–12 ظهراً، وتتخللها استراحة",
     "ko": "월~목 9시~13시, 금 9시~12시(쉬는 시간 포함)",
     "ja": "月〜木 9:00〜13:00、金 9:00〜12:00（休憩含む）",
-    "fr": "Lun.–jeu. de 9 h à 13 h, ven. de 9 h à midi, pauses comprises"
+    "fr": "Lun.–jeu. de 9 h à 13 h, ven. de 9 h à midi, pauses comprises",
+    "kk": "Дс–Бс 09:00–13:00, Жм 09:00–12:00, үзілістермен бірге",
+    "ms": "Isnin–Khamis 9 pagi–1 tengah hari, Jumaat 9 pagi–12 tengah hari, termasuk rehat"
   },
   "Start dates": {
     "zh": "开课日期",
     "ar": "مواعيد البدء",
     "ko": "개강일",
     "ja": "開始日",
-    "fr": "Dates de début"
+    "fr": "Dates de début",
+    "kk": "Басталу күндері",
+    "ms": "Tarikh mula"
   },
   "Jan 4, 11, 18, 25 · Feb 2, 9, 15, 22 (2027)": {
     "zh": "2027 年 1 月 4、11、18、25 日；2 月 2、9、15、22 日",
     "ar": "4 و11 و18 و25 يناير · 2 و9 و15 و22 فبراير 2027",
     "ko": "2027년 1월 4·11·18·25일, 2월 2·9·15·22일",
     "ja": "2027年1月4・11・18・25日、2月2・9・15・22日",
-    "fr": "4, 11, 18 et 25 janvier, 2, 9, 15 et 22 février 2027"
+    "fr": "4, 11, 18 et 25 janvier, 2, 9, 15 et 22 février 2027",
+    "kk": "2027 жылғы 4, 11, 18, 25 қаңтар және 2, 9, 15, 22 ақпан",
+    "ms": "4, 11, 18 dan 25 Januari serta 2, 9, 15 dan 22 Februari 2027"
   },
   "Ages": {
     "zh": "适合年龄",
     "ar": "الأعمار",
     "ko": "대상 연령",
     "ja": "対象年齢",
-    "fr": "Âges"
+    "fr": "Âges",
+    "kk": "Жас санаттары",
+    "ms": "Umur"
   },
   "Published groups: 5–10 and 11–15; confirm placement": {
     "zh": "公布的分组：5–10 岁及 11–15 岁；请确认分班",
     "ar": "الفئتان المعلنتان: 5–10 و11–15 سنة؛ تحقّق من الفئة المناسبة",
     "ko": "5~10세, 11~15세로 나뉘며 배정 반은 확인이 필요합니다.",
     "ja": "5〜10歳、11〜15歳。クラス分けは要確認",
-    "fr": "5–10 ans et 11–15 ans. Groupe à confirmer."
+    "fr": "5–10 ans et 11–15 ans. Groupe à confirmer.",
+    "kk": "5–10 және 11–15 жас. Тобын нақтылаңыз.",
+    "ms": "5–10 dan 11–15 tahun. Sahkan kumpulan anak anda."
   },
   "Included": {
     "zh": "费用包含",
     "ar": "ما يشمله السعر",
     "ko": "포함 사항",
     "ja": "料金に含まれるもの",
-    "fr": "Inclus"
+    "fr": "Inclus",
+    "kk": "Бағаға кіреді",
+    "ms": "Termasuk"
   },
   "Registration; outings optional and priced separately": {
     "zh": "注册费；外出活动可选并另收费",
     "ar": "التسجيل؛ الرحلات اختيارية وتُحتسب منفصلة",
     "ko": "등록비 포함. 선택 관광은 별도 요금입니다.",
     "ja": "登録料。希望者向けの外出は別料金です。",
-    "fr": "Inscription. Sorties en option avec supplément."
+    "fr": "Inscription. Sorties en option avec supplément.",
+    "kk": "Тіркелу ақысы. Қосымша экскурсиялар бөлек төленеді.",
+    "ms": "Pendaftaran. Lawatan pilihan dikenakan bayaran tambahan."
   },
   "Intensive English": {
     "zh": "密集英语",
     "ar": "الإنجليزية المكثفة",
     "ko": "집중 영어반",
     "ja": "集中英語クラス",
-    "fr": "Anglais intensif"
+    "fr": "Anglais intensif",
+    "kk": "Қарқынды ағылшын тілі курсы",
+    "ms": "Bahasa Inggeris intensif"
   },
   "Morning timetable + 1 speaking hour; times vary by age": {
     "zh": "上午课表加一小时口语练习；具体时间因年龄而异",
     "ar": "جدول الصباح مع ساعة محادثة إضافية؛ يختلف التوقيت حسب العمر",
     "ko": "오전반 수업에 말하기 1시간 추가(연령별 시간 상이)",
     "ja": "午前クラスに会話練習を1時間追加。時間帯は年齢別です。",
-    "fr": "Horaires du matin et une heure de conversation en plus selon l’âge"
+    "fr": "Horaires du matin et une heure de conversation en plus selon l’âge",
+    "kk": "Таңғы курсқа қосымша бір сағат сөйлеу жаттығуы. Уақыты жасына байланысты.",
+    "ms": "Jadual pagi ditambah sejam latihan bertutur mengikut umur"
   },
   "Speaking timetable lists ages 6–10 and 11+; confirm child placement": {
     "zh": "口语课表列出 6–10 岁和 11 岁及以上组；请确认孩子适合的分班",
     "ar": "جدول المحادثة يذكر 6–10 سنوات و11 سنة فأكثر؛ تحقّق من الفئة المناسبة لطفلك",
     "ko": "말하기 수업은 6~10세와 11세 이상으로 나뉩니다. 배정 반을 확인하세요.",
     "ja": "会話クラスは6〜10歳と11歳以上。所属クラスはご確認ください。",
-    "fr": "Conversation pour les 6–10 ans et les 11 ans et plus. Groupe à confirmer."
+    "fr": "Conversation pour les 6–10 ans et les 11 ans et plus. Groupe à confirmer.",
+    "kk": "Сөйлеу сабақтары 6–10 жастағы және 11 жастағы және одан үлкен балаларға арналған. Тобын нақтылаңыз.",
+    "ms": "Kelas pertuturan untuk umur 6–10 tahun serta 11 tahun ke atas. Sahkan kumpulan anak anda."
   },
   "English + Activities": {
     "zh": "英语课及活动",
     "ar": "الإنجليزية مع الأنشطة",
     "ko": "영어·체험활동반",
     "ja": "英語＋アクティビティ",
-    "fr": "Anglais et activités"
+    "fr": "Anglais et activités",
+    "kk": "Ағылшын тілі және іс-шаралар",
+    "ms": "Bahasa Inggeris dan aktiviti"
   },
   "6 lessons × 55 minutes on the standard timetable": {
     "zh": "标准课表为 6 节课，每节 55 分钟",
     "ar": "6 حصص، مدة كل منها 55 دقيقة، وفق الجدول المعتاد",
     "ko": "표준 일정 기준 하루 55분씩 6교시",
     "ja": "標準日程は55分授業を1日6コマ",
-    "fr": "Six cours de 55 minutes par jour selon l’emploi du temps type"
+    "fr": "Six cours de 55 minutes par jour selon l’emploi du temps type",
+    "kk": "Қалыпты кесте бойынша күніне 55 минуттан 6 сабақ",
+    "ms": "Enam sesi sehari, 55 minit setiap sesi mengikut jadual biasa"
   },
   "21 Dec 2026–26 Feb 2027 · ask which weeks have space": {
     "zh": "2026 年 12 月 21 日至 2027 年 2 月 26 日 · 请查询有名额的周次",
     "ar": "21 ديسمبر 2026–26 فبراير 2027 · اسأل عن الأسابيع المتاحة",
     "ko": "2026년 12월 21일~2027년 2월 26일. 주별 잔여석을 문의하세요.",
     "ja": "2026年12月21日〜2027年2月26日。週ごとの空席はお問い合わせください。",
-    "fr": "Du 21 décembre 2026 au 26 février 2027. Disponibilités à vérifier par semaine."
+    "fr": "Du 21 décembre 2026 au 26 février 2027. Disponibilités à vérifier par semaine.",
+    "kk": "2026 жылғы 21 желтоқсаннан 2027 жылғы 26 ақпанға дейін. Бос орындарды әр аптаға нақтылаңыз.",
+    "ms": "21 Disember 2026–26 Februari 2027. Semak kekosongan setiap minggu."
   },
   "Published groups: 5–7, 8–11, 12–15 and 16+; level placement applies": {
     "zh": "公布的年龄组：5–7 岁、8–11 岁、12–15 岁及 16 岁以上；根据英语水平分班",
     "ar": "الفئات المعلنة: 5–7، 8–11، 12–15، و16 عاماً فأكثر؛ ويُراعى المستوى عند توزيع الطلاب",
     "ko": "5~7세, 8~11세, 12~15세, 16세 이상으로 영어 수준도 고려합니다.",
     "ja": "5〜7歳、8〜11歳、12〜15歳、16歳以上。英語力も考慮します。",
-    "fr": "5–7 ans, 8–11 ans, 12–15 ans et 16 ans et plus, selon le niveau"
+    "fr": "5–7 ans, 8–11 ans, 12–15 ans et 16 ans et plus, selon le niveau",
+    "kk": "5–7, 8–11, 12–15 жас және 16 жастан бастап. Тіл деңгейі ескеріледі.",
+    "ms": "5–7, 8–11, 12–15 dan 16 tahun ke atas, mengikut tahap penguasaan bahasa"
   },
   "Registration, materials and scheduled package activities": {
     "zh": "注册费、教材及方案安排的活动",
     "ar": "التسجيل والمواد الدراسية والأنشطة المحددة في الباقة",
     "ko": "등록비, 교재비, 예정된 패키지 활동",
     "ja": "登録料、教材費、コース所定の体験活動",
-    "fr": "Inscription, matériel et activités prévues dans la formule"
+    "fr": "Inscription, matériel et activités prévues dans la formule",
+    "kk": "Тіркелу, оқу материалдары және бағдарламадағы іс-шаралар",
+    "ms": "Pendaftaran, bahan pembelajaran dan aktiviti berjadual dalam pakej"
   },
   "Before you book": {
     "zh": "预订之前",
     "ar": "قبل الحجز",
     "ko": "예약 전 확인 사항",
     "ja": "お申し込み前に",
-    "fr": "Avant de réserver"
+    "fr": "Avant de réserver",
+    "kk": "Брондау алдында",
+    "ms": "Sebelum menempah"
   },
   "Ask NextGenz to confirm your child’s dates, age-group placement, classroom and outing supervision, lunch arrangements and pick-up rules in writing. Accommodation is separate.": {
     "zh": "请让 NextGenz 书面确认营期、适龄分班、课堂和外出活动的看护安排、午餐安排及接送规定。住宿另计。",
     "ar": "اطلب من نكست جينز تأكيد المواعيد والفئة العمرية والإشراف أثناء الدروس والرحلات وترتيبات الغداء وقواعد استلام الطفل كتابياً. السكن منفصل.",
     "ko": "일정과 반 배정, 수업 및 외부 활동 인솔, 점심 식사와 귀가 규정을 NextGenz에 서면으로 확인하세요. 숙박비는 별도입니다.",
     "ja": "日程、年齢別クラス、授業中と外出時の引率体制、昼食、お迎えのルールについて、NextGenzに書面での確認をご依頼ください。宿泊費は別途必要です。",
-    "fr": "Demandez à NextGenz de confirmer par écrit les dates, le groupe, l’encadrement en classe et en sortie, les repas et les modalités de départ des enfants. Hébergement en supplément."
+    "fr": "Demandez à NextGenz de confirmer par écrit les dates, le groupe, l’encadrement en classe et en sortie, les repas et les modalités de départ des enfants. Hébergement en supplément.",
+    "kk": "NextGenz орталығынан күндерді, жас тобын, сабақта және сапарда балаларды кім қадағалайтынын, түскі ас пен баланы алып кету тәртібін жазбаша растауды сұраңыз. Баспана бөлек төленеді.",
+    "ms": "Minta NextGenz mengesahkan tarikh, kumpulan umur, pengawasan semasa kelas dan lawatan, makan tengah hari serta peraturan mengambil anak secara bertulis. Penginapan berasingan."
   },
   "Camp totals by duration": {
     "zh": "按周数比较营费总额",
     "ar": "التكلفة الإجمالية بحسب عدد الأسابيع",
     "ko": "기간별 참가비 비교",
     "ja": "期間別の参加費",
-    "fr": "Tarifs par durée"
+    "fr": "Tarifs par durée",
+    "kk": "Ұзақтығына қарай жалпы құны",
+    "ms": "Jumlah yuran mengikut tempoh"
   },
   "Duration": {
     "zh": "时长",
     "ar": "المدة",
     "ko": "기간",
     "ja": "期間",
-    "fr": "Durée"
+    "fr": "Durée",
+    "kk": "Ұзақтығы",
+    "ms": "Tempoh"
   },
   "1 week": {
     "zh": "1 周",
     "ar": "أسبوع واحد",
     "ko": "1주",
     "ja": "1週間",
-    "fr": "1 semaine"
+    "fr": "1 semaine",
+    "kk": "1 апта",
+    "ms": "1 minggu"
   },
   "2 weeks": {
     "zh": "2 周",
     "ar": "أسبوعان",
     "ko": "2주",
     "ja": "2週間",
-    "fr": "2 semaines"
+    "fr": "2 semaines",
+    "kk": "2 апта",
+    "ms": "2 minggu"
   },
   "3 weeks": {
     "zh": "3 周",
     "ar": "3 أسابيع",
     "ko": "3주",
     "ja": "3週間",
-    "fr": "3 semaines"
+    "fr": "3 semaines",
+    "kk": "3 апта",
+    "ms": "3 minggu"
   },
   "4 weeks": {
     "zh": "4 周",
     "ar": "4 أسابيع",
     "ko": "4주",
     "ja": "4週間",
-    "fr": "4 semaines"
+    "fr": "4 semaines",
+    "kk": "4 апта",
+    "ms": "4 minggu"
   },
   "Optional outings for Morning or Intensive English:": {
     "zh": "上午或密集英语的可选外出活动：",
     "ar": "الرحلات الاختيارية لبرنامجي الإنجليزية الصباحية أو المكثفة:",
     "ko": "오전반·집중반 선택 관광은",
     "ja": "午前・集中クラスのオプション：",
-    "fr": "Sorties facultatives pour les cours du matin ou intensifs "
+    "fr": "Sorties facultatives pour les cours du matin ou intensifs ",
+    "kk": "Таңғы және қарқынды курсқа қосымша экскурсиялар",
+    "ms": "Lawatan pilihan bagi kelas pagi atau intensif"
   },
   "RM500 per student per week for two attractions.": {
     "zh": "每位学生每周 RM500，包含两处景点。",
     "ar": "500 رينغيت أسبوعياً لكل طالب لزيارة موقعين.",
     "ko": "주 2곳 방문 기준 1인당 주 RM500입니다.",
     "ja": "週2か所の見学で1名週RM500。",
-    "fr": "Deux visites par semaine pour RM500 par enfant et par semaine."
+    "fr": "Deux visites par semaine pour RM500 par enfant et par semaine.",
+    "kk": "Аптасына екі жерге бару бір балаға RM500 тұрады.",
+    "ms": "RM500 seorang seminggu untuk dua tempat tarikan."
   },
   "English + Activities:": {
     "zh": "英语课及活动：",
     "ar": "الإنجليزية مع الأنشطة:",
     "ko": "영어·체험활동반은",
     "ja": "英語＋アクティビティ：",
-    "fr": "Formule anglais et activités "
+    "fr": "Formule anglais et activités ",
+    "kk": "Ағылшын тілі және іс-шаралар",
+    "ms": "Bahasa Inggeris dan aktiviti"
   },
   "RM625/week tuition + RM200/week activities + RM300 registration + RM300 materials (one-time fees). Accommodation is separate; an airport transfer for this package is optional at RM300 per booking.": {
     "zh": "每周学费 RM625、活动费 RM200，另有一次性注册费 RM300 和教材费 RM300。住宿另计，本方案可选机场接送，每次预订 RM300。",
     "ar": "625 رينغيت للدراسة و200 رينغيت للأنشطة أسبوعياً، و300 رينغيت للتسجيل و300 رينغيت للمواد (رسوم لمرة واحدة). السكن منفصل، ويمكن إضافة خدمة المطار لهذا الخيار بـ300 رينغيت لكل حجز.",
     "ko": "주당 수업료 RM625, 활동비 RM200이며 등록비 RM300과 교재비 RM300은 한 번만 냅니다. 숙소는 별도이며 공항 이동은 예약 건당 RM300으로 선택할 수 있습니다.",
     "ja": "週あたり授業料RM625、活動費RM200。初回のみ登録料RM300、教材費RM300。宿泊費は別途。空港送迎は希望者のみ1予約RM300です。",
-    "fr": "RM625 de cours et RM200 d’activités par semaine, plus RM300 d’inscription et RM300 de matériel à régler une seule fois. Hébergement en supplément. Transfert aéroport en option à RM300 par réservation."
+    "fr": "RM625 de cours et RM200 d’activités par semaine, plus RM300 d’inscription et RM300 de matériel à régler une seule fois. Hébergement en supplément. Transfert aéroport en option à RM300 par réservation.",
+    "kk": "Аптасына оқу ақысы RM625, іс-шаралар RM200. Бір реттік тіркелу ақысы RM300, материалдар RM300. Баспана бөлек төленеді. Әуежай трансфері қалауыңыз бойынша бір броньға RM300.",
+    "ms": "Yuran kelas RM625 dan aktiviti RM200 seminggu. Pendaftaran RM300 dan bahan pembelajaran RM300 dibayar sekali sahaja. Penginapan berasingan. Pengangkutan lapangan terbang pilihan berharga RM300 setiap tempahan."
   },
   "02 · Inside the classroom": {
     "zh": "02 · 课堂学习",
     "ar": "02 · داخل الصف",
     "ko": "02 · 교실에서",
     "ja": "02 · 授業内容",
-    "fr": "02 · En classe"
+    "fr": "02 · En classe",
+    "kk": "02 · Сабақта",
+    "ms": "02 · Di dalam kelas"
   },
   "What your child will study and practise": {
     "zh": "孩子将学习和练习什么？",
     "ar": "ما الذي سيتعلّمه طفلك ويمارسه؟",
     "ko": "무엇을 배우고 연습하나요?",
     "ja": "学ぶこと、身につく力",
-    "fr": "Ce que votre enfant va apprendre"
+    "fr": "Ce que votre enfant va apprendre",
+    "kk": "Балаңыз не үйренеді?",
+    "ms": "Apa yang akan anak anda pelajari?"
   },
   "Morning and Intensive English": {
     "zh": "上午英语和密集英语",
     "ar": "الإنجليزية الصباحية والمكثفة",
     "ko": "오전반과 집중반",
     "ja": "午前英語・集中英語クラス",
-    "fr": "Cours du matin et cours intensifs"
+    "fr": "Cours du matin et cours intensifs",
+    "kk": "Таңғы және қарқынды курстар",
+    "ms": "Kelas pagi dan intensif"
   },
   "The morning block runs 9 am–1 pm Monday to Thursday and 9 am–noon Friday, including a break. For Intensive English, the extra speaking hour is scheduled by age. The published timetable excludes speaking practice on the second Friday of each month. Confirm your group and holiday schedule before booking.": {
     "zh": "上午课周一至周四 9:00–13:00，周五 9:00–12:00，均含课间休息。密集英语的额外口语课按年龄安排；公开课表注明每月第二个周五不安排口语课。预订前请确认分班和假期课表。",
     "ar": "الفترة الصباحية من 9 صباحاً إلى 1 ظهراً من الاثنين إلى الخميس، ومن 9 صباحاً إلى 12 ظهراً يوم الجمعة، مع استراحة. تُحدَّد ساعة المحادثة الإضافية حسب العمر، ولا تُعقد في ثاني جمعة من كل شهر وفق الجدول المنشور. تحقّق من المجموعة وجدول العطلات قبل الحجز.",
     "ko": "쉬는 시간을 포함해 월~목은 오전 9시부터 오후 1시까지, 금요일은 오전 9시부터 정오까지입니다. 집중반은 연령별로 말하기 1시간을 추가합니다. 매월 둘째 금요일에는 말하기 수업이 없습니다. 예약 전에 배정 반과 공휴일 일정을 확인하세요.",
     "ja": "午前の授業は休憩を含め月〜木9時〜13時、金曜9時〜正午です。集中クラスは年齢別に会話練習が1時間加わります。毎月第2金曜は会話練習がありません。お申し込み前にクラスと祝日の日程をご確認ください。",
-    "fr": "Les cours ont lieu de 9 h à 13 h du lundi au jeudi et de 9 h à midi le vendredi, pause comprise. En formule intensive, l’heure de conversation varie selon l’âge. Elle n’a pas lieu le deuxième vendredi du mois. Confirmez le groupe et les horaires des jours fériés avant de réserver."
+    "fr": "Les cours ont lieu de 9 h à 13 h du lundi au jeudi et de 9 h à midi le vendredi, pause comprise. En formule intensive, l’heure de conversation varie selon l’âge. Elle n’a pas lieu le deuxième vendredi du mois. Confirmez le groupe et les horaires des jours fériés avant de réserver.",
+    "kk": "Дүйсенбі–бейсенбі 09:00–13:00, жұма 09:00–12:00, үзіліспен бірге. Қарқынды курста жас тобына қарай қосымша бір сағат сөйлеу сабағы өтеді. Айдың екінші жұмасында бұл сабақ болмайды. Брондау алдында топ пен мереке күндеріндегі кестені нақтылаңыз.",
+    "ms": "Kelas berlangsung dari 9 pagi hingga 1 tengah hari pada Isnin hingga Khamis dan hingga 12 tengah hari pada Jumaat, termasuk rehat. Kelas intensif merangkumi sejam latihan bertutur mengikut umur, kecuali pada Jumaat kedua setiap bulan. Sahkan kumpulan dan jadual cuti sebelum menempah."
   },
   "Skills they’ll build": {
     "zh": "孩子将培养的技能",
     "ar": "المهارات التي سيطوّرها الأطفال",
     "ko": "영어 실력 키우기",
     "ja": "伸ばす力",
-    "fr": "Compétences travaillées"
+    "fr": "Compétences travaillées",
+    "kk": "Дамытатын дағдылар",
+    "ms": "Kemahiran yang dibina"
   },
   "Speaking:": {
     "zh": "口语：",
     "ar": "التحدث:",
     "ko": "말하기",
     "ja": "話す力：",
-    "fr": "Expression orale"
+    "fr": "Expression orale",
+    "kk": "Сөйлеу",
+    "ms": "Bertutur"
   },
   "take turns, ask questions, share ideas and practise short presentations.": {
     "zh": "轮流发言、提问、分享想法并练习简短展示。",
     "ar": "تبادل الأدوار وطرح الأسئلة ومشاركة الأفكار والتدرّب على عروض قصيرة.",
     "ko": "차례로 말하고 질문하며 생각을 나누고 짧은 발표를 연습합니다.",
     "ja": "順番に話し、質問や意見交換、短い発表を練習します。",
-    "fr": "Prendre la parole à tour de rôle, poser des questions, échanger et faire de courts exposés."
+    "fr": "Prendre la parole à tour de rôle, poser des questions, échanger et faire de courts exposés.",
+    "kk": "Кезекпен сөйлеу, сұрақ қою, пікір алмасу және қысқа таныстырылым жасау.",
+    "ms": "Bergilir-gilir bercakap, bertanya, berkongsi idea dan membuat pembentangan ringkas."
   },
   "Listening:": {
     "zh": "听力：",
     "ar": "الاستماع:",
     "ko": "듣기",
     "ja": "聞く力：",
-    "fr": "Compréhension orale"
+    "fr": "Compréhension orale",
+    "kk": "Тыңдау",
+    "ms": "Mendengar"
   },
   "follow instructions, pick out key information and respond to classmates.": {
     "zh": "听懂指令、提取关键信息并回应同学。",
     "ar": "متابعة التعليمات والتقاط المعلومات الأساسية والرد على الزملاء.",
     "ko": "안내를 듣고 핵심 내용을 파악해 친구의 말에 답합니다.",
     "ja": "指示を聞き、要点をつかみ、友達の発言に応じます。",
-    "fr": "Suivre des consignes, repérer les informations clés et répondre aux camarades."
+    "fr": "Suivre des consignes, repérer les informations clés et répondre aux camarades.",
+    "kk": "Нұсқауларды түсіну, негізгі ақпаратты ажырату және топтастарына жауап беру.",
+    "ms": "Mengikuti arahan, mengenal pasti maklumat penting dan memberikan respons kepada rakan."
   },
   "Reading and writing:": {
     "zh": "阅读和写作：",
     "ar": "القراءة والكتابة:",
     "ko": "읽기와 쓰기",
     "ja": "読み書き：",
-    "fr": "Lecture et écriture"
+    "fr": "Lecture et écriture",
+    "kk": "Оқу және жазу",
+    "ms": "Membaca dan menulis"
   },
   "understand short texts and use new vocabulary in short written tasks.": {
     "zh": "理解短文，并在简短的写作任务中使用新词汇。",
     "ar": "فهم نصوص قصيرة واستخدام المفردات الجديدة في تمارين كتابية قصيرة.",
     "ko": "짧은 글을 읽고 새 단어로 짧은 글을 씁니다.",
     "ja": "短い文章を読み、新しい単語を使って短文を書きます。",
-    "fr": "Comprendre des textes courts et réutiliser les nouveaux mots à l’écrit."
+    "fr": "Comprendre des textes courts et réutiliser les nouveaux mots à l’écrit.",
+    "kk": "Қысқа мәтіндерді түсіну және жаңа сөздерді жазбаша тапсырмаларда қолдану.",
+    "ms": "Memahami teks pendek dan menggunakan perkataan baharu dalam tugasan bertulis."
   },
   "Vocabulary and grammar:": {
     "zh": "词汇和语法：",
     "ar": "المفردات والقواعد:",
     "ko": "어휘와 문법",
     "ja": "語彙と文法：",
-    "fr": "Vocabulaire et grammaire"
+    "fr": "Vocabulaire et grammaire",
+    "kk": "Сөздік қор мен грамматика",
+    "ms": "Kosa kata dan tatabahasa"
   },
   "use everyday English in conversations, projects and group tasks.": {
     "zh": "在对话、项目和小组任务中运用日常英语。",
     "ar": "استخدام الإنجليزية اليومية في المحادثات والمشاريع والعمل الجماعي.",
     "ko": "대화, 프로젝트, 모둠 과제에서 생활 영어를 활용합니다.",
     "ja": "会話や共同制作、グループ課題で日常英語を使います。",
-    "fr": "Employer l’anglais du quotidien dans les discussions, les projets et les travaux en groupe."
+    "fr": "Employer l’anglais du quotidien dans les discussions, les projets et les travaux en groupe.",
+    "kk": "Күнделікті ағылшын тілін әңгімеде, жобада және топтық жұмыста қолдану.",
+    "ms": "Menggunakan bahasa Inggeris harian dalam perbualan, projek dan tugasan berkumpulan."
   },
   "English + Activities: a standard class day": {
     "zh": "英语课及活动：标准上课日",
     "ar": "يوم دراسي نموذجي في الإنجليزية مع الأنشطة",
     "ko": "영어·체험활동반 하루 일과",
     "ja": "英語＋アクティビティの一日",
-    "fr": "Journée type de la formule anglais et activités"
+    "fr": "Journée type de la formule anglais et activités",
+    "kk": "Ағылшын тілі және іс-шаралар бағдарламасының күн тәртібі",
+    "ms": "Jadual harian bahasa Inggeris dan aktiviti"
   },
   "Monday to Friday · six 55-minute lessons (5½ teaching hours), plus breaks. Class groups are based on age and English level.": {
     "zh": "周一至周五 · 每天六节课，每节 55 分钟，共 5.5 小时教学，另有休息时间。根据年龄及英语水平分班。",
     "ar": "من الاثنين إلى الجمعة · ست حصص مدة كل منها 55 دقيقة (5 ساعات ونصف من التدريس)، إضافة إلى فترات الراحة. يُقسّم الطلاب حسب العمر ومستوى الإنجليزية.",
     "ko": "월~금 55분씩 6교시(총 5시간 30분)이며 쉬는 시간은 별도입니다. 나이와 영어 수준에 따라 반을 편성합니다.",
     "ja": "月〜金、55分×6コマ（授業計5時間30分）と休憩。年齢と英語力に応じてクラスを編成します。",
-    "fr": "Du lundi au vendredi, six cours de 55 minutes, soit 5 h 30 de cours hors pauses. Les groupes sont constitués selon l’âge et le niveau d’anglais."
+    "fr": "Du lundi au vendredi, six cours de 55 minutes, soit 5 h 30 de cours hors pauses. Les groupes sont constitués selon l’âge et le niveau d’anglais.",
+    "kk": "Дүйсенбіден жұмаға дейін 55 минуттан 6 сабақ, барлығы 5 сағат 30 минут. Үзілістер бөлек. Топтар жас пен тіл деңгейіне қарай құрылады.",
+    "ms": "Isnin hingga Jumaat, enam sesi selama 55 minit setiap satu, iaitu 5 jam 30 minit pembelajaran tidak termasuk rehat. Kumpulan mengikut umur dan tahap bahasa Inggeris."
   },
   "8:30–9:25 am": {
     "zh": "上午 8:30–9:25",
     "ar": "8:30–9:25 صباحاً",
     "ko": "08:30~09:25",
     "ja": "8:30〜9:25",
-    "fr": "8 h 30–9 h 25"
+    "fr": "8 h 30–9 h 25",
+    "kk": "08:30–09:25",
+    "ms": "08:30–09:25"
   },
   "Lesson 1": {
     "zh": "第 1 节",
     "ar": "الحصة 1",
     "ko": "1교시",
     "ja": "1時間目",
-    "fr": "Cours 1"
+    "fr": "Cours 1",
+    "kk": "1-сабақ",
+    "ms": "Sesi 1"
   },
   "9:45–10:40 am": {
     "zh": "上午 9:45–10:40",
     "ar": "9:45–10:40 صباحاً",
     "ko": "09:45~10:40",
     "ja": "9:45〜10:40",
-    "fr": "9 h 45–10 h 40"
+    "fr": "9 h 45–10 h 40",
+    "kk": "09:45–10:40",
+    "ms": "09:45–10:40"
   },
   "Lesson 2": {
     "zh": "第 2 节",
     "ar": "الحصة 2",
     "ko": "2교시",
     "ja": "2時間目",
-    "fr": "Cours 2"
+    "fr": "Cours 2",
+    "kk": "2-сабақ",
+    "ms": "Sesi 2"
   },
   "10:55–11:50 am": {
     "zh": "上午 10:55–11:50",
     "ar": "10:55–11:50 صباحاً",
     "ko": "10:55~11:50",
     "ja": "10:55〜11:50",
-    "fr": "10 h 55–11 h 50"
+    "fr": "10 h 55–11 h 50",
+    "kk": "10:55–11:50",
+    "ms": "10:55–11:50"
   },
   "Lesson 3": {
     "zh": "第 3 节",
     "ar": "الحصة 3",
     "ko": "3교시",
     "ja": "3時間目",
-    "fr": "Cours 3"
+    "fr": "Cours 3",
+    "kk": "3-сабақ",
+    "ms": "Sesi 3"
   },
   "12:05–1:00 pm": {
     "zh": "中午 12:05–下午 1:00",
     "ar": "12:05–1:00 ظهراً",
     "ko": "12:05~13:00",
     "ja": "12:05〜13:00",
-    "fr": "12 h 05–13 h"
+    "fr": "12 h 05–13 h",
+    "kk": "12:05–13:00",
+    "ms": "12:05–13:00"
   },
   "Lesson 4": {
     "zh": "第 4 节",
     "ar": "الحصة 4",
     "ko": "4교시",
     "ja": "4時間目",
-    "fr": "Cours 4"
+    "fr": "Cours 4",
+    "kk": "4-сабақ",
+    "ms": "Sesi 4"
   },
   "1:00–2:00 pm": {
     "zh": "下午 1:00–2:00",
     "ar": "1:00–2:00 ظهراً",
     "ko": "13:00~14:00",
     "ja": "13:00〜14:00",
-    "fr": "13 h–14 h"
+    "fr": "13 h–14 h",
+    "kk": "13:00–14:00",
+    "ms": "13:00–14:00"
   },
   "Lunch break": {
     "zh": "午休",
     "ar": "استراحة الغداء",
     "ko": "점심시간",
     "ja": "昼休み",
-    "fr": "Pause déjeuner"
+    "fr": "Pause déjeuner",
+    "kk": "Түскі үзіліс",
+    "ms": "Rehat tengah hari"
   },
   "2:00–2:55 pm": {
     "zh": "下午 2:00–2:55",
     "ar": "2:00–2:55 مساءً",
     "ko": "14:00~14:55",
     "ja": "14:00〜14:55",
-    "fr": "14 h–14 h 55"
+    "fr": "14 h–14 h 55",
+    "kk": "14:00–14:55",
+    "ms": "14:00–14:55"
   },
   "Lesson 5": {
     "zh": "第 5 节",
     "ar": "الحصة 5",
     "ko": "5교시",
     "ja": "5時間目",
-    "fr": "Cours 5"
+    "fr": "Cours 5",
+    "kk": "5-сабақ",
+    "ms": "Sesi 5"
   },
   "3:10–4:05 pm": {
     "zh": "下午 3:10–4:05",
     "ar": "3:10–4:05 مساءً",
     "ko": "15:10~16:05",
     "ja": "15:10〜16:05",
-    "fr": "15 h 10–16 h 05"
+    "fr": "15 h 10–16 h 05",
+    "kk": "15:10–16:05",
+    "ms": "15:10–16:05"
   },
   "Lesson 6": {
     "zh": "第 6 节",
     "ar": "الحصة 6",
     "ko": "6교시",
     "ja": "6時間目",
-    "fr": "Cours 6"
+    "fr": "Cours 6",
+    "kk": "6-сабақ",
+    "ms": "Sesi 6"
   },
   "Weekend excursions are separate from classroom hours. Ask for the timetable for your dates, including any holiday changes.": {
     "zh": "周末出游不计入课堂时间。请索取所选日期的课表，并确认假日变动。",
     "ar": "رحلات نهاية الأسبوع منفصلة عن ساعات الدروس. اطلب جدول مواعيدك، بما في ذلك أي تغييرات بسبب العطلات.",
     "ko": "주말 나들이는 수업 시간에 포함되지 않습니다. 공휴일 변경 사항을 포함한 참가 기간 시간표를 요청하세요.",
     "ja": "週末の遠足は授業時間外です。祝日の変更を含め、参加期間の時間割をご確認ください。",
-    "fr": "Les excursions du week-end ont lieu en dehors des cours. Demandez les horaires de votre séjour et les éventuels changements liés aux jours fériés."
+    "fr": "Les excursions du week-end ont lieu en dehors des cours. Demandez les horaires de votre séjour et les éventuels changements liés aux jours fériés.",
+    "kk": "Демалыс күнгі экскурсиялар сабақ уақытына кірмейді. Мереке күндеріндегі өзгерістерді ескеріп, сапарыңызға сай кестені сұраңыз.",
+    "ms": "Lawatan hujung minggu di luar waktu kelas. Minta jadual bagi tarikh anda termasuk perubahan semasa cuti umum."
   },
   "03 · Beyond the classroom": {
     "zh": "03 · 课外体验",
     "ar": "03 · خارج الصف",
     "ko": "03 · 교실 밖에서",
     "ja": "03 · 教室の外で",
-    "fr": "03 · Après les cours"
+    "fr": "03 · Après les cours",
+    "kk": "03 · Сабақтан тыс",
+    "ms": "03 · Di luar kelas"
   },
   "Workshops, culture and weekend outings": {
     "zh": "工作坊、文化体验及周末出游",
     "ar": "ورش عمل وثقافة ورحلات نهاية الأسبوع",
     "ko": "워크숍과 문화 체험, 주말 나들이",
     "ja": "ワークショップ、文化体験、週末の遠足",
-    "fr": "Ateliers, culture et sorties du week-end"
+    "fr": "Ateliers, culture et sorties du week-end",
+    "kk": "Шеберлік сабақтары, мәдениет және демалыс күнгі саяхаттар",
+    "ms": "Bengkel, budaya dan lawatan hujung minggu"
   },
   "See examples of how the activities can feel. The illustrations are not a fixed itinerary; activities and venues vary by package and date.": {
     "zh": "了解活动示例。插图仅用于展示，不代表固定行程；活动与地点视方案和日期而定。",
     "ar": "تعرّف إلى أمثلة على الأنشطة. الرسوم توضيحية وليست برنامجاً ثابتاً، فالأنشطة وأماكنها تختلف باختلاف الباقة والتاريخ.",
     "ko": "그림은 활동 예시입니다. 프로그램과 날짜에 따라 활동과 장소가 달라집니다.",
     "ja": "イラストは活動の一例です。内容と訪問先はコースや日程により変わります。",
-    "fr": "Les illustrations donnent un aperçu des activités. Le programme et les lieux varient selon la formule et les dates."
+    "fr": "Les illustrations donnent un aperçu des activités. Le programme et les lieux varient selon la formule et les dates.",
+    "kk": "Суреттерде іс-шаралардың мысалдары берілген. Бағдарлама мен күнге қарай орындар мен іс-шаралар өзгеруі мүмкін.",
+    "ms": "Gambar menunjukkan contoh aktiviti. Aktiviti dan lokasi berbeza mengikut pakej dan tarikh."
   },
   "Workshops": {
     "zh": "工作坊",
     "ar": "ورش عمل",
     "ko": "워크숍",
     "ja": "ワークショップ",
-    "fr": "Ateliers"
+    "fr": "Ateliers",
+    "kk": "Шеберлік сабақтары",
+    "ms": "Bengkel"
   },
   "Make something together": {
     "zh": "一起动手创作",
     "ar": "ابتكروا شيئاً معاً",
     "ko": "함께 만들어요",
     "ja": "仲間と一緒に作ろう",
-    "fr": "Créer ensemble"
+    "fr": "Créer ensemble",
+    "kk": "Бірге жасайық",
+    "ms": "Berkarya bersama"
   },
   "Projects give children a reason to share ideas, describe their work and speak in front of a small group.": {
     "zh": "通过项目分享想法、介绍自己的作品，并在小组面前发言。",
     "ar": "تمنح المشاريع الأطفال فرصة لتبادل الأفكار ووصف أعمالهم والتحدّث أمام مجموعة صغيرة.",
     "ko": "아이디어를 나누고 작품을 설명하며 친구들 앞에서 발표합니다.",
     "ja": "アイデアを出し合い、作品を説明し、少人数の前で発表します。",
-    "fr": "Les enfants échangent leurs idées, décrivent leurs créations et les présentent en petit groupe."
+    "fr": "Les enfants échangent leurs idées, décrivent leurs créations et les présentent en petit groupe.",
+    "kk": "Балалар пікір алмасып, өз жұмыстарын түсіндіреді және шағын топ алдында сөйлейді.",
+    "ms": "Projek menggalakkan kanak-kanak berkongsi idea, menerangkan hasil kerja dan bercakap di hadapan kumpulan kecil."
   },
   "City discovery": {
     "zh": "城市探索",
     "ar": "اكتشاف المدينة",
     "ko": "도시 탐방",
     "ja": "街歩き",
-    "fr": "Découverte de la ville"
+    "fr": "Découverte de la ville",
+    "kk": "Қаланы аралау",
+    "ms": "Terokai bandar"
   },
   "Explore local culture": {
     "zh": "体验当地文化",
     "ar": "استكشف الثقافة المحلية",
     "ko": "현지 문화를 만나요",
     "ja": "現地の文化に触れよう",
-    "fr": "Explorer la culture locale"
+    "fr": "Explorer la culture locale",
+    "kk": "Жергілікті мәдениетпен танысу",
+    "ms": "Kenali budaya tempatan"
   },
   "A change of scene makes English practical: listening to a guide, asking questions and talking about what they saw.": {
     "zh": "在新环境里实践英语：听导览、提问，并聊聊所见所闻。",
     "ar": "يتيح المكان الجديد ممارسة الإنجليزية عملياً: الاستماع إلى المرشد وطرح الأسئلة والتحدّث عمّا شاهدوه.",
     "ko": "가이드의 설명을 듣고 질문하고 본 것을 이야기하며 영어를 사용합니다.",
     "ja": "ガイドの話を聞き、質問し、見たものについて英語で話します。",
-    "fr": "Les enfants pratiquent l’anglais en écoutant le guide, en posant des questions et en racontant leurs découvertes."
+    "fr": "Les enfants pratiquent l’anglais en écoutant le guide, en posant des questions et en racontant leurs découvertes.",
+    "kk": "Балалар гидті тыңдап, сұрақ қойып, көргендерін ағылшын тілінде әңгімелейді.",
+    "ms": "Kanak-kanak menggunakan bahasa Inggeris untuk mendengar penerangan pemandu pelancong, bertanya dan menceritakan pengalaman mereka."
   },
   "Weekend excursions": {
     "zh": "周末出游",
     "ar": "رحلات نهاية الأسبوع",
     "ko": "주말 나들이",
     "ja": "週末の遠足",
-    "fr": "Excursions du week-end"
+    "fr": "Excursions du week-end",
+    "kk": "Демалыс күнгі экскурсиялар",
+    "ms": "Lawatan hujung minggu"
   },
   "Go out with the group": {
     "zh": "和小组一起出游",
     "ar": "انطلق في رحلة جماعية",
     "ko": "다 함께 떠나요",
     "ja": "みんなで出かけよう",
-    "fr": "Partir en groupe"
+    "fr": "Partir en groupe",
+    "kk": "Топпен саяхаттау",
+    "ms": "Keluar bersama rakan"
   },
   "The activity add-on can include weekend excursions. Ask for the venue list, participation rules and what’s included for your week.": {
     "zh": "活动附加项目可能包括周末出游。请查询该周地点、参与规则以及包含的项目。",
     "ar": "قد تشمل باقة الأنشطة رحلات نهاية الأسبوع. اسأل عن المواقع وقواعد المشاركة وما تتضمنه باقة أسبوعك.",
     "ko": "추가 활동에 주말 나들이가 포함될 수 있습니다. 해당 주의 방문지, 참가 규정, 포함 사항을 확인하세요.",
     "ja": "追加の活動に週末の遠足が含まれる場合があります。参加週の訪問先、参加条件、費用に含まれる内容をご確認ください。",
-    "fr": "L’option activités peut inclure des excursions le week-end. Vérifiez les destinations, les conditions de participation et les prestations comprises pour votre semaine."
+    "fr": "L’option activités peut inclure des excursions le week-end. Vérifiez les destinations, les conditions de participation et les prestations comprises pour votre semaine.",
+    "kk": "Қосымша бағдарламаға демалыс күнгі экскурсиялар кіруі мүмкін. Баратын жерлерді, қатысу ережелерін және бағаға не кіретінін сұраңыз.",
+    "ms": "Aktiviti tambahan mungkin termasuk lawatan hujung minggu. Semak lokasi, syarat penyertaan dan perkara yang termasuk pada minggu pilihan anda."
   },
   "Examples from the English + Activities calendar": {
     "zh": "英语课及活动：行程示例",
     "ar": "أمثلة من جدول الإنجليزية مع الأنشطة",
     "ko": "영어·체험활동반 일정 예시",
     "ja": "英語＋アクティビティの日程例",
-    "fr": "Exemples du calendrier anglais et activités"
+    "fr": "Exemples du calendrier anglais et activités",
+    "kk": "Бағдарлама күнтізбесінен мысалдар",
+    "ms": "Contoh jadual bahasa Inggeris dan aktiviti"
   },
   "The itinerary currently lists a KL city tour on 29 December, workshops on 30 December and 13 January, and Port Dickson on 10 January. Activities depend on your week and can change. The Langkawi trip is optional; ask separately before booking.": {
     "zh": "目前的日程列有 12 月 29 日吉隆坡城市游、12 月 30 日和 1 月 13 日工作坊，以及 1 月 10 日波德申活动。活动因周次而异，可能调整。兰卡威行程为自选项目，请在预订前另行咨询。",
     "ar": "يتضمن الجدول الحالي جولة في كوالالمبور يوم 29 ديسمبر، وورشتي عمل في 30 ديسمبر و13 يناير، ورحلة إلى بورت ديكسون يوم 10 يناير. تختلف الأنشطة حسب الأسبوع وقد تتغيّر. رحلة لانكاوي اختيارية؛ اسأل عنها بشكل منفصل قبل الحجز.",
     "ko": "현재 12월 29일 시내 관광, 12월 30일과 1월 13일 워크숍, 1월 10일 포트딕슨 방문이 예정돼 있습니다. 주별 활동은 달라질 수 있습니다. 랑카위 여행은 선택 사항으로 예약 전에 별도 문의하세요.",
     "ja": "現時点では12月29日に市内観光、12月30日と1月13日にワークショップ、1月10日にポートディクソンを予定しています。内容は週により異なり、変更もあります。ランカウイ旅行は任意のため事前に別途お問い合わせください。",
-    "fr": "Le programme prévoit une visite de Kuala Lumpur le 29 décembre, des ateliers le 30 décembre et le 13 janvier et une sortie à Port Dickson le 10 janvier. Ces activités varient selon la semaine et peuvent changer. Le voyage à Langkawi est facultatif. Renseignez-vous séparément avant de réserver."
+    "fr": "Le programme prévoit une visite de Kuala Lumpur le 29 décembre, des ateliers le 30 décembre et le 13 janvier et une sortie à Port Dickson le 10 janvier. Ces activités varient selon la semaine et peuvent changer. Le voyage à Langkawi est facultatif. Renseignez-vous séparément avant de réserver.",
+    "kk": "Қазіргі кестеде 29 желтоқсанда қалаға экскурсия, 30 желтоқсан мен 13 қаңтарда шеберлік сабақтары, 10 қаңтарда Порт-Диксонға сапар бар. Іс-шаралар аптаға қарай өзгеруі мүмкін. Лангкавиге сапар міндетті емес, брондау алдында бөлек сұраңыз.",
+    "ms": "Jadual semasa menyenaraikan lawatan bandar Kuala Lumpur pada 29 Disember, bengkel pada 30 Disember dan 13 Januari serta lawatan ke Port Dickson pada 10 Januari. Aktiviti bergantung pada minggu dan boleh berubah. Lawatan ke Langkawi ialah pilihan. Sila tanya secara berasingan sebelum menempah."
   },
   "04 · Stay nearby": {
     "zh": "04 · 住在营地附近",
     "ar": "04 · السكن قريباً",
     "ko": "04 · 가까운 숙소",
     "ja": "04 · 近くに泊まる",
-    "fr": "04 · Se loger à proximité"
+    "fr": "04 · Se loger à proximité",
+    "kk": "04 · Жақын жерден баспана табу",
+    "ms": "04 · Menginap berdekatan"
   },
   "Family apartments near the KLCC camp": {
     "zh": "KLCC 营地周边的家庭公寓",
     "ar": "شقق عائلية قرب المخيم في منطقة KLCC",
     "ko": "KLCC 캠프 근처 가족용 아파트",
     "ja": "KLCCの会場に近い家族向けアパートメント",
-    "fr": "Appartements familiaux près du camp de KLCC"
+    "fr": "Appartements familiaux près du camp de KLCC",
+    "kk": "KLCC лагеріне жақын отбасылық пәтерлер",
+    "ms": "Apartmen keluarga berhampiran kem KLCC"
   },
   "The English + Activities venue is at Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur. Confirm the class venue for your chosen package before booking a stay.": {
     "zh": "英语课及活动设在 Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur。预订住宿前，请确认所选方案的上课地点。",
     "ar": "يقام برنامج الإنجليزية مع الأنشطة في ميغان أفنيو 1، شارع مايانغ ساري، هامبشير بارك، كوالالمبور 50450. تأكّد من موقع الدروس لبرنامجك قبل الحجز.",
     "ko": "영어·체험활동반 수업 장소는 Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur입니다. 숙소 예약 전에 신청한 과정의 수업 장소를 확인하세요.",
     "ja": "英語＋アクティビティの会場はMegan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpurです。宿泊予約前に参加コースの会場をご確認ください。",
-    "fr": "Les cours de la formule anglais et activités ont lieu à Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur. Confirmez le lieu de votre formule avant de réserver votre logement."
+    "fr": "Les cours de la formule anglais et activités ont lieu à Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur. Confirmez le lieu de votre formule avant de réserver votre logement.",
+    "kk": "Ағылшын тілі және іс-шаралар бағдарламасының мекенжайы — Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur. Баспана брондамас бұрын сабақ өтетін орынды нақтылаңыз.",
+    "ms": "Program bahasa Inggeris dan aktiviti diadakan di Megan Avenue 1, Jalan Mayang Sari, Hampshire Park, 50450 Kuala Lumpur. Sahkan lokasi kelas sebelum menempah penginapan."
   },
   "Start at the camp": {
     "zh": "从营地出发",
     "ar": "ابدأ عند مقر المخيم",
     "ko": "캠프에서 출발",
     "ja": "キャンプ会場から出発",
-    "fr": "Départ du camp"
+    "fr": "Départ du camp",
+    "kk": "Лагерьден шығу",
+    "ms": "Bertolak dari kem"
   },
   "Megan Avenue 1 · KLCC area": {
     "zh": "Megan Avenue 1 · KLCC 区域",
     "ar": "ميغان أفنيو 1 · منطقة KLCC",
     "ko": "Megan Avenue 1 · KLCC 일대",
     "ja": "Megan Avenue 1 · KLCC地区",
-    "fr": "Megan Avenue 1 · quartier de KLCC"
+    "fr": "Megan Avenue 1 · quartier de KLCC",
+    "kk": "Megan Avenue 1 · KLCC маңы",
+    "ms": "Megan Avenue 1 · kawasan KLCC"
   },
   "Head to your apartment": {
     "zh": "前往你的公寓",
     "ar": "اتجه إلى شقتك",
     "ko": "숙소로 이동",
     "ja": "宿泊先へ",
-    "fr": "Vers votre appartement"
+    "fr": "Vers votre appartement",
+    "kk": "Пәтерге бару",
+    "ms": "Ke apartmen anda"
   },
   "Agile or Axon · Bukit Bintang": {
     "zh": "Agile 或 Axon · 武吉免登",
     "ar": "أجايل أو أكسون · بوكيت بينتانغ",
     "ko": "Agile 또는 Axon · 부킷 빈탕",
     "ja": "AgileまたはAxon · ブキッ・ビンタン",
-    "fr": "Agile ou Axon · Bukit Bintang"
+    "fr": "Agile ou Axon · Bukit Bintang",
+    "kk": "Agile немесе Axon · Bukit Bintang",
+    "ms": "Agile atau Axon · Bukit Bintang"
   },
   "Agile Bukit Bintang": {
     "zh": "Agile Bukit Bintang",
     "ar": "أجايل بوكيت بينتانغ",
     "ko": "Agile Bukit Bintang",
     "ja": "Agile Bukit Bintang",
-    "fr": "Agile Bukit Bintang"
+    "fr": "Agile Bukit Bintang",
+    "kk": "Agile Bukit Bintang",
+    "ms": "Agile Bukit Bintang"
   },
   "Jalan Bukit Bintang · near TRX": {
     "zh": "Jalan Bukit Bintang · TRX 附近",
     "ar": "شارع بوكيت بينتانغ · قرب TRX",
     "ko": "Jalan Bukit Bintang · TRX 인근",
     "ja": "Jalan Bukit Bintang · TRX近く",
-    "fr": "Jalan Bukit Bintang · près de TRX"
+    "fr": "Jalan Bukit Bintang · près de TRX",
+    "kk": "Jalan Bukit Bintang · TRX маңы",
+    "ms": "Jalan Bukit Bintang · berhampiran TRX"
   },
   "A central base with studio and multi-bedroom options. Check sleeping arrangements and guest limits by unit.": {
     "zh": "地处市中心，有开间和多卧室户型。请按房型核对床位安排和入住人数上限。",
     "ar": "موقع مركزي يضم استوديوهات وشققاً بعدة غرف. تحقّق من ترتيبات النوم والحد الأقصى للضيوف في كل وحدة.",
     "ko": "도심에 있으며 원룸부터 침실이 여러 개인 객실까지 있습니다. 객실별 침구와 정원을 확인하세요.",
     "ja": "中心部の物件で、ワンルームから複数の寝室があるタイプまで選べます。寝具と定員をご確認ください。",
-    "fr": "En centre-ville, du studio à l’appartement de plusieurs chambres. Vérifiez les couchages et la capacité de chaque logement."
+    "fr": "En centre-ville, du studio à l’appartement de plusieurs chambres. Vérifiez les couchages et la capacité de chaque logement.",
+    "kk": "Қала орталығында студиялар мен бірнеше жатын бөлмесі бар пәтерлер ұсынылады. Төсек саны мен қонақтар санын нақтылаңыз.",
+    "ms": "Pilihan studio dan apartmen dengan beberapa bilik tidur di pusat bandar. Semak susunan katil dan had tetamu bagi setiap unit."
   },
   "View photos & units": {
     "zh": "查看房间照片及户型",
     "ar": "اعرض الصور والوحدات",
     "ko": "사진과 객실 보기",
     "ja": "写真・客室を見る",
-    "fr": "Photos et logements"
+    "fr": "Photos et logements",
+    "kk": "Суреттер мен пәтерлер",
+    "ms": "Lihat gambar dan unit"
   },
   "Directions from camp": {
     "zh": "从营地导航",
     "ar": "الاتجاهات من المخيم",
     "ko": "캠프에서 오는 길",
     "ja": "会場からの経路",
-    "fr": "Itinéraire depuis le camp"
+    "fr": "Itinéraire depuis le camp",
+    "kk": "Лагерьден баратын жол",
+    "ms": "Arah dari kem"
   },
   "Axon Bukit Bintang": {
     "zh": "Axon Bukit Bintang",
     "ar": "أكسون بوكيت بينتانغ",
     "ko": "Axon Bukit Bintang",
     "ja": "Axon Bukit Bintang",
-    "fr": "Axon Bukit Bintang"
+    "fr": "Axon Bukit Bintang",
+    "kk": "Axon Bukit Bintang",
+    "ms": "Axon Bukit Bintang"
   },
   "Jalan Walter Granier · Bukit Bintang": {
     "zh": "Jalan Walter Granier · 武吉免登",
     "ar": "شارع والتر غرانييه · بوكيت بينتانغ",
     "ko": "Jalan Walter Granier · 부킷 빈탕",
     "ja": "Jalan Walter Granier · ブキッ・ビンタン",
-    "fr": "Jalan Walter Granier · quartier de Bukit Bintang"
+    "fr": "Jalan Walter Granier · quartier de Bukit Bintang",
+    "kk": "Jalan Walter Granier · Bukit Bintang",
+    "ms": "Jalan Walter Granier · Bukit Bintang"
   },
   "A short-stay option near Pavilion. Open the listing to review photos and unit details before picking dates.": {
     "zh": "靠近 Pavilion 的短住选择。确定日期前，请查看房源照片及户型详情。",
     "ar": "خيار للإقامة القصيرة بالقرب من بافيليون. راجع صور الوحدة وتفاصيلها قبل اختيار التواريخ.",
     "ko": "파빌리온 근처 단기 숙소입니다. 일정을 정하기 전에 사진과 객실 정보를 확인하세요.",
     "ja": "パビリオン近くの短期滞在向け物件です。日程を決める前に写真と客室情報をご覧ください。",
-    "fr": "Pour un court séjour près du centre commercial Pavilion. Consultez les photos et le descriptif avant de choisir vos dates."
+    "fr": "Pour un court séjour près du centre commercial Pavilion. Consultez les photos et le descriptif avant de choisir vos dates.",
+    "kk": "Pavilion маңындағы қысқа мерзімді баспана. Күндерді таңдамай тұрып суреттері мен сипаттамасын қараңыз.",
+    "ms": "Penginapan jangka pendek berhampiran Pavilion. Lihat gambar dan butiran unit sebelum memilih tarikh."
   },
   "Room photos are from the property listings. Actual unit, prices and availability depend on your dates. Check travel time on Maps at your usual drop-off hour; traffic varies.": {
     "zh": "房间照片来自房源页面。实际房型、价格与空房取决于日期。请按通常送孩子上课的时段查地图；车程受交通影响。",
     "ar": "الصور من إعلانات الوحدات. تعتمد الوحدة الفعلية والأسعار والتوافر على تواريخك. تحقّق من وقت التنقل على الخرائط في ساعة توصيل طفلك؛ فالازدحام يتغيّر.",
     "ko": "사진은 숙소 소개 페이지에서 가져왔습니다. 실제 객실, 요금, 예약 가능 여부는 날짜에 따라 달라집니다. 교통량을 고려해 등원 시간대의 이동 시간을 지도에서 확인하세요.",
     "ja": "写真は物件掲載時のものです。部屋、料金、空室は日程により異なります。渋滞を考慮し、送迎時間帯の所要時間を地図でご確認ください。",
-    "fr": "Les photos proviennent des annonces. Le logement, les tarifs et les disponibilités dépendent des dates. La circulation varie. Vérifiez la durée du trajet sur Maps à l’heure où vous déposez votre enfant."
+    "fr": "Les photos proviennent des annonces. Le logement, les tarifs et les disponibilités dépendent des dates. La circulation varie. Vérifiez la durée du trajet sur Maps à l’heure où vous déposez votre enfant.",
+    "kk": "Суреттер хабарландырулардан алынған. Пәтер, баға және бос орындар күндерге байланысты. Кептелісті ескеріп, таңертеңгі жол уақытын картадан тексеріңіз.",
+    "ms": "Gambar diambil daripada iklan penginapan. Unit, harga dan kekosongan bergantung pada tarikh. Semak masa perjalanan di peta pada waktu menghantar anak kerana keadaan trafik berubah."
   },
   "Browse NextGenz accommodation": {
     "zh": "浏览 NextGenz 住宿",
     "ar": "تصفّح خيارات السكن لدى نكست جينز",
     "ko": "NextGenz 숙소 둘러보기",
     "ja": "NextGenzの宿泊施設を見る",
-    "fr": "Voir les logements NextGenz"
+    "fr": "Voir les logements NextGenz",
+    "kk": "NextGenz баспаналарын қарау",
+    "ms": "Lihat penginapan NextGenz"
   },
   "Ask about camp + stay": {
     "zh": "咨询营费和住宿",
     "ar": "اسأل عن المخيم والسكن",
     "ko": "캠프와 숙소 함께 문의하기",
     "ja": "キャンプと宿泊を相談する",
-    "fr": "Se renseigner sur le camp et le logement"
+    "fr": "Se renseigner sur le camp et le logement",
+    "kk": "Лагерь мен баспана туралы сұрау",
+    "ms": "Tanya tentang kem dan penginapan"
   },
   "Questions from parents": {
     "zh": "家长常见问题",
     "ar": "أسئلة الأهل",
     "ko": "학부모가 자주 묻는 질문",
     "ja": "保護者の方からよくある質問",
-    "fr": "Questions des parents"
+    "fr": "Questions des parents",
+    "kk": "Ата-аналар жиі қоятын сұрақтар",
+    "ms": "Soalan lazim ibu bapa"
   },
   "Which dates and ages are accepted?": {
     "zh": "有哪些日期和年龄要求？",
     "ar": "ما المواعيد والأعمار المقبولة؟",
     "ko": "몇 살부터 언제 참가할 수 있나요?",
     "ja": "何歳から、どの日程で参加できますか？",
-    "fr": "Quel groupe convient à mon enfant ?"
+    "fr": "Quel groupe convient à mon enfant ?",
+    "kk": "Қай күндері және қай жастан қатысуға болады?",
+    "ms": "Apakah tarikh dan had umur yang tersedia?"
   },
   "Send your preferred dates and your child’s age. We’ll check age placement, available starts and lesson schedules for the options that fit.": {
     "zh": "请发送意向日期及孩子的年龄。我们会核对适合的年龄分班、可选开课日及课程安排。",
     "ar": "أرسل تواريخك المفضلة وعمر طفلك. سنتحقق من الفئة العمرية ومواعيد البدء والجداول للبرامج المناسبة.",
     "ko": "겨울방학에 맞춰 1주부터 참가할 수 있습니다. 자녀의 나이와 영어 수준, 방학 일정과 귀국 날짜를 알려 주시면 배정 반과 개강일, 잔여석, 시간표를 확인해 드립니다.",
     "ja": "冬休みに合わせて1週間から参加できます。年齢、英語力、学校の休みと帰国予定日をお知らせください。対象クラス、開始日、空席、時間割を確認します。",
-    "fr": "Indiquez son âge, son niveau d’anglais et vos dates. Nous vérifierons le groupe, les places et les horaires."
+    "fr": "Indiquez son âge, son niveau d’anglais et vos dates. Nous vérifierons le groupe, les places et les horaires.",
+    "kk": "Балаңыздың жасын және сапар күндерін жіберіңіз. Біз тобын, бос орындар мен сабақ кестесін тексереміз.",
+    "ms": "Beritahu kami tarikh pilihan dan umur anak anda. Kami akan menyemak kumpulan, kekosongan dan jadual kelas yang sesuai."
   },
   "What’s included in the price?": {
     "zh": "价格包含什么？",
     "ar": "ما الذي يشمله السعر؟",
     "ko": "참가비에는 무엇이 포함되나요?",
     "ja": "参加費には何が含まれますか？",
-    "fr": "Que comprend le tarif ?"
+    "fr": "Que comprend le tarif ?",
+    "kk": "Бағаға не кіреді?",
+    "ms": "Apakah yang termasuk dalam yuran?"
   },
   "Registration is included in these four-week options. Study materials and outings depend on the package. We’ll separate included items and optional extras in your quote.": {
     "zh": "这些四周方案均包含注册费。教材与出游视方案而定，我们会在报价中分列包含项和可选额外项目。",
     "ar": "يشمل التسجيل خيارات الأسابيع الأربعة هذه. وتتوقف المواد والرحلات على الباقة. سنبيّن لك ما يشمله السعر وما يُضاف اختيارياً.",
     "ko": "등록비는 포함됩니다. 교재비와 외부 활동비는 과정마다 다릅니다. 견적서에 기본 비용과 선택 사항을 구분해 안내해 드립니다.",
     "ja": "登録料は含まれます。教材費や外出費はコースによって異なります。見積書では基本料金に含まれる項目と追加料金を分けてご案内します。",
-    "fr": "L’inscription est comprise. Le matériel et les sorties dépendent de la formule. Le devis précise les suppléments."
+    "fr": "L’inscription est comprise. Le matériel et les sorties dépendent de la formule. Le devis précise les suppléments.",
+    "kk": "Тіркелу ақысы кіреді. Материалдар мен экскурсиялар бағдарламаға байланысты. Есепте қосымша төлемдерді бөлек көрсетеміз.",
+    "ms": "Pendaftaran termasuk dalam yuran. Bahan pembelajaran dan lawatan bergantung pada pakej. Sebut harga akan membezakan kos asas daripada pilihan tambahan."
   },
   "Who supervises the children?": {
     "zh": "谁负责照护孩子？",
     "ar": "من يشرف على الأطفال؟",
     "ko": "수업과 외부 활동 중 누가 아이를 인솔하나요?",
     "ja": "授業や校外活動中の見守りはどうなりますか？",
-    "fr": "Comment les enfants sont-ils encadrés ?"
+    "fr": "Comment les enfants sont-ils encadrés ?",
+    "kk": "Балаларды кім қадағалайды?",
+    "ms": "Siapakah yang mengawasi kanak-kanak?"
   },
   "Before booking, request written supervision arrangements for classes and outings, including any guardian requirements and the emergency contact.": {
     "zh": "预订前请索取上课和外出的书面照护安排，包括监护人要求及紧急联系人。",
     "ar": "قبل الحجز، اطلب تفاصيل الإشراف خلال الدروس والرحلات مكتوبة، بما في ذلك شروط وجود ولي أمر ومعلومات الاتصال في الطوارئ.",
     "ko": "예약 전에 인솔 방식, 보호자 동행 요건, 비상 연락처, 점심 및 픽업 규정을 서면으로 확인하세요.",
     "ja": "予約前に、授業・校外活動時の見守り体制、保護者同伴の要否、緊急連絡先、昼食、送迎時の引き渡しルールを書面でご確認ください。",
-    "fr": "Demandez par écrit les modalités d’encadrement en classe et lors des sorties, les règles de prise en charge, les repas et le contact d’urgence."
+    "fr": "Demandez par écrit les modalités d’encadrement en classe et lors des sorties, les règles de prise en charge, les repas et le contact d’urgence.",
+    "kk": "Сабақ пен экскурсиядағы бақылау тәртібін, ата-ананың қатысу қажеттілігін және шұғыл байланыс нөмірін жазбаша сұраңыз.",
+    "ms": "Sebelum menempah, minta pengesahan bertulis tentang pengawasan di dalam kelas dan semasa lawatan, keperluan penjaga serta nombor kecemasan."
   },
   "Can you help with our family’s stay?": {
     "zh": "可以协助安排家庭住宿吗？",
     "ar": "هل تساعدوننا في سكن العائلة؟",
     "ko": "가족 숙소나 공항 이동도 상담할 수 있나요?",
     "ja": "家族の宿泊先も相談できますか？",
-    "fr": "Le logement et les transferts sont-ils inclus ?"
+    "fr": "Le logement et les transferts sont-ils inclus ?",
+    "kk": "Отбасымызға баспана табуға көмектесесіздер ме?",
+    "ms": "Bolehkah anda membantu mencari penginapan keluarga?"
   },
   "Yes. Mention if you need separate accommodation or airport transfers when you ask for the camp quote.": {
     "zh": "可以。如需单独安排住宿或机场接送，请在索取营费报价时告知。",
     "ar": "نعم. أخبرنا عند طلب عرض المخيم إذا احتجت إلى سكن مستقل أو خدمة نقل من المطار.",
     "ko": "숙소나 공항 이동이 필요하면 견적 요청에 함께 적어 주세요. 패키지에 포함된 항목과 별도 비용을 구분해 확인하세요.",
     "ja": "宿泊や空港送迎が必要な場合は、お見積もりの際にお知らせください。宿泊料金はキャンプ費用とは別です。",
-    "fr": "Le logement est séparé. Précisez si vous en avez besoin ou si vous souhaitez un transfert depuis l’aéroport."
+    "fr": "Le logement est séparé. Précisez si vous en avez besoin ou si vous souhaitez un transfert depuis l’aéroport.",
+    "kk": "Иә. Бағаны сұрағанда баспана немесе әуежай трансфері қажет екенін айтыңыз.",
+    "ms": "Ya. Beritahu kami jika anda memerlukan penginapan atau pengangkutan lapangan terbang semasa meminta sebut harga kem."
   },
   "Plan your visit": {
     "zh": "规划出行",
     "ar": "خطّط لزيارتك",
     "ko": "방문 준비",
     "ja": "渡航の準備",
-    "fr": "Préparer votre séjour"
+    "fr": "Préparer votre séjour",
+    "kk": "Сапарды жоспарлау",
+    "ms": "Rancang perjalanan"
   },
   "Find the right camp for your child": {
     "zh": "为孩子选择适合的冬令营",
     "ar": "اعثر على المخيم المناسب لطفلك",
     "ko": "자녀에게 맞는 캠프 문의",
     "ja": "お子さまに合うコースを相談する",
-    "fr": "Demander un devis pour votre enfant"
+    "fr": "Demander un devis pour votre enfant",
+    "kk": "Балаңызға лайықты лагерьді таңдаңыз",
+    "ms": "Cari kem yang sesuai untuk anak anda"
   },
   "Tell NextGenz your child’s age and English level, travel dates, preferred course length and whether a parent is travelling. We’ll confirm class placement, availability and the full quote before you book.": {
     "zh": "向 NextGenz 提供孩子年龄、英语水平、出行日期、意向时长，以及是否有家长同行。我们会在预订前确认分班、名额和完整报价。",
     "ar": "أخبر نكست جينز بعمر طفلك ومستواه في الإنجليزية وتواريخ السفر والمدة المفضّلة وما إذا كان أحد الوالدين سيرافقه. سنؤكّد الصف والتوافر والسعر الإجمالي قبل الحجز.",
     "ko": "자녀의 나이와 영어 수준, 여행 날짜, 희망 수강 기간과 보호자 동행 여부를 알려 주세요. 예약 전에 배정 반과 잔여석, 총비용을 안내해 드립니다.",
     "ja": "お子さまの年齢と英語力、渡航日程、希望週数、保護者の同行予定をお知らせください。お申し込み前にクラス、空席、総額をご案内します。",
-    "fr": "Indiquez l’âge et le niveau d’anglais de votre enfant, vos dates et la durée souhaitée. Précisez si un parent l’accompagne. Nous confirmerons le groupe, les disponibilités et le devis complet avant la réservation."
+    "fr": "Indiquez l’âge et le niveau d’anglais de votre enfant, vos dates et la durée souhaitée. Précisez si un parent l’accompagne. Nous confirmerons le groupe, les disponibilités et le devis complet avant la réservation.",
+    "kk": "Балаңыздың жасын, ағылшын тілі деңгейін, сапар күндерін, оқу ұзақтығын және ата-анасы бірге баратынын хабарлаңыз. Брондау алдында топты, бос орынды және толық құнын растаймыз.",
+    "ms": "Nyatakan umur dan tahap bahasa Inggeris anak, tarikh perjalanan, tempoh kursus dan sama ada ibu bapa turut serta. Kami akan mengesahkan kumpulan, kekosongan dan jumlah kos sebelum anda menempah."
   },
   "Ask NextGenz on WhatsApp": {
     "zh": "通过 WhatsApp 咨询 NextGenz",
     "ar": "اسأل نكست جينز على واتساب",
     "ko": "WhatsApp으로 일정 문의",
     "ja": "WhatsAppで日程・空席を確認",
-    "fr": "Vérifier les dates sur WhatsApp"
+    "fr": "Vérifier les dates sur WhatsApp",
+    "kk": "NextGenz орталығына WhatsApp арқылы жазу",
+    "ms": "Hubungi NextGenz melalui WhatsApp"
   },
   "Comic illustration of children with a map exploring Kuala Lumpur": {
     "zh": "孩子们拿着地图探索吉隆坡的插图",
     "ar": "رسم توضيحي لأطفال يستكشفون كوالالمبور بمساعدة خريطة",
     "ko": "지도를 보며 쿠알라룸푸르를 탐험하는 아이들",
     "ja": "地図を見ながらクアラルンプールを探検する子どもたち",
-    "fr": "Des enfants explorent Kuala Lumpur avec une carte"
+    "fr": "Des enfants explorent Kuala Lumpur avec une carte",
+    "kk": "Куала-Лумпурды картамен аралаған балалар",
+    "ms": "Kanak-kanak meneroka Kuala Lumpur dengan peta"
   },
   "Camp details": {
     "zh": "营地详情",
     "ar": "تفاصيل المخيم",
     "ko": "캠프 상세 안내",
     "ja": "キャンプの詳細",
-    "fr": "Détails du séjour"
+    "fr": "Détails du séjour",
+    "kk": "Лагерь туралы мәлімет",
+    "ms": "Butiran kem"
   },
   "Illustration of children practising English in a group": {
     "zh": "孩子们分组练习英语的插图",
     "ar": "رسم لأطفال يمارسون الإنجليزية ضمن مجموعة",
     "ko": "모둠별로 영어를 연습하는 어린이들",
     "ja": "グループで英語を練習する子どもたち",
-    "fr": "Des enfants pratiquent l’anglais en groupe"
+    "fr": "Des enfants pratiquent l’anglais en groupe",
+    "kk": "Топта ағылшын тілін үйреніп жатқан балалар",
+    "ms": "Kanak-kanak berlatih bahasa Inggeris dalam kumpulan"
   },
   "Camp to accommodation location guide": {
     "zh": "营地到住宿路线指南",
     "ar": "دليل الطريق من المخيم إلى السكن",
     "ko": "캠프에서 숙소까지 이동 안내",
     "ja": "会場から宿泊先までの案内",
-    "fr": "Trajet du camp au logement"
+    "fr": "Trajet du camp au logement",
+    "kk": "Лагерьден баспанаға дейінгі жол",
+    "ms": "Laluan dari kem ke penginapan"
   },
   "Apartment interior shown in NextGenz’s Agile Bukit Bintang listing": {
     "zh": "NextGenz 的 Agile Bukit Bintang 房源内景",
     "ar": "صورة داخلية من إعلان أجايل بوكيت بينتانغ لدى نكست جينز",
     "ko": "NextGenz에 소개된 Agile Bukit Bintang 객실 내부",
     "ja": "NextGenz掲載のAgile Bukit Bintangの室内",
-    "fr": "Intérieur d’un appartement Agile Bukit Bintang proposé par NextGenz"
+    "fr": "Intérieur d’un appartement Agile Bukit Bintang proposé par NextGenz",
+    "kk": "Agile Bukit Bintang пәтерінің ішкі көрінісі",
+    "ms": "Ruang dalaman apartmen Agile Bukit Bintang"
   },
   "Apartment interior shown in NextGenz’s Axon Bukit Bintang listing": {
     "zh": "NextGenz 的 Axon Bukit Bintang 房源内景",
     "ar": "صورة داخلية من إعلان أكسون بوكيت بينتانغ لدى نكست جينز",
     "ko": "NextGenz에 소개된 Axon Bukit Bintang 객실 내부",
     "ja": "NextGenz掲載のAxon Bukit Bintangの室内",
-    "fr": "Intérieur d’un appartement Axon Bukit Bintang proposé par NextGenz"
+    "fr": "Intérieur d’un appartement Axon Bukit Bintang proposé par NextGenz",
+    "kk": "Axon Bukit Bintang пәтерінің ішкі көрінісі",
+    "ms": "Ruang dalaman apartmen Axon Bukit Bintang"
   }
 }
