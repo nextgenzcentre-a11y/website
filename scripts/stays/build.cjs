@@ -19,7 +19,7 @@ const regionUrl = id => `/services/stays/${id}.html`;
 const currentSlugs = {'quill-residences':'quill-residence','arden-one-bukit-senyum':'arden-obs'};
 const propertyUrl = id => `/services/stays/${currentSlugs[id] || id}.html`;
 const partnerBooking = 'https://stay.naibnb.com/book/nextgenz-centr-bh3jec';
-const nightlyOffer = 'Book through NextGenz Centre for 30% off each night’s room rate during NaiBnb’s activation promotion.';
+const nightlyOffer = 'Check current NextGenz partner rates for your dates. Cleaning fees and applicable taxes are separate.';
 function partnerLink(label = 'Choose dates and book') {
   return `<a class="btn" href="${partnerBooking}" rel="sponsored noopener noreferrer" target="_blank">${esc(label)}</a>`;
 }
@@ -112,7 +112,7 @@ function booking(topic, status) {
   }
   return `<section id="stayEnquiry" class="booking"><div class="wrap">
     <h2>Book at the NextGenz nightly rate</h2>
-    <p>${esc(nightlyOffer)} Choose your dates to see the discounted room price. Your booking total includes any applicable fees and taxes.</p>
+    <p>${esc(nightlyOffer)} Review the full booking total at checkout.</p>
     <div class="actions">${partnerLink()}${bookingLink(topic, 'Book now on WhatsApp', 'btn outline partner-link')}</div>
     <p class="rate-note"><a href="${hub}#how-to-book">How to book through NextGenz Centre</a></p>
   </div></section>`;
@@ -121,10 +121,10 @@ function bookingGuide() {
   return section('how-to-book', 'NextGenz Centre × NaiBnb', 'How to book your apartment in Malaysia', `
     <div class="booking-guide">
       <div>
-        <p class="section-lead"><strong>Save 30% on each night’s room rate.</strong> NaiBnb applies the 25% NextGenz partner rate plus an activation promotion worth another 5% of the original room rate. Your search shows the rate for your dates. Cleaning fees and applicable taxes are calculated separately at checkout.</p>
+        <p class="section-lead"><strong>Check current NextGenz partner rates for your dates.</strong> Cleaning fees and applicable taxes are separate. Your search shows the rate for your dates.</p>
         <ol class="booking-steps">
           <li><h3>Choose your dates</h3><p>Open the NextGenz partner booking page. Choose your check-in and check-out dates and select <strong>Search</strong>. Set the guest count and filter by city, building or beds.</p></li>
-          <li><h3>Choose an apartment</h3><p>Compare the photos and the discounted nightly prices. Select <strong>Add</strong>. If several units share a layout, use <strong>Want a specific room number?</strong> and <strong>Pick</strong> to request one.</p></li>
+          <li><h3>Choose an apartment</h3><p>Compare the photos and the live partner nightly prices. Select <strong>Add</strong>. If several units share a layout, use <strong>Want a specific room number?</strong> and <strong>Pick</strong> to request one.</p></li>
           <li><h3>Review the total and pay</h3><p>Select <strong>Proceed to checkout</strong>. Enter your name, email, phone and guest details. Review the room price, fees and applicable taxes, then choose from the payment options offered for your booking. NaiBnb sends the confirmation to your email.</p></li>
         </ol>
         <div class="actions">${partnerLink()}${bookingLink('an apartment in Malaysia', 'Ask on WhatsApp', 'btn outline')}</div>
@@ -183,7 +183,7 @@ function renderHub() {
       <p class="intro">Find a furnished apartment for a campus visit, your first weeks in Malaysia, or a family stay. Explore real rooms and check rates for your dates.</p>
       <div class="actions">${partnerLink('Check dates & prices')}${link('#apartments','Browse apartments','btn outline')}</div>
       <a class="collection-textlink" href="#how-to-book">See how booking works <span aria-hidden="true">↗</span></a>
-      <p class="collection-offer"><b>30% off nightly room rates</b> during the partner promotion. Cleaning fees and applicable taxes are separate.</p>
+      <p class="collection-offer"><b>Check current NextGenz partner rates for your dates.</b> Cleaning fees and applicable taxes are separate.</p>
     </div><div class="collection-photos" role="group" aria-label="Featured apartments">
       ${gallery(agile,'Agile Bukit Bintang · Near TRX')}
       ${gallery(axon,'Axon Bukit Bintang · Near Pavilion')}
@@ -196,7 +196,7 @@ function renderHub() {
     +bookingGuide()
     +section('arrival','For students and visiting families','Plan your first weeks',`<div class="related">${link('/guides/first-weeks-accommodation-malaysia.html','Your first weeks in Malaysia','pill')}${link('/guides/choosing-student-apartment-malaysia.html','How to choose a student apartment','pill')}${link('/guides/furnished-apartments-for-students-malaysia.html','What a furnished apartment includes','pill')}</div><details class="faq"><summary>Do the photos show the apartment I choose?</summary><p>Each design has its own NG reference and gallery. Include that reference when booking so we can check the same apartment for your dates.</p></details><details class="faq"><summary>Can I check prices before I travel?</summary><p>Yes. Enter your dates on the NextGenz partner booking page, or send them on WhatsApp with the guest count and your preferred apartment.</p></details>`)
     +booking('an apartment in Malaysia');
-  frame({url:hub,title:'Student Accommodation in Malaysia | NextGenz 30% Nightly Offer',description:'Book furnished short-stay apartments in Kuala Lumpur, Bandar Sunway and Genting Highlands for students and families. Save 30% on room rates during the promotion.',crumbs,photo:pic,body,credits:Object.values(regionMedia).map(a=>a[0]),map:true,entity:{'@type':'ItemList',name:'Apartment guides in Malaysia',itemListElement:catalogue.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:origin+propertyUrl(p.slug)}))}});
+  frame({url:hub,title:'Student Accommodation in Malaysia | NextGenz Partner Rates',description:'Book furnished short-stay apartments in Kuala Lumpur, Bandar Sunway and Genting Highlands for students and families. Check current partner rates for your dates; cleaning fees and applicable taxes are separate.',crumbs,photo:pic,body,credits:Object.values(regionMedia).map(a=>a[0]),map:true,entity:{'@type':'ItemList',name:'Apartment guides in Malaysia',itemListElement:catalogue.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:origin+propertyUrl(p.slug)}))}});
 }
 function renderRegion(id,r) {
   const name=regionNames[id], url=regionUrl(id), crumbs=[homeCrumb,stayCrumb,regionCrumb(id)];
