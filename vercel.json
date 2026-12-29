@@ -175,7 +175,7 @@
     },
     {
       "source": "/registerasagent",
-      "destination": "/portal-app.html"
+      "destination": "/agent-registration.html"
     },
     {
       "source": "/registerstudent",
@@ -183,7 +183,7 @@
     },
     {
       "source": "/registeragent",
-      "destination": "/portal-app.html"
+      "destination": "/agent-registration.html"
     }
   ],
   "buildCommand": "bash scripts/public-build/vercel-build.sh",
