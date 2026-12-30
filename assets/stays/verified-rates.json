@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "source": "https://stay.naibnb.com/book/nextgenz-centr-bh3jec",
+  "currency": "MYR",
+  "checkedAt": "2026-12-30T14:38:00+08:00",
+  "expiresAt": "2026-12-31T14:38:00+08:00",
+  "checkIn": "2027-01-05",
+  "checkOut": "2027-01-06",
+  "guests": 2,
+  "nights": 1,
+  "rows": [
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-001-V04",
+      "type": "Executive Studio Apartment",
+      "priceSen": 8700,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-001-V02",
+      "type": "Premium Studio Apartment",
+      "priceSen": 9225,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-001-V01",
+      "type": "Studio Apartment 2",
+      "priceSen": 9750,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-002-V04",
+      "type": "Executive 1-Bedroom Apartment (2)",
+      "priceSen": 12900,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-002-V07",
+      "type": "Executive 1-Bedroom Apartment",
+      "priceSen": 12900,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-002-V05",
+      "type": "Premium 1-Bedroom Apartment",
+      "priceSen": 12900,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-003-V10",
+      "type": "Standard 2-Bedroom Apartment with 1B",
+      "priceSen": 14175,
+      "scope": "individual"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-003-V07",
+      "type": "Deluxe 2-Bedroom Apartment with 1 Bath",
+      "priceSen": 14700,
+      "scope": "individual"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-003-V06",
+      "type": "Executive 2-Bedroom Apartment with 1 Bath",
+      "priceSen": 15225,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-003-V04",
+      "type": "Premium 2-Bedroom Apartment with 1 Bathroom",
+      "priceSen": 16350,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-003-V08",
+      "type": "Executive 2-Bedroom Apartment with 2 Baths",
+      "priceSen": 18525,
+      "scope": "category"
+    },
+    {
+      "property": "agile-bukit-bintang",
+      "id": "NG-003-V09",
+      "type": "Premium 2-Bedroom Apartment with 2 Bath",
+      "priceSen": 20100,
+      "scope": "category"
+    },
+    {
+      "property": "quill-residences",
+      "id": "NG-010-V04",
+      "type": "Deluxe 1-Bedroom Apartment with Balcony",
+      "priceSen": 10200,
+      "scope": "individual"
+    },
+    {
+      "property": "regalia-residence",
+      "id": "NG-013-V03",
+      "type": "Standard 1-Bedroom Apartment (No Kitchen)",
+      "priceSen": 6675,
+      "scope": "individual"
+    },
+    {
+      "property": "regalia-residence",
+      "id": "NG-012-V07",
+      "type": "Standard Studio Apartment",
+      "priceSen": 6825,
+      "scope": "individual"
+    },
+    {
+      "property": "regalia-residence",
+      "id": "NG-012-V05",
+      "type": "Deluxe Studio Apartment",
+      "priceSen": 7425,
+      "scope": "individual"
+    },
+    {
+      "property": "antara-genting",
+      "id": "NG-005-V01",
+      "type": "1BR Hillside Retreat Suite",
+      "priceSen": 27450,
+      "scope": "category"
+    },
+    {
+      "property": "antara-genting",
+      "id": "NG-006-V02",
+      "type": "2BR Hillside Family Escape",
+      "priceSen": 33750,
+      "scope": "category"
+    },
+    {
+      "property": "antara-genting",
+      "id": "NG-007-V02",
+      "type": "3BR Perfect for Group with Jacuzzi",
+      "priceSen": 45000,
+      "scope": "category"
+    }
+  ]
+}
