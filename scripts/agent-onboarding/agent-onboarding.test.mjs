@@ -13,7 +13,7 @@ const store={
  update:async(id,etag,row)=>{if(etags.get(id)!==etag)return false;map.set(id,structuredClone(row));etags.set(id,String(+etag+1));return true;},
  list:async()=>[...map.values()].map(structuredClone),byCertificate:async ref=>[...map.values()].filter(x=>x.certificate?.reference===ref)[0]||null
 };
-const opts={store:async()=>store,adminIdentity:async(req)=>req.headers.authorization==='Bearer admin'?{uid:'admin-synthetic'}:null,applicantIdentity:async(req)=>req.headers.authorization==='Bearer applicant'?{uid:'test-applicant',email:data.email}:null};
+const opts={notifySend:async()=>({ok:true,attempted:true}),store:async()=>store,adminIdentity:async(req)=>req.headers.authorization==='Bearer admin'?{uid:'admin-synthetic'}:null,applicantIdentity:async(req)=>req.headers.authorization==='Bearer applicant'?{uid:'test-applicant',email:data.email}:null};
 const request=applications(opts),certificate=certificates({...opts,key,today:'2026-12-29'});
 async function call(h,body,token='',method='POST'){
  const result={};const res={setHeader(){},status(n){result.status=n;return this},json(d){result.data=d;return this}};

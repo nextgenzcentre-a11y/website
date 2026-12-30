@@ -4,6 +4,7 @@
 import {createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import {adminIdentity,clean,validId,newPrivateStore} from '../server/agent-private-store.mjs';
 import {DEFAULT_POLICY} from '../server/agent-commission-engine.mjs';
+import {queueNotification,dispatchNotifications} from '../server/agent-notifications.mjs';
 const VERSION=1;
 
 function validDate(s){
@@ -70,8 +71,10 @@ export function createHandler(opts={}){
    if(!fields)return res.status(400).json({message:'Review the approved request, actual signed agreement reference, dates and confirmation of the signed commission policy.'});
    const pub={v:VERSION,reference:'NGC-R-'+randomUUID(),name:fields.name,organisation:fields.organisation,effective:fields.effective,expires:fields.expires};
    const certificate={...pub,code:sign(pub,key),agreementReference:fields.agreementReference,signedDate:fields.signedDate,commissionPolicy:{...DEFAULT_POLICY},issuedBy:admin.uid,issuedAt:new Date().toISOString(),revoked:false};
-   if(!await store.update(data.id,etag,{...data,certificate}))return res.status(409).json({message:'Application changed; reload and try again.'});
-   return res.status(200).json(publicCert(certificate));
+   const next=queueNotification({...data,certificate},'issued');
+   if(!await store.update(data.id,etag,next))return res.status(409).json({message:'Application changed; reload and try again.'});
+   const notification=await dispatchNotifications(store,data.id,'issued',{send:opts.notifySend,now:opts.notifyNow});
+   return res.status(200).json({...publicCert(certificate),notification});
   }catch{return res.status(503).json({message:'Protected certificate system or database rules are unavailable. No new certificate was confirmed.'});}
  };
 }

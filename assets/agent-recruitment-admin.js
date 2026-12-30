@@ -4,6 +4,15 @@ const app=firebase.apps.find(a=>a.name==='nextgenzRecruitmentAdmin')||firebase.i
 const auth=app.auth(),docs=window.NextGenzAgentDocuments,ui=window.NextGenzRecruitmentLedger;
 const POLICY='NGC-COMMISSION-2026-12-30-v1';
 let allowed=false,busy=false,currentRows=[];
+function friendlyAuthError(e,fallback){
+ const code=e?.code||'';
+ if(code==='auth/unauthorized-domain')return 'Google sign-in is not authorised on this address. Use the official www.nextgenzcentre.space website when available or an authorised preview. Contact NextGenz if the issue continues.';
+ if(code==='auth/operation-not-allowed')return 'Google sign-in is not yet enabled. No protected action was completed. Contact NextGenz for assistance.';
+ if(code==='auth/popup-blocked')return 'Your browser blocked Google sign-in. Allow pop-ups for this website and try again.';
+ if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request')return 'Google sign-in was cancelled. Please try again on your verified account.';
+ return e?.message||fallback;
+}
+
 const {add,today,positiveMoney}=ui;
 const error=message=>{$('error').textContent=message||'';$('error').hidden=!message;};
 const locked=v=>{busy=v;document.body.classList.toggle('is-busy',v);for(const k of ['signIn','refresh','signOut','recordFilter'])$(k).disabled=v;};
@@ -13,7 +22,7 @@ const call=async(path,body)=>{
  const res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await u.getIdToken(false)},cache:'no-store',body:JSON.stringify(body)});
  const data=await res.json().catch(()=>({message:'Protected service returned no confirmation.'}));if(!res.ok)throw Error(data.message||'Protected action was not confirmed.');return data;
 };
-const guarded=async(fn)=>{if(busy)return;locked(true);error('');try{await fn();}catch(e){error(e.message||'Protected operation unavailable.');}finally{locked(false);}};
+const guarded=async(fn)=>{if(busy)return;locked(true);error('');try{await fn();}catch(e){error(friendlyAuthError(e,'Protected operation unavailable.'));}finally{locked(false);}};
 const download=async(kind,r,name)=>docs.download(await docs[kind](r),name);
 const action=async(r,a)=>guarded(async()=>{if(!confirm(a==='approve'?'Approve for agreement review only?':a==='revoke'?'Revoke this certificate and protected recruiter access?':'Reject this request?'))return;await call('agent-requests',{action:a,id:r.id});await reload();});
 const field=(f,label,name,type='text',full=false)=>{const wrap=add(f,'label',label,'field'+(full?' full':''));const i=add(wrap,'input');i.type=type;i.name=name;i.required=true;if(type==='text')i.maxLength=120;if(type==='date')i.max=today();return i;};
@@ -59,6 +68,33 @@ function ledgerPanel(parent,r){
   });};
  }
 }
+const notificationLabel=state=>state==='accepted'?'Accepted by email service':state==='reconcile'?'Manual reconciliation needed':'Pending / not confirmed';
+function notificationsPanel(parent,r){
+ const items=r.notifications||[];
+ if(!items.length)return;
+ const details=add(parent,'details'),pending=items.filter(n=>n.owner!=='accepted'||n.applicant!=='accepted').length;
+ add(details,'summary','Email notifications'+(pending?' ('+pending+' require attention)':''));
+ const content=add(details,'div','','commission-panel');
+ add(content,'p','Accepted means the email service acknowledged the send, not confirmed inbox delivery. No contact details or protected documents are attached.','hint');
+ const labels={submitted:'Application received',approved:'Agreement review',rejected:'Application rejected',issued:'Certificate issued',revoked:'Certificate revoked','change-requested':'Correction requested','change-reviewed':'Correction reviewed'};
+ for(const n of items){
+  const card=add(content,'div','','record');add(card,'strong',labels[n.type]||'Recruitment update');
+  add(card,'p','Applicant: '+notificationLabel(n.applicant),'hint');add(card,'p','Management: '+notificationLabel(n.owner),'hint');
+  if(n.retryable)button(card,'Retry pending notification',()=>guarded(async()=>{await call('agent-requests',{action:'retry-notifications',id:r.id,eventKey:n.key});await reload();}));
+  else if(n.owner==='reconcile'||n.applicant==='reconcile')add(card,'p','Do not resend blindly. Check the email provider and reconcile manually to avoid duplicate delivery.','notice');
+ }
+}
+const correctionLabel=c=>({contact:'Contact information',name:'Name',organisation:'Organisation or representation',record:'Application or statement record',other:'Other correction'})[c]||'Correction';
+function changePanel(parent,r){
+ const requests=r.changeRequests||[];
+ if(!requests.length)return;
+ const details=add(parent,'details');add(details,'summary','Correction requests ('+requests.filter(x=>x.status==='pending').length+' pending)');const body=add(details,'div','','commission-panel');
+ add(body,'p','Review requests privately. Marking a request reviewed does not edit applicant details, identity, signed agreements or commission records.','notice');
+ for(const x of requests){
+  const card=add(body,'div','','record');add(card,'strong',correctionLabel(x.category));add(card,'p',x.note,'hint');add(card,'p',x.status==='pending'?'Pending review':'Reviewed','hint');
+  if(x.status==='pending')button(card,'Mark correction reviewed',()=>guarded(async()=>{if(!confirm('Mark this correction request reviewed? No private record changes automatically.'))return;await call('agent-requests',{action:'review-change',id:r.id,changeId:x.id});await reload();}));
+ }
+}
 function render(rows){
  $('records').replaceChildren();
  const selection=$('recordFilter').value;
@@ -84,6 +120,7 @@ function render(rows){
    const b=add(f,'button','Issue verified recruiter certificate','btn');b.type='submit';
    f.onsubmit=e=>{e.preventDefault();guarded(async()=>{const data=Object.fromEntries(new FormData(f));const c=await call('agent-certificate',{action:'issue',applicationId:r.id,agreementReference:data.agreementReference,signedDate:data.signedDate,effective:data.effective,expires:data.expires,confirmed:data.confirmed==='on',commissionTermsConfirmed:data.commissionTermsConfirmed==='on',policyVersion:POLICY});try{await download('certificate',c,'NEXTGENZ-recruiter-'+c.reference+'.pdf');}finally{await reload();}});};
   }
+  changePanel(row,r);notificationsPanel(row,r);
   if(r.certificate){
    const p=add(row,'p',(r.certificate.revoked?'Revoked':'Issued')+' certificate: '+r.certificate.reference,'hint');p.style.overflowWrap='anywhere';
    if(!r.certificate.revoked){button(actions,'Download certificate',()=>guarded(async()=>{const c=await call('agent-certificate',{action:'download',applicationId:r.id});await download('certificate',c,'NEXTGENZ-recruiter-'+c.reference+'.pdf');}));button(actions,'Revoke certificate',()=>action(r,'revoke'),'btn danger small');}
