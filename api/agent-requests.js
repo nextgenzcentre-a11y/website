@@ -13,7 +13,7 @@ export function createHandler(opts={}){
     const data=validateApplication(b.data||{});if(!data)return res.status(400).json({message:'Please complete and validate every required field.'});
     if(applicant.email!==data.email)return res.status(403).json({message:'Use a verified Google account matching the application email.'});
     const store=await (opts.store||newPrivateStore)(),id=store.idFor(data.email);
-    const record={id,type:'agent',status:'pending',name:data.name,email:data.email,phone:data.phone,agentRecruitment:{kind:data.kind,organisation:data.organisation,country:data.country},consentVersion:'NGC-agent-2026-12-29',submittedAt:new Date().toISOString()};
+    const record={id,type:'agent',status:'pending',applicantUid:applicant.uid,name:data.name,email:data.email,phone:data.phone,agentRecruitment:{kind:data.kind,organisation:data.organisation,country:data.country},consentVersion:'NGC-agent-2026-12-29',submittedAt:new Date().toISOString()};
     if(!await store.create(id,record))return res.status(409).json({message:'A request may already exist for this email. Contact NEXTGENZ CENTRE about the existing application.'});
     return res.status(200).json({id,status:'pending',submittedAt:record.submittedAt});
    }

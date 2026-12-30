@@ -47,21 +47,23 @@ test('reject unverified and cross-project Firebase identity; only allowlisted ad
  assert.deepEqual(await applicantIdentity(req(encode(claims)),lookup),{uid:'allowlisted',email:'test@example.invalid'});
 });
 test('protected onboarding, no IDOR, review/issue/download/verify/revoke',async()=>{
- const issuedBody={action:'issue',applicationId:id,name:'Disregard this forged name',organisation:'Fake organisation',agreementReference:'SYNTHETIC SIGNED CONTRACT',signedDate:'2026-12-28',effective:'2026-12-29',expires:'2027-12-28',confirmed:true};
+ const issuedBody={action:'issue',applicationId:id,name:'Disregard this forged name',organisation:'Fake organisation',agreementReference:'SYNTHETIC SIGNED CONTRACT',signedDate:'2026-12-28',effective:'2026-12-29',expires:'2027-12-28',confirmed:true,commissionTermsConfirmed:true,policyVersion:'NGC-COMMISSION-2026-12-30-v1'};
  assert.equal((await call(request,{action:'list'},'applicant')).status,403);
  assert.equal((await call(request,{action:'submit',data},'bad')).status,401);
  assert.equal((await call(request,{action:'submit',data:{...data,consent:false}},'applicant')).status,400);
  assert.equal((await call(request,{action:'submit',data:{...data,email:'other@example.invalid'}},'applicant')).status,403);
- const r=await call(request,{action:'submit',data},'applicant');assert.equal(r.status,200);assert.equal(r.data.id,id);assert.equal(r.data.status,'pending');assert(!('email'in r.data));
+ const r=await call(request,{action:'submit',data},'applicant');assert.equal(r.status,200);assert.equal(r.data.id,id);assert.equal(r.data.status,'pending');assert(!('email'in r.data));assert.equal(map.get(id).applicantUid,'test-applicant');
  assert.equal((await call(request,{action:'submit',data},'applicant')).status,409);
  assert.equal((await call(certificate,issuedBody,'applicant')).status,403);
  assert.equal((await call(certificate,issuedBody,'admin')).status,404);
  assert.equal((await call(request,{action:'approve',id},'applicant')).status,403);
  assert.equal((await call(request,{action:'approve',id},'admin')).status,200);
  assert.equal((await call(certificate,{...issuedBody,confirmed:false},'admin')).status,400);
+ assert.equal((await call(certificate,{...issuedBody,commissionTermsConfirmed:false},'admin')).status,400);
+ assert.equal((await call(certificate,{...issuedBody,policyVersion:'old'},'admin')).status,400);
  assert.equal((await call(certificate,{...issuedBody,signedDate:'2027-01-01'},'admin')).status,400);
  const issue=await call(certificate,issuedBody,'admin');assert.equal(issue.status,200);
- const c=issue.data;assert.equal(c.name,data.name);assert.equal(c.organisation,data.organisation);
+ const c=issue.data;assert.equal(c.name,data.name);assert.equal(c.organisation,data.organisation);assert.equal(map.get(id).certificate.commissionPolicy.tier1RateBps,4000);assert.equal(map.get(id).certificate.commissionPolicy.tier2RateBps,6000);
  assert.equal((await call(certificate,issuedBody,'admin')).status,409); // one issuance
  const decoded=JSON.parse(Buffer.from(c.code.split('.')[0],'base64url'));assert(!('email'in decoded));assert(!('phone'in decoded));assert(!('agreementReference'in decoded));assert(!('applicationId'in decoded));
  assert.equal((await call(certificate,{action:'download',applicationId:id},'applicant')).status,403);

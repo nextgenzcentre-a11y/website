@@ -3,6 +3,7 @@
 // individually reviewed and attested. A public code exposes no contact details.
 import {createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import {adminIdentity,clean,validId,newPrivateStore} from '../server/agent-private-store.mjs';
+import {DEFAULT_POLICY} from '../server/agent-commission-engine.mjs';
 const VERSION=1;
 
 function validDate(s){
@@ -10,11 +11,11 @@ function validDate(s){
  const n=new Date(s+'T00:00:00Z');return !Number.isNaN(+n)&&n.toISOString().slice(0,10)===s;
 }
 function validated(body,today,request){
- if(!request||request.type!=='agent'||request.status!=='approved'||request.id!==body.applicationId||!request.agentRecruitment)return null;
+ if(!request||request.type!=='agent'||request.status!=='approved'||request.id!==body.applicationId||!request.agentRecruitment||typeof request.applicantUid!=='string'||!request.applicantUid)return null;
  const name=clean(request.name,120),organisation=clean(request.agentRecruitment.organisation??'',120,true);
  const agreementReference=clean(body.agreementReference,120);
  const {signedDate,effective,expires}=body;
- if(!name||organisation===null||!agreementReference||body.confirmed!==true||
+ if(!name||organisation===null||!agreementReference||body.confirmed!==true||body.commissionTermsConfirmed!==true||body.policyVersion!==DEFAULT_POLICY.version||
  !['individual','organisation'].includes(request.agentRecruitment.kind)||
  (request.agentRecruitment.kind==='organisation'&&!organisation)||(request.agentRecruitment.kind==='individual'&&organisation)||
  !validDate(signedDate)||!validDate(effective)||!validDate(expires)||signedDate>today||effective<signedDate||effective>today||expires<today||expires<effective)return null;
@@ -66,9 +67,9 @@ export function createHandler(opts={}){
    }
    if(data.certificate)return res.status(409).json({message:'An issuance already exists. Download the existing certificate or contact management if it was revoked.'});
    const fields=validated(b,today,data);
-   if(!fields)return res.status(400).json({message:'Review the approved request, actual signed agreement reference, dates and confirmation.'});
+   if(!fields)return res.status(400).json({message:'Review the approved request, actual signed agreement reference, dates and confirmation of the signed commission policy.'});
    const pub={v:VERSION,reference:'NGC-R-'+randomUUID(),name:fields.name,organisation:fields.organisation,effective:fields.effective,expires:fields.expires};
-   const certificate={...pub,code:sign(pub,key),agreementReference:fields.agreementReference,signedDate:fields.signedDate,issuedBy:admin.uid,issuedAt:new Date().toISOString(),revoked:false};
+   const certificate={...pub,code:sign(pub,key),agreementReference:fields.agreementReference,signedDate:fields.signedDate,commissionPolicy:{...DEFAULT_POLICY},issuedBy:admin.uid,issuedAt:new Date().toISOString(),revoked:false};
    if(!await store.update(data.id,etag,{...data,certificate}))return res.status(409).json({message:'Application changed; reload and try again.'});
    return res.status(200).json(publicCert(certificate));
   }catch{return res.status(503).json({message:'Protected certificate system or database rules are unavailable. No new certificate was confirmed.'});}

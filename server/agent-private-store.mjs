@@ -96,10 +96,18 @@ export async function newPrivateStore(){
  // Recheck deployed rule safety before every operation. Wrong/open rules => no registration, no PII writes.
  const ruleResult=await read('/.settings/rules.json');if(!rulesArePrivate(ruleResult.data))throw new Error('Private recruitment database rules have not passed the safety gate.');
  const record=id=>'/'+PRIVATE+'/records/'+encodeURIComponent(id)+'.json';
+ const ledgerPath='/'+PRIVATE+'/commissionLedger.json';
  const get=async id=>{if(!validId(id))return {data:null,etag:null};return read(record(id),{etag:true});};
  return {
   idFor:email=>applicationId(email,key),
   get,
+  // One global protected CAS ledger atomically prevents duplicate student/event references across recruiters.
+  async commissionRead(){return read(ledgerPath,{etag:true});},
+  async commissionWrite(data,etag){
+   if(!etag||typeof data!=='object'||data?.schemaVersion!==1)throw new Error('Conditional commission update unavailable.');
+   const r=await fetch(BASE+ledgerPath,{method:'PUT',headers:{...headers,'If-Match':etag},body:JSON.stringify(data),signal:AbortSignal.timeout(8000)});
+   if(r.status===412)return false;if(!r.ok)throw new Error('Protected commission update failed.');return true;
+  },
   async create(id,data){
    if(!validId(id))throw new Error('Invalid ID.');
    const check=await get(id);if(check.data!==null)return false;if(!check.etag)throw new Error('Conditional creation unavailable.');

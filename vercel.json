@@ -184,6 +184,10 @@
     {
       "source": "/registeragent",
       "destination": "/agent-registration.html"
+    },
+    {
+      "source": "/recruiterportal",
+      "destination": "/agent-recruiter-portal.html"
     }
   ],
   "buildCommand": "bash scripts/public-build/vercel-build.sh",

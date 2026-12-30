@@ -3758,7 +3758,7 @@ const ServicesAndPortals: React.FC<ServicesAndPortalsProps> = ({ onOpenPortal })
       <div className="ng-portal-card bg-[#0A1633] border border-[#C5A059]/30 text-white rounded-3xl overflow-hidden shadow-xl">
         <div className="p-7 sm:p-9"><div className="flex items-start gap-4 mb-6"><span className="ng-portal-icon w-14 h-14 rounded-xl bg-[#C5A059] text-[#0A1633] grid place-items-center text-2xl"><i className="fa-solid fa-briefcase"></i></span><div><span className="ng-eyebrow">FOR EDUCATION AGENTS</span><h3 className="font-heading font-bold text-white text-2xl mt-1">Agent Portal</h3></div></div><p className="text-slate-300 text-sm leading-relaxed">Manage your student enquiries, applications, messages and agency workflow.</p>
           <div className="ng-portal-preview mt-7 p-5 rounded-2xl bg-[#071126]/60 border border-white/15 shadow-sm"><div className="text-xs uppercase tracking-widest text-slate-400 font-bold flex justify-between"><span>Agency workspace</span><i className="fa-solid fa-chart-line text-[#C5A059]"></i></div><div className="grid grid-cols-2 gap-3 mt-4">{[['fa-users','Student roster'],['fa-list-check','Applications'],['fa-file-invoice','Commission records'],['fa-envelope-open-text','Messages & alerts']].map(([icon,title]) => <div key={title} className="flex gap-2 items-center bg-white/10 rounded-lg p-3 text-slate-200 text-xs font-bold"><i className={`fa-solid ${icon} text-[#C5A059]`}></i>{title}</div>)}</div></div>
-          <div className="flex flex-wrap gap-3 mt-7"><button contentEditable={false} suppressContentEditableWarning onClick={() => onOpenPortal('agent')} className="ng-gold-button bg-[#C5A059] hover:bg-[#C5A059] text-[#0A1633] rounded-xl py-3 px-5 font-extrabold text-sm">Agent login <i className="fa-solid fa-arrow-right ml-1"></i></button><button contentEditable={false} suppressContentEditableWarning onClick={() => onOpenPortal('agent')} className="bg-white/10 text-white border border-white/30 rounded-xl py-3 px-5 text-sm font-bold hover:bg-white/15">Request access</button></div>
+          <div className="flex flex-wrap gap-3 mt-7"><button contentEditable={false} suppressContentEditableWarning onClick={() => onOpenPortal('agent')} className="ng-gold-button bg-[#C5A059] hover:bg-[#C5A059] text-[#0A1633] rounded-xl py-3 px-5 font-extrabold text-sm">Agent login <i className="fa-solid fa-arrow-right ml-1"></i></button><a href="/registerasagent" className="bg-white/10 text-white border border-white/30 rounded-xl py-3 px-5 text-sm font-bold hover:bg-white/15">Apply as a recruiter</a><a href="/recruiterportal" className="text-[#C5A059] border border-[#C5A059]/50 rounded-xl py-3 px-5 text-sm font-bold">Appointed recruiter workspace</a></div>
         </div>
       </div>
     </div>
@@ -3771,79 +3771,7 @@ const ServicesAndPortals: React.FC<ServicesAndPortalsProps> = ({ onOpenPortal })
 interface ProcessAndAgentsProps {
 onRequestAccess: (req: Omit<AccessRequest, 'id' | 'status' | 'submittedAt'>) => boolean;
 }
-const ProcessAndAgents: React.FC<ProcessAndAgentsProps> = ({ onRequestAccess }) => {
-const [agentFormSubmitted, setAgentFormSubmitted] = useState(false);
-const [submittingAgent, setSubmittingAgent] = useState(false);
-const handleAgentFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-e.preventDefault();
-setSubmittingAgent(true);
-const form = e.target as HTMLFormElement;
-const data = new FormData(form);
-const agencyName = String(data.get('Agency Name') || '');
-const contactPerson = String(data.get('Contact Person') || '');
-const email = String(data.get('Email') || '');
-const whatsapp = String(data.get('WhatsApp') || '');
-const country = String(data.get('Country') || '');
-const volume = String(data.get('Expected Volume') || '');
-const message = String(data.get('Message') || '');
-if (!onRequestAccess({
-type: 'agent',
-name: contactPerson || agencyName,
-email,
-phone: whatsapp,
-extra: `Agent Application - Agency: ${agencyName || 'N/A'} | Country: ${country || 'N/A'} | Est. Volume: ${volume || 'N/A'}`
-})) { setSubmittingAgent(false); return; }
-const body = formatEmailBody({
-heading: `New Agent Partnership Application: ${agencyName || contactPerson}`,
-intro: `A new agent partnership application has been submitted through the website. Please review the details below.`,
-lines: [
-{ label: 'Agency / Company Name', value: agencyName },
-{ label: 'Contact Person', value: contactPerson },
-{ label: 'Email', value: email },
-{ label: 'WhatsApp', value: whatsapp },
-{ label: 'Country of Operation', value: country },
-{ label: 'Estimated Students / Year', value: volume },
-{ label: 'Additional Comments', value: message || 'N/A' }
-],
-note: 'Please review this application and reach out to the applicant to proceed with onboarding.'
-});
-dispatchAppEmailToMany({
-recipients: [ADMIN_EMAIL],
-subject: `[NEXTGENZ] New Agent Application - ${agencyName || contactPerson}`,
-body,
-triggerType: 'agent_application',
-title: 'New Agent Partnership Application',
-senderName: contactPerson || agencyName
-});
-if (email) {
-const confirmBody = formatEmailBody({
-heading: `Thank you for applying to partner with NEXTGENZ CENTRE, ${contactPerson || agencyName}!`,
-intro: `We have successfully received your agent partnership application. Here is a summary of what you submitted:`,
-lines: [
-{ label: 'Agency / Company Name', value: agencyName },
-{ label: 'Country of Operation', value: country }
-],
-note: 'Our partner manager has received your application and will contact you shortly to discuss next steps.'
-});
-dispatchAppEmail({
-to: email,
-subject: 'Your NEXTGENZ CENTRE Agent Application Was Received',
-body: confirmBody,
-triggerType: 'agent_application',
-title: 'Agent Application Confirmation',
-senderName: 'NEXTGENZ CENTRE'
-});
-}
-// Also add this to the Pending Requests queue so Admin can approve and generate portal
-// credentials for this agent directly - one unified place for every inbound application.
-
-setTimeout(() => {
-setSubmittingAgent(false);
-setAgentFormSubmitted(true);
-setTimeout(() => setAgentFormSubmitted(false), 8000);
-form.reset();
-}, 800);
-};
+const ProcessAndAgents: React.FC<ProcessAndAgentsProps> = () => {
 return (
 <>
 <section id="process" className="ng-process-section bg-[#F5F7FA] py-20 lg:py-28 relative overflow-hidden">
@@ -3873,110 +3801,21 @@ return (
       <p className="text-xs text-slate-400 mt-7">Commission terms vary by institution and agreement; no specific earnings are guaranteed.</p>
     </div>
     <div className="ng-agent-form-card bg-white rounded-3xl border border-slate-200 shadow-2xl p-6 sm:p-9"><span className="ng-eyebrow">PARTNERSHIP APPLICATION</span><h3 className="font-heading text-[#0A1633] font-extrabold text-2xl sm:text-3xl mt-3 mb-2">Become a global education agent</h3><p className="text-slate-600 text-sm leading-relaxed mb-7">Tell us about your agency and how we can work together.</p>
-<form contentEditable={false} suppressContentEditableWarning id="agentForm" onSubmit={handleAgentFormSubmit} className="space-y-6">
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">Agency / Company Name</label>
-<input contentEditable={false} suppressContentEditableWarning
-type="text"
-name="Agency Name"
-required
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50"
-placeholder="Your Agency"
-/>
+<div className="border-y border-[#C5A059]/35 py-5 mb-6">
+  <p className="font-semibold text-[#0F1F38] text-sm uppercase tracking-wide mb-3">Proposed recruiter commission</p>
+  <div className="grid grid-cols-2 gap-4">
+    <div className="border-r border-slate-200 pr-3"><p className="text-4xl font-extrabold text-[#0F1F38]">40%</p><p className="text-sm text-slate-600">Qualifying students 1–10</p></div>
+    <div><p className="text-4xl font-extrabold text-[#8B6B32]">60%</p><p className="text-sm text-slate-600">From qualifying student 11 onward</p></div>
+  </div>
+  <p className="text-xs text-slate-600 mt-4">Share of actual net agency commission received and retained by NextGenz, not tuition. Contract-year thresholds and signed terms apply. No guaranteed earnings.</p>
 </div>
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">Contact Person Name</label>
-<input contentEditable={false} suppressContentEditableWarning
-type="text"
-name="Contact Person"
-required
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50"
-placeholder="Full name"
-/>
-</div>
-</div>
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">Email Address</label>
-<input contentEditable={false} suppressContentEditableWarning
-type="email"
-name="Email"
-required
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50"
-placeholder="contact@agency.com"
-/>
-</div>
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">WhatsApp Number (with code)</label>
-<input contentEditable={false} suppressContentEditableWarning
-type="tel"
-name="WhatsApp"
-required
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50"
-placeholder="+123 456 7890"
-/>
-</div>
-</div>
-<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">Country of Operation</label>
-<input contentEditable={false} suppressContentEditableWarning
-type="text"
-name="Country"
-required
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50"
-placeholder="e.g. Indonesia, Nigeria, China"
-/>
-</div>
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">Estimated Students Per Year</label>
-<select contentEditable={false} suppressContentEditableWarning
-name="Expected Volume"
-required
-defaultValue=""
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50 font-medium"
->
-<option value="" disabled>Select volume...</option>
-<option value="1-10">1 - 10 Students</option>
-<option value="11-50">11 - 50 Students</option>
-<option value="50+">50+ Students</option>
-</select>
-</div>
-</div>
-<div>
-<label className="block text-sm font-bold text-[#0A1633] mb-2">Additional Comments (Optional)</label>
-<textarea contentEditable={false} suppressContentEditableWarning
-name="Message"
-rows={3}
-className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/30 outline-none transition bg-gray-50 resize-none"
-placeholder="Tell us about your target markets..."
-></textarea>
-</div>
-<button contentEditable={false} suppressContentEditableWarning
-type="submit"
-disabled={submittingAgent}
-className="w-full bg-[#C5A059] hover:bg-[#C5A059] text-[#0A1633] font-extrabold text-lg px-8 py-5 rounded-xl shadow-[0_10px_20px_rgba(197,160,89,0.3)] transition transform hover:-translate-y-1 flex items-center justify-center gap-2"
->
-{submittingAgent ? (
-<>
-<i className="fa-solid fa-spinner fa-spin"></i> Submitting...
-</>
-) : (
-'Submit Agent Request'
-)}
-</button>
-</form>
-{agentFormSubmitted && (
-<div className="mt-6 p-5 bg-green-50 border border-green-200 text-green-800 rounded-xl flex items-center gap-4 shadow-sm">
-<div className="w-10 h-10 bg-green-200 rounded-full flex items-center justify-center flex-shrink-0 text-green-700">
-<i className="fa-solid fa-check text-xl"></i>
-</div>
-<p className="text-sm">
-<strong>Application Received!</strong> Thank you for your interest in partnering with NEXTGENZ CENTRE. Our partner manager will review your details and contact you shortly.
-</p>
-</div>
-)}
+<ol className="space-y-3 text-sm text-slate-700 mb-7">
+  <li className="flex items-start gap-3"><span className="font-bold text-[#8B6B32]">01</span><span>Complete the secure application and generate your unsigned agreement draft.</span></li>
+  <li className="flex items-start gap-3"><span className="font-bold text-[#8B6B32]">02</span><span>Management reviews the signed agreement and issues a verifiable recruiter certificate only after approval.</span></li>
+  <li className="flex items-start gap-3"><span className="font-bold text-[#8B6B32]">03</span><span>Appointed recruiters can view their protected commission statement.</span></li>
+</ol>
+<a href="/registerasagent" className="w-full bg-[#C5A059] text-[#0F1F38] font-extrabold text-lg px-6 py-4 rounded-xl flex items-center justify-center gap-2">Start secure application <i className="fa-solid fa-arrow-right"></i></a>
+<a href="/recruiterportal" className="block text-center font-bold text-[#0F1F38] mt-4 text-sm underline">Already appointed? Open protected recruiter workspace</a>
     </div>
   </div>
 </section>
@@ -7166,12 +7005,15 @@ Login to Portal
 </button>
 <button contentEditable={false} suppressContentEditableWarning
 type="button"
-onClick={() => { setLoginMode('request'); onModeChange && onModeChange('request', loginGateType); }}
+onClick={() => { if (loginGateType === 'agent') { window.location.assign('/registerasagent'); return; } setLoginMode('request'); onModeChange && onModeChange('request', loginGateType); }}
 className="w-full text-center text-sm text-[#C5A059] font-bold hover:underline cursor-pointer"
 >
 Don't have an account? Request Access
 </button>
+{loginGateType === 'agent' && <a href="/recruiterportal" className="block text-center mt-4 text-sm text-[#0F1F38] font-bold underline">Appointed recruiter workspace (Google sign-in)</a>}
 </form>
+) : loginGateType === 'agent' ? (
+<div className="space-y-3"><p className="text-sm text-slate-600">New recruitment applications use our protected registration form and agreement workflow.</p><a href="/registerasagent" className="block bg-[#C5A059] text-[#0F1F38] px-4 py-3 text-center font-bold rounded-xl">Start secure recruiter application</a><button type="button" onClick={() => { setLoginMode('login'); onModeChange && onModeChange('login', loginGateType); }} className="w-full text-sm text-[#0F1F38] font-bold underline">Back to existing agent login</button></div>
 ) : (
 <form contentEditable={false} suppressContentEditableWarning onSubmit={handleRequestSubmit}>
 <input contentEditable={false} suppressContentEditableWarning
@@ -8668,7 +8510,7 @@ className="px-6 py-2.5 bg-[#0A1633] text-white font-bold text-sm rounded-xl hove
 {/* 4. ADMIN MANAGE REGISTRATIONS & ACCOUNTS OVERLAY */}
 {showManageOverlay && (
 <div className="fixed inset-0 bg-[#F5F7FA] z-[99999] overflow-y-auto w-full h-full">
-<div className="bg-[#0A1633] text-white px-8 py-4 flex flex-wrap justify-between items-center gap-3 shadow-lg sticky top-0 z-10">
+<div className="bg-[#0A1633] text-white px-4 sm:px-8 py-4 flex flex-wrap justify-between items-center gap-3 shadow-lg sticky top-0 z-10">
 <div className="flex items-center gap-3">
 <button contentEditable={false} suppressContentEditableWarning
 onClick={() => setShowManageOverlay(false)}
@@ -8720,8 +8562,8 @@ className="bg-white/10 hover:bg-white/20 px-4 py-1.5 rounded-lg text-xs font-bol
 </button>
 </div>
 </div>
-<div className="p-8 max-w-6xl mx-auto w-full">
-<div className="flex gap-2 mb-6 border-b border-gray-300">
+<div className="p-4 sm:p-8 max-w-6xl mx-auto w-full">
+<div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-2 gap-y-1 mb-5 border-b border-gray-300">
 <button contentEditable={false} suppressContentEditableWarning
 onClick={() => {
 setActiveTab('pending');
@@ -8797,6 +8639,11 @@ title="Open Email Alert Dispatcher Logs"
 <span>Email Dispatcher Logs ({emailAlertCount})</span>
 </button>
 )}
+</div>
+{/* Protected recruitment entry point; preserve all existing student and agent queues. */}
+<div className="mb-6 bg-white border border-[#C5A059]/45 rounded-2xl p-5 flex flex-wrap gap-4 items-center justify-between">
+  <div className="max-w-xl"><p className="text-xs font-bold uppercase tracking-wide text-[#8B6B32]">Recruitment management</p><h3 className="font-heading font-bold text-[#0F1F38] text-lg">Agent agreements, certificates & commissions</h3><p className="text-sm text-slate-600">Review new protected recruiter applications, verify signed agreements, issue certificates and record qualifying commission. The existing Student and Agent registration tabs remain below.</p></div>
+  <a href="/agent-recruitment-admin.html" className="bg-[#C5A059] text-[#0F1F38] font-bold rounded-xl px-5 py-3 text-sm">Open recruitment administration <i className="fa-solid fa-arrow-right ml-1"></i></a>
 </div>
 {/* TAB 1: PENDING REQUESTS */}
 {activeTab === 'pending' && (
