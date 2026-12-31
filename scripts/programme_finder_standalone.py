@@ -1,6 +1,7 @@
 """Standalone shareable, filterable NextGenz course finder page."""
 import json
 from html import escape
+from pathlib import Path
 from urllib.parse import quote
 from programme_review import reviewed_intake
 
@@ -24,19 +25,23 @@ CSS = """
 .ng-find-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ng-find-card{background:#F7EBD9;border:1px solid #C5A059;border-radius:18px;padding:21px;display:flex;flex-direction:column;gap:13px;min-width:0}
 .ng-find-uni{display:flex;align-items:center;gap:11px;font-size:.82rem;color:#0F1F38;font-weight:800}
-.ng-find-monogram{width:46px;height:46px;display:grid;place-items:center;flex:none;border:1px solid #C5A059;border-radius:13px;background:#E2CFB3;font-weight:900;font-size:.72rem}
+.ng-find-monogram{width:92px;height:60px;display:grid;place-items:center;flex:none;border:1px solid #cbb99d;border-radius:10px;background:#fff;font-weight:900;font-size:.72rem;overflow:hidden;padding:6px}
+.ng-find-monogram img{width:100%;height:100%;object-fit:contain;display:block;margin:0!important}
+.ng-find-monogram[data-mark-code="CITY"]{background:#0F1F38;color:#fff}
+.ng-find-uni>div:last-child{min-width:0;overflow-wrap:anywhere}
 .ng-find-uni span{display:block;color:#665138;font-size:.75rem;font-weight:600}
 .ng-find-level{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:900;color:#75531D}
 .ng-find-card h3{font-size:1rem;line-height:1.45;margin:0;color:#0F1F38}
 .ng-find-card h3 a{color:#0F1F38;text-decoration:none}
-.ng-find-card h3 a:hover{text-decoration:underline}
+.ng-find-card h3 a:hover{color:#77531C;text-decoration:none}
+.ng-find-card a:focus-visible{outline:3px solid #0F1F38;outline-offset:3px;border-radius:5px}
 .ng-find-fee{background:#E2CFB3;border-left:3px solid #C5A059;border-radius:10px;padding:10px 12px;font-size:.8rem;color:#0F1F38}
 .ng-find-fee strong{display:block;color:#0F1F38}
 .ng-find-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto}
 .ng-find-card-actions a{display:grid;place-items:center;text-decoration:none;text-align:center;font-size:.77rem;font-weight:850;line-height:1.4;border-radius:10px;padding:11px 9px;border:1px solid #C5A059;color:#0F1F38;background:#E2CFB3}
 .ng-find-card-actions a:first-child{grid-column:1/-1;background:#C5A059}
 .ng-find-card-actions a:hover{background:#D4AF37}
-.ng-find-notice{margin-top:13px;color:#624B29;font-size:.76rem}
+.ng-find-notice{margin:0;color:#624B29;font-size:.76rem}
 .ng-find-more{margin:28px auto 10px;display:block;border-radius:12px;background:#C5A059;color:#0F1F38;border:1px solid #B99555;padding:13px 24px;font-weight:850;font:inherit;cursor:pointer}
 .ng-find-empty{padding:24px;border-radius:16px;background:#F7EBD9;border:1px solid #C5A059;color:#0F1F38}
 .ng-find-footnote{background:#0F1F38;border:1px solid #C5A059;border-radius:20px;color:#F0E3D2;padding:26px;margin-top:40px}
@@ -75,9 +80,14 @@ JS = r"""
   function makeCard(p){
     const card=el('article','ng-find-card');
     const universityRow=el('div','ng-find-uni');
-    universityRow.append(el('div','ng-find-monogram',p.s));
+    const mark=el('div','ng-find-monogram');
+    mark.dataset.markCode=p.s;
+    const fallback=()=>{mark.replaceChildren(el('strong','',p.s));mark.setAttribute('aria-label',p.u);};
+    if(p.m){const img=el('img');img.src=p.m;img.alt=p.u+' logo';img.loading='lazy';img.decoding='async';img.addEventListener('error',fallback,{once:true});mark.append(img);}
+    else fallback();
+    universityRow.append(mark);
     const universityDetails=el('div','',p.u);
-    universityDetails.append(el('span','',p.c+', Malaysia'));
+    universityDetails.append(el('span','',(/malaysia/i.test(p.c)?p.c:p.c+', Malaysia')));
     universityRow.append(universityDetails);
     const badge=el('span','ng-find-level',p.l+' programme');
     const title=el('h3');
@@ -98,8 +108,9 @@ JS = r"""
     apply.href='/?programme='+encodeURIComponent(context)+'#/registerasstudent';
     actions.append(detail);
     if(!p.historical)actions.append(consult,apply);
-    card.append(universityRow,badge,title,fee,actions);
-    if(/[(/,]/.test(p.n))card.append(el('p','ng-find-notice','Check the exact course title and specialisation before applying.'));
+    card.append(universityRow,badge,title,fee);
+    if(/[\/,]|all specialisations|all majors/i.test(p.n))card.append(el('p','ng-find-notice','Check the exact course title and specialisation before applying.'));
+    card.append(actions);
     return card;
   }
   function render(){
@@ -147,7 +158,8 @@ def publish_find_page(records, universities, *, write, wrap_page, page_head, out
     """Create direct-access catalogue search with intact university course links."""
     entries=[{
         "n":r["name"], "u":r["uni"], "s":r["short"], "l":r["level"],
-        "c":r["location"], "f":fee_note(r), "d":r["detail"], "i":reviewed_intake(r) or ""
+        "c":r["location"], "f":fee_note(r), "d":r["detail"], "i":reviewed_intake(r) or "",
+        "m":("/assets/institution-marks/"+r["short"]+".webp") if (Path(__file__).resolve().parents[1]/"assets/institution-marks"/(r["short"]+".webp")).is_file() else None
     } for r in records]
     data=json.dumps(entries,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     uni_options=''.join('<option value="'+h(u["shortName"])+'">'+h(u["university"])+'</option>' for u in universities)
@@ -159,7 +171,7 @@ def publish_find_page(records, universities, *, write, wrap_page, page_head, out
         consult="https://wa.me/601167701210?text="+quote("Hello NextGenz Centre. Please advise me on "+topic+". I need verified admission requirements, tuition and available intakes.",safe="")
         apply="/?programme="+quote(topic,safe="")+"#/registerasstudent"
         initial.append(
-          '<article class="ng-find-card"><div class="ng-find-uni"><div class="ng-find-monogram">'+h(r["s"])+'</div><div>'+h(r["u"])+'<span>'+h(r["c"])+', Malaysia</span></div></div>'
+          '<article class="ng-find-card"><div class="ng-find-uni"><div class="ng-find-monogram" data-mark-code="'+h(r["s"])+'">'+(('<img src="'+h(r["m"])+'" alt="'+h(r["u"])+' logo" loading="lazy" decoding="async">') if r["m"] else '<strong>'+h(r["s"])+'</strong>')+'</div><div>'+h(r["u"])+'<span>'+h(r["c"] if 'malaysia' in r["c"].lower() else r["c"]+', Malaysia')+'</span></div></div>'
           '<span class="ng-find-level">'+h(r["l"])+' programme</span>'
           '<h3><a href="'+h(r["d"])+'">'+h(r["n"])+'</a></h3>'
           '<div class="ng-find-fee"><strong>'+h(r["f"])+'</strong>Tuition reference · confirm fees for your intake</div>'
@@ -199,7 +211,7 @@ def publish_find_page(records, universities, *, write, wrap_page, page_head, out
       '<a href="/guides/how-to-study-in-malaysia.html">International student application guide</a></p></div>'
       '</div></section>'
       '<script id="ng-find-data" type="application/json">'+data+'</script>'
-      '<script defer src="/programmes/site-assets/find-course.js?v=20261122"></script>'
+      '<script defer src="/programmes/site-assets/find-course.js?v=20261231-marks"></script>'
     )
     head=page_head(
       "Find a Course in Malaysia | University Programme Finder | NextGenz Centre",

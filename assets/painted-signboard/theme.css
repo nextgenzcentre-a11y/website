@@ -617,3 +617,10 @@ html[data-ng-painted] .ng-market .ng-preview-panorama-content .ng-preview-action
 @media(max-width:500px){
  html[data-ng-painted] .ng-market .ng-immersive-content .ng-immersive-cta{max-inline-size:calc(100% - 3.1rem);white-space:normal}
 }
+
+/* Programme-card actions remain recognizable buttons, not permanent underlined prose. */
+html[data-ng-painted] .catalog-list>li>span:first-child>a{text-decoration:none!important}
+html[data-ng-painted] .catalog-list .catalog-open-course{display:flex;width:max-content;max-width:100%;align-items:center;color:#0F1F38!important;font-size:.76rem;font-weight:850;margin-block-start:10px;text-decoration:none!important;border:1px solid #C5A059;border-radius:8px;padding:6px 10px;background:#F7EBD9}
+html[data-ng-painted] .catalog-list>li>span:first-child>a:hover .catalog-open-course{background:#C5A059}
+html[data-ng-painted] .catalog-list>li>span:first-child>a:focus-visible{outline:3px solid #0F1F38;outline-offset:3px;border-radius:4px}
+html[data-ng-painted] .ng-card-photo img[src$="/CITY.webp"]{background:#0F1F38!important}

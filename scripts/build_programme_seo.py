@@ -362,7 +362,7 @@ body{background:var(--ng-nude)!important;color:var(--ng-navy)}
 .catalog-list li{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;align-items:start;min-width:0;border:1px solid #C7AB80!important;border-radius:16px;padding:20px;background:var(--ng-nude-deep);box-shadow:0 5px 15px rgba(15,31,56,.06)}
 .catalog-list li>span:first-child{min-width:0}
 .catalog-list li>span:first-child>a{display:block;text-decoration:none;font-size:.96rem;line-height:1.5;font-weight:850;color:var(--ng-navy)!important}
-.catalog-open-course{display:block;color:#70521D;font-size:.78rem;font-weight:900;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+.catalog-open-course{display:flex;width:max-content;max-width:100%;align-items:center;color:#0F1F38;font-size:.76rem;font-weight:850;margin-top:10px;text-decoration:none;border:1px solid #C5A059;border-radius:8px;padding:6px 10px;background:#F7EBD9}
 .catalog-list .fee,.catalog-list li>small{display:block;text-align:start;color:var(--ng-navy)!important;font-size:.8rem}
 .catalog-list [data-ng-action="fee"]{color:#70521D!important;font-weight:850}
 .catalog-list li[hidden]{display:none!important}

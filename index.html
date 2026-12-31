@@ -1203,6 +1203,12 @@ html[data-ng-public-home] #home.ng-hero-wide .ng-hero-wide-shade {
 .ng-market .ng-teaser-overlay .ng-teaser-card .ng-course-detail-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid #C5A059;background:#F7EBD9;border-radius:12px;color:#0F1F38;font-size:12px;font-weight:900;padding:10px 14px;margin-bottom:12px}
 .ng-market .ng-teaser-overlay .ng-teaser-card .ng-course-detail-link:hover{background:#C5A059;color:#0F1F38}
 .ng-market .ng-teaser-overlay .ng-teaser-card h3 a{color:#0F1F38!important}
+.ng-market .ng-teaser-card .ng-uni-logo{width:94px!important;height:62px!important;min-width:94px!important;border-radius:11px}
+.ng-market .ng-teaser-card .ng-uni-logo img{padding:6px!important}
+html[data-ng-painted] .ng-market .ng-uni-logo[data-mark-code="CITY"],.ng-market .ng-teaser-card .ng-uni-logo[data-mark-code="CITY"],.ng-uni-logo[data-mark-code="CITY"]{background:#0F1F38!important;color:#fff}
+.ng-market .ng-teaser-overlay .ng-teaser-card h3 a,.prog-item-title a{text-decoration:none!important}
+.ng-market .ng-teaser-overlay .ng-teaser-card h3 a:hover,.prog-item-title a:hover{color:#77531C!important}
+.ng-market .ng-teaser-overlay .ng-teaser-card a:focus-visible,.prog-item-title a:focus-visible{outline:3px solid #0F1F38;outline-offset:3px;border-radius:4px}
 .ng-market .ng-teaser-overlay .ng-teaser-head{background:#0F1F38!important}
 .ng-market .ng-teaser-overlay .ng-teaser-body .ng-teaser-intro p,.ng-market .ng-teaser-overlay .ng-teaser-card .text-slate-500,.ng-market .ng-teaser-overlay .ng-teaser-card .text-slate-600{color:#233852!important}
 </style>
@@ -3284,12 +3290,12 @@ const NG_FEATURED_CODES = ['UM', 'APU', 'UCSI', 'LUC', 'UniRazak', 'UPSI', 'MMU'
 const NGInstitutionMark: React.FC<{uni: any; large?: boolean}> = ({uni, large = false}) => {
   const [failedCode, setFailedCode] = React.useState('');
   const code = uni.shortName;
-  return <div className={`ng-uni-logo ng-logo-large relative shrink-0 bg-white border border-slate-200 flex items-center justify-center rounded-2xl ${large ? 'w-20 h-20' : 'w-24 h-24'}`}>
+  return <div className={`ng-uni-logo ng-logo-large relative shrink-0 bg-white border border-slate-200 flex items-center justify-center rounded-2xl ${large ? 'w-20 h-20' : 'w-24 h-24'}`} data-mark-code={code}>
     {failedCode === code || !NG_MARK_CODES.has(code) ? <strong>{code}</strong> :
       <img className="w-full h-full object-contain p-2.5" src={'/assets/institution-marks/'+encodeURIComponent(code)+'.webp'} alt={uni.university+' logo'} onError={()=>setFailedCode(code)}/>}
   </div>;
 };
-const NG_MARK_CODES = new Set(["ACE", "APU", "ELS", "EMS", "Erican", "ICLS", "IIUM", "ILC", "IMU", "IUKL", "LUC", "MAHSA", "MEDIU", "MMU", "MSU", "Meritus", "Nilai", "OUM", "Sunway", "Taylor", "UCSI", "UKM", "UM", "UMPSA", "UNITEN", "UPM", "UPSI", "USIM", "USM", "UTM", "UTeM", "UUM", "UniKL", "UniRazak"]);
+const NG_MARK_CODES = new Set(["UOC", "CITY", "ACE", "APU", "ELS", "EMS", "Erican", "ICLS", "IIUM", "ILC", "IMU", "IUKL", "LUC", "MAHSA", "MEDIU", "MMU", "MSU", "Meritus", "Nilai", "OUM", "Sunway", "Taylor", "UCSI", "UKM", "UM", "UMPSA", "UNITEN", "UPM", "UPSI", "USIM", "USM", "UTM", "UTeM", "UUM", "UniKL", "UniRazak"]);
 
 const NG_PORTRAIT_ART = [
   'campus-walkway.webp','university-open-day.webp','engineering-robotics.webp',
@@ -3398,10 +3404,10 @@ const NGPublicProgrammeTeaser: React.FC<{initialUniversity?:string;initialLevel?
           <div className="flex items-center justify-between mb-4 gap-3"><p className="font-bold text-[#0A1633]">{matches.length.toLocaleString('en-MY')} potential programme matches</p></div>
           <div className="ng-teaser-grid grid md:grid-cols-2 xl:grid-cols-3 gap-4">
             {matches.slice(0,visible).map(({uni,name}:any,i:number)=><article key={uni.shortName+name} className="ng-teaser-card p-5 rounded-2xl border shadow-sm flex flex-col">
-              <div className="flex items-center gap-3 mb-4"><NGInstitutionMark uni={uni} large/><div className="min-w-0"><strong className="font-heading text-sm text-[#0A1633] leading-tight block">{uni.university}</strong><span className="text-xs text-slate-500 block mt-1"><i className="fa-solid fa-location-dot mr-1 text-[#C5A059]"></i>{uni.location}, Malaysia</span></div></div>
+              <div className="flex items-center gap-3 mb-4"><NGInstitutionMark uni={uni} large/><div className="min-w-0"><strong className="font-heading text-sm text-[#0A1633] leading-tight block">{uni.university}</strong><span className="text-xs text-slate-500 block mt-1"><i className="fa-solid fa-location-dot mr-1 text-[#C5A059]"></i>{/malaysia/i.test(uni.location) ? uni.location : uni.location+', Malaysia'}</span></div></div>
               <span className="text-[10px] text-[#8B6B32] font-extrabold uppercase tracking-widest">Programme option</span><h3 className="font-heading font-bold text-[#0A1633] text-base mt-1 mb-4 leading-snug flex-1"><a href={catalogueLinks[uni.shortName]?.[name] || "/programmes/"}>{name}</a></h3>
               <a className="ng-course-detail-link" href={catalogueLinks[uni.shortName]?.[name] || "/programmes/"}>View programme details <i className="fa-solid fa-arrow-right ml-1"></i></a>
-              <div className="ng-enquire-strip rounded-xl px-3.5 py-3.5 mb-4"><i className="fa-solid fa-circle-info text-[#C5A059] mr-2"></i><span className="text-xs text-slate-600"><strong className="block text-[#0F1F38]">Finder-listed tuition: {NGDisplayFinderTuition(uni.programmes?.[name],uni.currency)}</strong> Fee basis and current international fees require confirmation. <NGFeeEnquiry topic={name + " at " + uni.university}/></span></div>
+              <div className="ng-enquire-strip rounded-xl px-3.5 py-3.5 mb-4"><i className="fa-solid fa-circle-info text-[#C5A059] mr-2"></i><span className="text-xs text-slate-600"><strong className="block text-[#0F1F38]">{(typeof NG_REVIEW_RECORDS!=="undefined" && NG_REVIEW_RECORDS[uni.shortName]?.[name]?.fee?.[(document.documentElement.getAttribute("data-ng-home-locale")||"en")] || ("Finder-listed tuition: "+NGDisplayFinderTuition(uni.programmes?.[name],uni.currency)))}</strong> Fee basis and current international fees require confirmation. <NGFeeEnquiry topic={name + " at " + uni.university}/></span></div>
               <WhatsAppLink message={`Hello NEXTGENZ CENTRE, I am interested in ${name} at ${uni.university}. Please send me the current official fees, entry requirements, intake dates and application steps.`} className="ng-gold-button inline-flex items-center justify-center gap-2 bg-[#C5A059] hover:bg-[#C5A059] rounded-xl text-[#0A1633] px-4 py-3 font-extrabold text-xs">Free Consultation on WhatsApp <i className="fa-brands fa-whatsapp"></i></WhatsAppLink>
               <a className="ng-topic-chip" href={registrationHref(name + " at " + uni.university)}>Apply Now</a>
             </article>)}

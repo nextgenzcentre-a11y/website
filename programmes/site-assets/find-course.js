@@ -26,9 +26,14 @@
   function makeCard(p){
     const card=el('article','ng-find-card');
     const universityRow=el('div','ng-find-uni');
-    universityRow.append(el('div','ng-find-monogram',p.s));
+    const mark=el('div','ng-find-monogram');
+    mark.dataset.markCode=p.s;
+    const fallback=()=>{mark.replaceChildren(el('strong','',p.s));mark.setAttribute('aria-label',p.u);};
+    if(p.m){const img=el('img');img.src=p.m;img.alt=p.u+' logo';img.loading='lazy';img.decoding='async';img.addEventListener('error',fallback,{once:true});mark.append(img);}
+    else fallback();
+    universityRow.append(mark);
     const universityDetails=el('div','',p.u);
-    universityDetails.append(el('span','',p.c+', Malaysia'));
+    universityDetails.append(el('span','',(/malaysia/i.test(p.c)?p.c:p.c+', Malaysia')));
     universityRow.append(universityDetails);
     const badge=el('span','ng-find-level',p.l+' programme');
     const title=el('h3');
@@ -49,8 +54,9 @@
     apply.href='/?programme='+encodeURIComponent(context)+'#/registerasstudent';
     actions.append(detail);
     if(!p.historical)actions.append(consult,apply);
-    card.append(universityRow,badge,title,fee,actions);
-    if(/[(/,]/.test(p.n))card.append(el('p','ng-find-notice','Check the exact course title and specialisation before applying.'));
+    card.append(universityRow,badge,title,fee);
+    if(/[\/,]|all specialisations|all majors/i.test(p.n))card.append(el('p','ng-find-notice','Check the exact course title and specialisation before applying.'));
+    card.append(actions);
     return card;
   }
   function render(){
