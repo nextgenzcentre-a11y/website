@@ -18,12 +18,17 @@ const appSource = source.replaceAll('href="#home"', 'href={NG_PUBLIC_HOME ? "#ho
 // build-rendered navigation. Keep the editable React header in the portal.
 const mount = '<HeaderNavbar onOpenPortal={handleOpenPortal} />';
 if (appSource.split(mount).length !== 2) throw Error('Expected one React header mount');
-const sharedAppSource = appSource.replace(mount, '{!NG_PUBLIC_HOME && '+mount+'}');
+const {renderPromo}=require('./home-promo.cjs');
+const promoMarkup=JSON.stringify(Object.fromEntries(['en','ar','zh'].map(lang=>[lang,renderPromo(lang)])));
+const promoMount='{NG_PUBLIC_HOME && <NGStudyPlan/>}';
+const promoInsert='{NG_PUBLIC_HOME && NG_HOME_PROMOS[document.documentElement.getAttribute("data-ng-home-locale") || "en"] && <div dangerouslySetInnerHTML={{__html:NG_HOME_PROMOS[document.documentElement.getAttribute("data-ng-home-locale") || "en"]}}/>}{NG_PUBLIC_HOME && <NGStudyPlan/>}';
+if(appSource.split(promoMount).length!==2)throw Error('Expected one homepage promo mount');
+const sharedAppSource = appSource.replace(mount, '{!NG_PUBLIC_HOME && '+mount+'}').replace(promoMount,promoInsert);
 const compile = code => transformSync(code, {loader:'tsx', target:'es2019', minify:true}).code;
 fs.writeFileSync('programmes/site-assets/react-runtime.js', ['react/umd/react.production.min.js','react-dom/umd/react-dom.production.min.js'].map(file=>fs.readFileSync(path.join(__dirname,'node_modules',file),'utf8')).join('\n'));
 const hooks = 'const {useState,useEffect,useRef,useMemo,useCallback,useContext,Fragment}=React;';
 const reviewRecords = JSON.stringify(require('../../programmes/catalogue-review-pilot.json')).replace(/</g,'\\u003c');
-fs.writeFileSync('programmes/site-assets/public-app.js', compile('(function(){'+hooks+'\nconst NG_REVIEW_RECORDS='+reviewRecords+';\n'+sharedAppSource+'\n})();'));
+fs.writeFileSync('programmes/site-assets/public-app.js', compile('(function(){'+hooks+'\nconst NG_REVIEW_RECORDS='+reviewRecords+';\nconst NG_HOME_PROMOS='+promoMarkup+';\n'+sharedAppSource+'\n})();'));
 let footer = source.slice(source.indexOf('const Footer: React.FC'),source.indexOf('// ==== components/EmailAlertsModal'));
 footer = footer.replace(/<button[^>]*id="adminToggleBtn"[\s\S]*?<\/button>/,'<a href="/?open=admin" className="text-xs text-slate-400">Admin</a>');
 footer = footer.replace(/<button contentEditable=\{false\} suppressContentEditableWarning type="button"\s+onClick=\{\(\) => window.dispatchEvent\(new CustomEvent\(\x27ng-open-program-finder\x27, \{detail:\{\}\}\)\)\}\s+className=("[^"]+")>([\s\S]*?)<\/button>/,'<a href="/programmes/" className=$1>$2</a>');

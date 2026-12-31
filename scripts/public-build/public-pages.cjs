@@ -3,6 +3,7 @@ const fs=require('node:fs'), path=require('node:path'), {load}=require('cheerio'
 const {root,origin,esc,header,headerStyles,navigationScript,footerStyles,publicStyles,samePageLanguages,media,homePath,stays:stayHub} = require('./public-theme.cjs');
 const { fullBleedHero } = require('./full-bleed-hero.cjs');
 const {homepage} = require('./public-home.cjs');
+const {renderPromo}=require('./home-promo.cjs');
 const {sharedHome} = require('./shared-home-locales.cjs');
 const {coursePage} = require('./public-course.cjs');
 const {historicalCourse,markHistoricalLinks,markHistoricalFinder} = require('./historical-course.cjs');
@@ -103,6 +104,13 @@ function putHeaderOnHome(document,lang){
     fallback.remove();
   }
   root.find('[data-site-header]').remove();
+  const promo=renderPromo(lang);
+  if(promo){
+    const hero=root.find('.hero-first,.nz-home-hero').first();
+    if(hero.length!==1)throw Error('Missing homepage hero for promotional enquiry cards '+lang);
+    hero.after(promo);
+    $('head').append('<link rel="stylesheet" href="/assets/home-promo.css?v=1">');
+  }
   const routes=Object.fromEntries(allLangs.map(code=>[code,homePath(code)]));
   const publicHeader=header(lang,routes,true);
   root.before(lang==='en'?publicHeader:localize(publicHeader,lang,''));
