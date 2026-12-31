@@ -1,39 +1,35 @@
-/* Compact premium scholarship enquiry cards: private local design pilot. */
-.ng-home-promo{background:#f0e3d2;color:#0f1f38;padding:clamp(36px,5vw,72px) max(16px,4vw);font-family:Montserrat,Arial,sans-serif;box-sizing:border-box;text-align:start;isolation:isolate}
+/* Premium, tactile, crawlable degree-level award stickers. */
+.ng-home-promo{background:#f0e3d2;color:#0f1f38;padding:clamp(36px,5vw,68px) max(16px,4vw);font-family:Montserrat,Arial,sans-serif;box-sizing:border-box;text-align:start;isolation:isolate}
 .ng-home-promo *{box-sizing:border-box;min-width:0}
 .ng-home-promo .ng-promo-inner{max-width:1320px;margin-inline:auto}
 .ng-home-promo .ng-promo-header{margin:0 0 24px;max-width:75ch}
-.ng-home-promo .ng-promo-header h2{font-family:inherit;font-size:clamp(1.75rem,3.3vw,2.65rem);color:#0f1f38;line-height:1.15;letter-spacing:-.035em;margin:0 0 .65rem;font-weight:800}
-.ng-home-promo .ng-promo-header p{color:#475365;font-size:1rem;line-height:1.55;margin:0}
+.ng-home-promo .ng-promo-header h2{font-family:inherit;font-size:clamp(1.75rem,3.3vw,2.65rem);color:#0f1f38;line-height:1.15;letter-spacing:-.035em;margin:0 0 .6rem;font-weight:800}
+.ng-home-promo .ng-promo-header p{color:#475365;font-size:1rem;line-height:1.5;margin:0}
 .ng-home-promo .ng-promo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
-.ng-home-promo .ng-promo-tile{display:flex;margin:0;border:1px solid #cbb99d;background:#fffaf1;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px #0f1f380b}
+.ng-home-promo .ng-promo-tile{display:flex;margin:0;border:1px solid #cbb99d;background:#fffaf1;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px #0f1f380d}
 .ng-home-promo .ng-promo-card{display:flex;flex-direction:column;width:100%;color:#0f1f38!important;text-decoration:none!important;transition:background .2s ease;outline-offset:-3px}
 .ng-home-promo .ng-promo-card:hover{background:#fff5e2}.ng-home-promo .ng-promo-card:focus-visible{outline:3px solid #0f1f38}
-.ng-home-promo .ng-promo-mark{height:92px;display:flex;justify-content:center;align-items:center;position:relative;padding:15px;border-bottom:1px solid #e4d6c0;background:#ffffff;overflow:hidden}
-.ng-home-promo .ng-promo-mark img{width:auto;height:auto;max-width:90%;max-height:100%;object-fit:contain;border-radius:0!important;margin:0!important}
-.ng-home-promo .ng-promo-concept{padding:0;background:#f7ebd9}.ng-home-promo .ng-promo-concept img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center 39%}
-.ng-home-promo .ng-promo-concept small{position:absolute;inset-block-end:0;inset-inline-end:0;padding:5px 8px;background:#0f1f38;color:white;font-size:.66rem;font-weight:600}
-.ng-home-promo .ng-promo-body{padding:17px;display:flex;flex-direction:column;flex:1;gap:8px}
-.ng-home-promo .ng-promo-name{font-size:.73rem;font-weight:800;letter-spacing:.015em;color:#685435;line-height:1.2}
-.ng-home-promo .ng-promo-body h3{margin:0;color:#0f1f38;font-size:1rem;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
-.ng-home-promo .ng-promo-status{font-size:.73rem;font-weight:750;color:#615031;line-height:1.3}
-.ng-home-promo .ng-promo-benefit{margin:0;color:#0f1f38;font-size:1.1rem;line-height:1.2;font-weight:850}
-.ng-home-promo .ng-promo-reference,.ng-home-promo .ng-promo-terms{font-size:.78rem;line-height:1.48;color:#475365;margin:0;overflow-wrap:anywhere}
-.ng-home-promo .ng-promo-totals{border-block:1px solid #e2d5c0;margin:2px 0 0;padding:7px 0;display:grid;gap:5px;font-size:.71rem;line-height:1.4}
-.ng-home-promo .ng-promo-totals div{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.ng-home-promo .ng-promo-totals dt{color:#586071;flex:1}.ng-home-promo .ng-promo-totals dd{margin:0;color:#0f1f38;font-weight:750;text-align:end;flex:1}
-.ng-home-promo .ng-promo-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;border-radius:8px;background:#c5a059;color:#0f1f38;font-size:.8rem;font-weight:800;padding:11px 12px;line-height:1.2;min-height:42px}
+.ng-home-promo .ng-promo-mark{height:88px;display:flex;justify-content:center;align-items:center;padding:15px;border-bottom:1px solid #e4d6c0;background:#fff;overflow:hidden}
+.ng-home-promo .ng-promo-mark img{width:auto;height:auto;max-width:92%;max-height:100%;object-fit:contain;border-radius:0!important;margin:0!important}
+.ng-home-promo .ng-promo-body{padding:15px;display:flex;flex-direction:column;flex:1;gap:10px}
+.ng-home-promo .ng-promo-body h3{margin:0;color:#0f1f38;font-size:1.05rem;line-height:1.22;font-weight:800;overflow-wrap:anywhere}
+.ng-home-promo .ng-promo-sticker{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;min-height:108px;padding:10px 6px;border:2px solid #ac8443;border-radius:14px;background:linear-gradient(154deg,#ffe8b2 0%,#d9b66b 42%,#c5a059 74%,#ad8440 100%);color:#0f1f38;box-shadow:inset 0 1px 2px #fff2ca,inset 0 -4px 6px #8c67283b,0 4px 0 #95733e,0 8px 16px #0f1f3826;isolation:isolate;text-align:center;margin-bottom:4px}
+.ng-home-promo .ng-promo-sticker:before{content:"";position:absolute;inset:4px;border:1px solid #fff1cd88;border-radius:9px;pointer-events:none;z-index:-1}
+.ng-home-promo .ng-promo-sticker span{font-size:.7rem;line-height:1.1;letter-spacing:.09em;font-weight:900}
+.ng-home-promo .ng-promo-sticker strong{font-family:inherit;font-size:clamp(2rem,3vw,2.65rem);line-height:1;letter-spacing:-.045em;font-weight:900;color:#0f1f38;text-shadow:0 1px #ffedc5}
+.ng-home-promo .ng-promo-sticker small{font-size:.67rem;line-height:1.15;font-weight:850;letter-spacing:.035em}
+.ng-home-promo .ng-promo-historic{background:linear-gradient(156deg,#233852,#0f1f38 72%);border-color:#947341;color:#ffecbf;box-shadow:inset 0 1px 2px #5b708b,inset 0 -4px 5px #091324,0 4px 0 #091324,0 8px 16px #0f1f3826}
+.ng-home-promo .ng-promo-historic strong{color:#f5d18c;text-shadow:0 1px #091324}.ng-home-promo .ng-promo-historic:before{border-color:#c5a05980}
+.ng-home-promo .ng-promo-status{font-size:.76rem;font-weight:800;color:#685435;line-height:1.35;margin:0}
+.ng-home-promo .ng-promo-levels{margin:0;padding:0;border-block:1px solid #e2d5c0;display:grid;font-size:.82rem;line-height:1.35}
+.ng-home-promo .ng-promo-levels div{padding:8px 0;display:grid;grid-template-columns:minmax(72px,.85fr) minmax(0,1.5fr);align-items:baseline;gap:8px}
+.ng-home-promo .ng-promo-levels div+div{border-top:1px solid #e2d5c0}
+.ng-home-promo .ng-promo-levels dt{font-weight:700;color:#586071}.ng-home-promo .ng-promo-levels dd{font-weight:850;margin:0;text-align:end;color:#0f1f38;overflow-wrap:anywhere}
+.ng-home-promo .ng-promo-terms{font-size:.77rem;line-height:1.44;color:#475365;margin:0;overflow-wrap:anywhere}
+.ng-home-promo .ng-promo-payable{font-size:.76rem;font-weight:750;color:#0f1f38;margin:0;padding:0;line-height:1.4}
+.ng-home-promo .ng-promo-action{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;border-radius:8px;background:#c5a059;color:#0f1f38;font-size:.81rem;font-weight:850;padding:11px 12px;line-height:1.2;min-height:44px}
 .ng-home-promo .ng-promo-note{margin:18px 0 0;color:#475365;font-size:.75rem;line-height:1.5}
-.ng-home-promo[dir=rtl]{font-family:Arial,sans-serif}.ng-home-promo[dir=rtl] .ng-promo-header h2{letter-spacing:0}
-@media(max-width:1020px){.ng-home-promo .ng-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ng-home-promo .ng-promo-mark{height:92px}}
-@media(max-width:490px){.ng-home-promo .ng-promo-grid{grid-template-columns:1fr;gap:12px}.ng-home-promo .ng-promo-body{padding:16px;gap:8px}.ng-home-promo .ng-promo-mark{height:82px}.ng-home-promo .ng-promo-header{margin-bottom:18px}}
+.ng-home-promo[dir=rtl]{font-family:Arial,sans-serif}.ng-home-promo[dir=rtl] .ng-promo-header h2,.ng-home-promo[dir=rtl] .ng-promo-sticker span,.ng-home-promo[dir=rtl] .ng-promo-sticker small{letter-spacing:0}
+@media(max-width:1020px){.ng-home-promo .ng-promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.ng-home-promo .ng-promo-grid{grid-template-columns:1fr;gap:12px}.ng-home-promo .ng-promo-body{padding:16px;gap:9px}.ng-home-promo .ng-promo-mark{height:82px}.ng-home-promo .ng-promo-header{margin-bottom:18px}.ng-home-promo .ng-promo-sticker{min-height:102px}}
 @media(prefers-reduced-motion:reduce){.ng-home-promo .ng-promo-card{transition:none}}
-
-.ng-home-promo .ng-promo-payable{font-size:.78rem;line-height:1.4;margin:2px 0 0;padding:8px 0;border-block:1px solid #e2d5c0;color:#0f1f38}.ng-home-promo .ng-promo-archive+.ng-promo-payable{border-top:0;margin-top:0;padding-top:0}.ng-home-promo [data-promo-id="lincoln-cs"] .ng-promo-status{background:#eddcc0;color:#0f1f38;padding:6px 8px;border-radius:5px;font-weight:850}
-
-.ng-home-promo .ng-promo-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;padding:7px 0;margin:0;border-bottom:1px solid #e2d5c0}
-.ng-home-promo .ng-promo-pair dt{font-size:.7rem;color:#586071;line-height:1.2;margin-bottom:4px}
-.ng-home-promo .ng-promo-pair dd{font-size:clamp(.8rem,1.1vw,1.05rem);line-height:1.15;margin:0;font-weight:850;color:#0f1f38;white-space:nowrap}
-.ng-home-promo .ng-promo-pair>div:last-child dd{color:#0f1f38;font-weight:900}
-.ng-home-promo .ng-promo-pair-arrow{color:#765a2c;font-weight:800}.ng-home-promo[dir=rtl] .ng-promo-pair-arrow{transform:scaleX(-1)}
-.ng-home-promo .ng-promo-difference{font-size:.73rem;color:#475365;line-height:1.3;margin:0}.ng-home-promo .ng-promo-difference strong{color:#0f1f38}
