@@ -29,7 +29,7 @@ function homepage(lang, data, footer, source, oldLinks) {
     if(!url)throw Error('Programme link not found '+code+': '+title);
     return `<a class="nz-feature-card" href="${course(url)}">${media(entry,lang,'(max-width: 650px) 88vw, (max-width: 1190px) 31vw, 375px')}<div><span class="nz-small">${esc(universityNames[code])}</span><h3>${esc(['ar','zh'].includes(lang)?translateText(title,lang):title)}</h3><span class="nz-round-arrow" aria-hidden="true"></span></div></a>`;
   }).join('');
-  const universities=Object.entries(universityNames).map(([code,name])=>`<li><a href="${course('/programmes/universities/'+code.toLowerCase()+'.html')}">${media(data.universities[code.toUpperCase()],lang,'(max-width: 650px) 72vw, (max-width: 950px) 28vw, 240px')}<span>${esc(name)}</span></a></li>`).join('');
+  const universities=Object.entries(universityNames).map(([code,name])=>`<li><a href="${course('/programmes/universities/'+code.toLowerCase()+'.html')}">${media((data.universities[code.toUpperCase()] || data.editorial.library),lang,'(max-width: 650px) 72vw, (max-width: 950px) 28vw, 240px')}<span>${esc(name)}</span></a></li>`).join('');
   const more=oldLinks.map(([label,url])=>`<a href="${esc(course(url))}">${esc(label)}</a>`).join('');
   const altHeads=Object.entries(supported).map(([l,href])=>`<link rel="alternate" hreflang="${l==='zh'?'zh-Hans':l}" href="${origin+href}">`).join('');
   const src=data.editorial.hero, small=src.mobile;

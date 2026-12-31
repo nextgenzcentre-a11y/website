@@ -24,6 +24,7 @@ from programme_topics import TOPICS, matching_topics, generate_topic_pages
 from programme_verified_facts import VERIFIED_PROGRAMMES
 from programme_level_subjects import FIELDS, LEVEL_LABELS, field_for, generate_level_subject_pages
 from programme_actions import tuition_range, add_page_actions, fee_link, labelled_catalogue
+from programme_review import review, reviewed_fee, reviewed_intake, review_card
 from catalogue_search import catalogue_search
 from programme_applicant_guidance import programme_applicant_guidance
 from site_header import header_html
@@ -183,6 +184,8 @@ def brand_photo(path: str) -> tuple[str,str]:
     for segment in ("/programmes/universities/", "/programmes/courses/"):
         if segment in slugged:
             suffix = slugged.split(segment,1)[1].split("/",1)[0].split(".",1)[0]
+            if suffix in {"uoc","city"}:
+                return (PHOTO_BASE+"/sections/universities.webp","Generic student learning illustration; not a photograph of this institution")
             for code in UNIVERSITY_IMAGE_CODES:
                 if slug(code) == suffix:
                     return (PHOTO_BASE + "/universities/" + code + ".webp",
@@ -412,7 +415,7 @@ def write(relative: str, data: str, output: set[str]) -> None:
     output.add(relative.lstrip("/"))
 
 def public_fee_note(e: dict) -> str:
-    return tuition_range(e["raw_fee"], e["currency"])
+    return reviewed_fee(e) or tuition_range(e["raw_fee"], e["currency"])
 
 def main() -> None:
     from site_shell import build_public_assets
@@ -771,7 +774,7 @@ def main() -> None:
           '<div class="catalog-fact"><strong>Study level grouping</strong><span>' + h(e["level"]) + ' (categorised from title)</span></div>'
           '<div class="catalog-fact"><strong>University location</strong><span>' + h(e["location"]) + '</span></div>'
           '<div class="catalog-fact"><strong>Tuition fee (finder reference)</strong><span>' + h(public_fee_note(e)) + ' · ' + fee_link(e['name'] + ' at ' + e['uni']) + '</span></div>'
-          '<div class="catalog-fact"><strong>Intake reference</strong><span>' + h(e["intakes"] or "Not listed") + '</span></div></div>'
+          '<div class="catalog-fact"><strong>Intake reference</strong><span>' + h(reviewed_intake(e) or e["intakes"] or "Not listed") + '</span></div></div>'
           '<div class="catalog-note">Finder-listed tuition is indicative and may not match the current international quote. Use Fee breakdown for the billing period, taxes and additional charges.</div>'
           '<h2>Is this programme right for you?</h2><p>' + h(level_note(e["level"])) + '</p><p>' + h(subject_note(e["name"])) + '</p>'
           + programme_applicant_guidance(e, checked) +
@@ -782,6 +785,8 @@ def main() -> None:
           '</article><aside class="aside"><h2>Ask about this course</h2><p>Tell us your qualifications, study budget and intended intake so we can discuss what to confirm with the university.</p>'
           '<a class="button" href="https://wa.me/601167701210?text=' + quote("Please guide me on " + e["name"] + " at " + e["uni"]) + '">Free programme advice ↗</a><p><small>Our advisory fee is free. Official charges may apply.</small></p></aside></div></div></section>'
         )
+        if review(e):
+            main = main.replace('<div class="catalog-note">Finder-listed tuition is indicative and may not match the current international quote. Use Fee breakdown for the billing period, taxes and additional charges.</div>', review_card(e))
         # Composite finder names represent several options or specialisations,
         # not necessarily one official award with common admission conditions.
         is_grouped = (" / " in e["name"] or
@@ -963,7 +968,8 @@ def main() -> None:
     write("programmes/catalogue-search-details.json", json.dumps(search_details, ensure_ascii=False, separators=(",", ":")), outputs)
 
     from site_shell import sync_public_shell
-    sync_public_shell()
+    if "--stage-additions" not in __import__("sys").argv:
+        sync_public_shell()
 
     # Include only HTML indexable pages, not CSS/JSON, in the existing sitemap.
     sitemap_path = ROOT / "sitemap.xml"

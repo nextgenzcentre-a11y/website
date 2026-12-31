@@ -3,6 +3,7 @@ from html import escape
 import re
 from programme_verified_facts import VERIFIED_PROGRAMMES
 from programme_actions import tuition_range, action, labelled_catalogue
+from programme_review import LEDGER, reviewed_fee
 from programme_level_subjects import field_for
 from programme_topics import TOPICS, matches_topic
 from catalogue_search import catalogue_search
@@ -152,6 +153,20 @@ def mirror_english_layout(path, title, description, lang, level, root):
             "Choose the exact programme":"选择准确的课程",
         },
     }
+    for group in LEDGER.values():
+        for evidence in group.values():
+            for key in ("fee", "intake", "estimate", "campus_display", "accreditation_display", "qualification_check"):
+                if key in evidence:
+                    main = main.replace(escape(evidence[key]["en"]), escape(evidence[key][lang]))
+            if "scholarship" in evidence:
+                main=main.replace(escape(evidence["scholarship"]["text"]["en"]),escape(evidence["scholarship"]["text"][lang]))
+    # Localize the review card's stable labels without altering source URLs.
+    review_labels = {
+        "ar": ["معلومات البرنامج المراجعة","مرجع الشهادة المحددة","تاريخ مراجعة المصدر","المصدر الرسمي للبرنامج","مصدر رسمي إضافي","اطلب تفاصيل الرسوم الحالية مكتوبة قبل الدفع."],
+        "zh": ["已核查的课程信息","具体学位参考","来源核查日期","课程官方来源","其他官方来源","付款前请索取最新书面费用明细。"]
+    }
+    for source, target in zip(["Reviewed programme evidence","Exact award reference","Source reviewed","Official programme source","Additional official source","Obtain a current written fee breakdown before paying."], review_labels[lang]):
+        main = main.replace(source,target)
     for source, translated in translations[lang].items():
         # Only replace visible labels or explicit fee prefixes; never modify
         # institution URLs or source citations.
@@ -306,7 +321,7 @@ def publish(records, centres, subjects, levels, outputs, root, write, head, phot
                     subject = tr('، ', '、').join(subject_labels)
                     context=r['name']+' · '+r['uni']
                     dest=r.get('detail') or up+'#'+r['id']
-                    fee = tuition_range(r['raw_fee'], r['currency'], lang)
+                    fee = reviewed_fee(r, lang) or tuition_range(r['raw_fee'], r['currency'], lang)
                     course=escape(r['name']) if path==dest.split('#')[0] else local_link(dest,r['name'])
                     page+='<li id="'+escape(r['uslug']+'-'+r['id'] if path!=up else r['id'])+'"><div><bdi>'+course+'</bdi><br>'+(escape(r['uni']) if path==up else local_link(up,r['uni']))+' · '+escape(LEVEL[r['level']][i]+' · '+r['location'])+(' · '+subject if subject else '')+'</div><small>'+escape(fee)+' · '+action('fee',context,lang)+'</small></li>'
                 page+='</ul>'

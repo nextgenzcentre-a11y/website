@@ -2,6 +2,7 @@
 import json
 from html import escape
 from urllib.parse import quote
+from programme_review import reviewed_intake
 
 PAGE_PATH = "/programmes/find/"
 JS_PATH = "programmes/site-assets/find-course.js"
@@ -85,7 +86,7 @@ JS = r"""
     title.append(titleLink);
     const fee=el('div','ng-find-fee');
     if(p.historical)fee.append(el('strong','','Historical listing'));
-    else fee.append(el('strong','',p.f),el('span','', 'Tuition reference · confirm fees for your intake'));
+    else fee.append(el('strong','',p.f),el('span','', p.i || 'Tuition reference · confirm fees for your intake'));
     const actions=el('div','ng-find-card-actions');
     const detail=el('a','','View programme details');
     detail.href=p.d;
@@ -146,7 +147,7 @@ def publish_find_page(records, universities, *, write, wrap_page, page_head, out
     """Create direct-access catalogue search with intact university course links."""
     entries=[{
         "n":r["name"], "u":r["uni"], "s":r["short"], "l":r["level"],
-        "c":r["location"], "f":fee_note(r), "d":r["detail"]
+        "c":r["location"], "f":fee_note(r), "d":r["detail"], "i":reviewed_intake(r) or ""
     } for r in records]
     data=json.dumps(entries,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
     uni_options=''.join('<option value="'+h(u["shortName"])+'">'+h(u["university"])+'</option>' for u in universities)

@@ -1,0 +1,3044 @@
+{
+  "APU": {
+    "Master of Business Administration (MBA) / Global Marketing / Project Management / Technology Management": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "Master of Business Administration (MQA/FA8762)",
+      "source": "https://www.apu.edu.my/course/msc-of-business-administration",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and campus",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة والحرم",
+        "zh": "需书面报价 · 确认具体学位及校区"
+      },
+      "intake": {
+        "en": "2027 starts for this award: 30 Mar, 20 Jul, 9 Nov; grouped alternatives unconfirmed",
+        "ar": "بدايات هذا البرنامج في 2027: 30 مارس، 20 يوليو، 9 نوفمبر؛ البدائل غير مؤكدة",
+        "zh": "本课程2027年开课：3月30日、7月20日、11月9日；其他课程待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "programme fees before SST and extras",
+      "intake_basis": "2027-03-30; 2027-07-20; 2027-11-09 (full-time starts)",
+      "intake_months": []
+    },
+    "Foundation in Computing, Business, Finance, Psychology, and Design": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "Foundation Programme, business/finance/social-science route",
+      "source": "https://apu.edu.my/course/foundation-programme",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and campus",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة والحرم",
+        "zh": "需书面报价 · 确认具体学位及校区"
+      },
+      "intake": {
+        "en": "2027 starts for cited route: 23 Mar, 13 May, 1 Jul; other routes unconfirmed",
+        "ar": "بداية المسار المذكور في 2027: 23 مارس، 13 مايو، 1 يوليو؛ المسارات الأخرى غير مؤكدة",
+        "zh": "所列方向2027年开课：3月23日、5月13日、7月1日；其他方向待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "international non-engineering programme fees; excl SST, deposits and extras",
+      "intake_basis": "2027-03-23; 2027-05-13; 2027-07-01",
+      "intake_months": []
+    },
+    "BSc in IT / Computer Science / Software Engineering / Intelligent Systems (All Specialisations)": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "BSc (Hons) in Computer Science, MQA/FA4622",
+      "source": "https://apu.edu.my/index.php/course/bsc-hons-in-computer-science",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and campus",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة والحرم",
+        "zh": "需书面报价 · 确认具体学位及校区"
+      },
+      "intake": {
+        "en": "2027 starts for cited degree: 25 Mar, 6 Jul, 28 Sep; group alternatives unconfirmed",
+        "ar": "بداية البرنامج المذكور في 2027: 25 مارس، 6 يوليو، 28 سبتمبر؛ البدائل غير مؤكدة",
+        "zh": "所列学位2027年开课：3月25日、7月6日、9月28日；其他课程待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "international programme fees; exclude SST and extras",
+      "intake_basis": "2027-03-25; 2027-07-06; 2027-09-28",
+      "intake_months": []
+    }
+  },
+  "MMU": {
+    "Master of Business Administration (M.B.A.) (Coursework)": {
+      "state": "exact_fee",
+      "confidence": "official_exact_fee_reconfirm_intake",
+      "award": "Master in Business Administration, Cyberjaya, coursework (A11391)",
+      "source": "https://www.mmu.edu.my/fee-structure-international/",
+      "source_links": [
+        "https://www.mmu.edu.my/wp-content/uploads/2026/05/PG-Fee-Structure-International-Update-21-04-2026.pdf",
+        "https://www.mmu.edu.my/full-list-of-programmes-offered/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 23,600 · International programme fee · April 2026 schedule; confirm 2027 fees and other charges",
+        "ar": "MYR 23,600 · رسوم البرنامج للطلاب الدوليين · جدول أبريل 2026؛ تحقق من رسوم 2027 والرسوم الأخرى",
+        "zh": "MYR 23,600 · 国际学生课程费 · 2026年4月价目；2027年收费及其他费用待确认"
+      },
+      "intake": {
+        "en": "General March/April, July/August, October/November; exact 2027 postgraduate dates unconfirmed",
+        "ar": "عادةً مارس/أبريل، يوليو/أغسطس، أكتوبر/نوفمبر؛ مواعيد الدراسات العليا لعام 2027 غير مؤكدة",
+        "zh": "通常为3/4月、7/8月、10/11月；2027年研究生确切日期待确认"
+      },
+      "amount_myr": 23600,
+      "billing_basis": "international programme fee; Apr 2026 schedule and current page; other fees separate",
+      "intake_basis": "General Mar/Apr, Jul/Aug, Oct/Nov; exact 2027 PG dates unconfirmed",
+      "intake_months": []
+    },
+    "Foundation in Management / Business": {
+      "state": "promotion_hold",
+      "confidence": "hold_quote_required",
+      "award": "Separate Foundation in Business and Foundation in Management",
+      "source": "https://www.mmu.edu.my/fee-structure-international/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · promotion eligibility unconfirmed",
+        "ar": "يلزم عرض مكتوب · أهلية العرض الترويجي غير مؤكدة",
+        "zh": "需书面报价 · 优惠资格待确认"
+      },
+      "intake": {
+        "en": "General 2027 undergraduate intake: apply by 23 Feb; classes 29 Mar; course availability unconfirmed",
+        "ar": "موعد عام للبكالوريوس 2027: آخر تقديم 23 فبراير؛ الدراسة 29 مارس؛ توفر البرنامج غير مؤكد",
+        "zh": "2027年本科一般批次：2月23日申请截止，3月29日开课；具体课程待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "advertised international programme fee; promotion cohort applicability unconfirmed",
+      "intake_basis": "March/April UG general open; international deadline Feb 23, classes Mar 29, not seat guarantee",
+      "intake_months": []
+    },
+    "Bachelor of Computer Science (Hons.) (All Specialisations including Artificial Intelligence)": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "Bachelor of Computer Science (Honours), Cyberjaya (MQA/FA16430); separate Melaka AI",
+      "source": "https://www.mmu.edu.my/fee-structure-international/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and campus",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة والحرم",
+        "zh": "需书面报价 · 确认具体学位及校区"
+      },
+      "intake": {
+        "en": "General 2027 undergraduate intake: apply by 23 Feb; classes 29 Mar; campus availability unconfirmed",
+        "ar": "موعد عام للبكالوريوس 2027: آخر تقديم 23 فبراير؛ الدراسة 29 مارس؛ توفر الحرم غير مؤكد",
+        "zh": "2027年本科一般批次：2月23日申请截止，3月29日开课；校区名额待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "published international programme fee, both exact degrees separately verified",
+      "intake_basis": "March/April UG general open; international deadline Feb 23, classes Mar 29; confirm exact seats",
+      "intake_months": []
+    }
+  },
+  "UniKL": {
+    "Master of Business Administration / MBA (Entrepreneurship) / Master in Manufacturing Management": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "Conventional Master of Business Administration",
+      "source": "https://www.unikl.edu.my/programme/master-of-business-administration/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and campus",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة والحرم",
+        "zh": "需书面报价 · 确认具体学位及校区"
+      },
+      "intake": {
+        "en": "General March/October; campus and 2027 dates unconfirmed",
+        "ar": "عادةً مارس/أكتوبر؛ الحرم ومواعيد 2027 غير مؤكدة",
+        "zh": "通常3月/10月；校区及2027年日期待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "tuition only; exclude visa and applicable SST",
+      "intake_basis": "General Mar/Oct; exact campus and dates unconfirmed",
+      "intake_months": []
+    },
+    "Bachelor of Science in Psychology (Honours)": {
+      "state": "exact_fee",
+      "confidence": "official_exact_fee_reconfirm_intake",
+      "award": "BSc Psychology (Hons), RCMP, D21",
+      "source": "https://www.unikl.edu.my/programme/bachelor-of-science-in-psychology-honours/",
+      "source_links": [
+        "https://www.unikl.edu.my/wp-content/uploads/2026/11/List-Programme-Offered-2027-26Nov26-.pdf#page=3"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 99,000 · International tuition only · six semesters; separate visa and applicable tax; intake-specific fee unconfirmed",
+        "ar": "MYR 99,000 · الرسوم الدراسية الدولية فقط · ستة فصول؛ التأشيرة والضريبة منفصلتان؛ رسوم الدفعة غير مؤكدة",
+        "zh": "MYR 99,000 · 仅国际学费 · 六学期；签证及适用税费另计；批次收费待确认"
+      },
+      "intake": {
+        "en": "Registration: 17 July or 25 September 2027 (26 Nov 2026 list); confirm availability",
+        "ar": "التسجيل: 17 يوليو أو 25 سبتمبر 2027 (قائمة 26 نوفمبر 2026)؛ تحقق من التوفر",
+        "zh": "2027年7月17日或9月25日注册（2026年11月26日清单）；名额待确认"
+      },
+      "amount_myr": 99000,
+      "billing_basis": "tuition only; not cohort-specific",
+      "intake_basis": "2027-07-17 or 2027-09-25 registration; dated 26 Nov programme list",
+      "intake_months": [
+        "Jul",
+        "Sep"
+      ]
+    },
+    "Foundation in Business": {
+      "state": "exact_fee",
+      "confidence": "official_exact_fee_reconfirm_intake",
+      "award": "Foundation in Business, H50",
+      "source": "https://www.unikl.edu.my/programme/foundation-in-business/",
+      "source_links": [
+        "https://www.unikl.edu.my/wp-content/uploads/2026/11/List-Programme-Offered-2027-23-Nov-2026-.pdf"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 17,000 · International tuition only · visa and applicable tax separate; intake-specific fee unconfirmed",
+        "ar": "MYR 17,000 · الرسوم الدراسية الدولية فقط · التأشيرة والضريبة منفصلتان؛ رسوم الدفعة غير مؤكدة",
+        "zh": "MYR 17,000 · 仅国际学费 · 签证及适用税费另计；批次收费待确认"
+      },
+      "intake": {
+        "en": "Registration: 17 July 2027 (23 Nov 2026 list); confirm availability",
+        "ar": "التسجيل: 17 يوليو 2027 (قائمة 23 نوفمبر 2026)؛ تحقق من التوفر",
+        "zh": "2027年7月17日注册（2026年11月23日清单）；名额待确认"
+      },
+      "amount_myr": 17000,
+      "billing_basis": "tuition only; visa and applicable SST separate",
+      "intake_basis": "2027-07-17 registration; dated 23 Nov 2026 list",
+      "intake_months": [
+        "Jul"
+      ]
+    }
+  },
+  "UCSI": {
+    "Master of Business Administration (MBA)": {
+      "state": "estimate_only",
+      "confidence": "hold_quote_required",
+      "award": "MBA",
+      "source": "https://www.ucsiuniversity.edu.my/programmes/mba",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Tuition quote required · official estimated total is not tuition",
+        "ar": "يلزم عرض للرسوم الدراسية · التقدير الإجمالي ليس الرسوم الدراسية",
+        "zh": "需学费报价 · 校方估算总额并非学费"
+      },
+      "intake": {
+        "en": "Exact 2027 intake unconfirmed",
+        "ar": "موعد الالتحاق المحدد في 2027 غير مؤكد",
+        "zh": "2027年确切入学批次待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "estimated international total without bridging; RM89,001 with bridging; not tuition",
+      "intake_basis": "Exact 2027 cohort unconfirmed",
+      "estimate": {
+        "en": "Published estimated international total (not tuition): MYR 85,312 without bridging; MYR 89,001 with bridging. Exact award only.",
+        "ar": "تقدير إجمالي دولي منشور (ليس الرسوم الدراسية): MYR 85,312 دون برنامج تجسيري؛ MYR 89,001 معه. للبرنامج المحدد فقط.",
+        "zh": "校方公布国际费用估算总额（并非学费）：不含衔接课程 MYR 85,312；含衔接课程 MYR 89,001。仅限所列学位。"
+      },
+      "intake_months": []
+    },
+    "Bachelor of Computer Science (Honours) / Mobile Computing / Business Information System": {
+      "state": "estimate_only",
+      "confidence": "hold_quote_required",
+      "award": "Bachelor of Computer Science (Honours), KL (A9516)",
+      "source": "https://www.ucsiuniversity.edu.my/programmes/bachelor-computer-science-honours",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Tuition quote required · official estimated total is not tuition",
+        "ar": "يلزم عرض للرسوم الدراسية · التقدير الإجمالي ليس الرسوم الدراسية",
+        "zh": "需学费报价 · 校方估算总额并非学费"
+      },
+      "intake": {
+        "en": "General January/May/September; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/مايو/سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/5月/9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "billing_basis": "estimated international total without bridging; RM119,145 with bridging; not tuition",
+      "intake_basis": "General Jan/May/Sep, exact 2027 dates unconfirmed",
+      "estimate": {
+        "en": "Published estimated international total (not tuition): MYR 117,004 without bridging; MYR 119,145 with bridging. Exact award only.",
+        "ar": "تقدير إجمالي دولي منشور (ليس الرسوم الدراسية): MYR 117,004 دون برنامج تجسيري؛ MYR 119,145 معه. للبرنامج المحدد فقط.",
+        "zh": "校方公布国际费用估算总额（并非学费）：不含衔接课程 MYR 117,004；含衔接课程 MYR 119,145。仅限所列学位。"
+      },
+      "intake_months": []
+    }
+  },
+  "IMU": {
+    "Bachelor of Science (Hons) in Psychology": {
+      "state": "exact_fee",
+      "confidence": "official_exact_fee_reconfirm_intake",
+      "award": "BSc (Hons) Psychology (A8177)",
+      "source": "https://imu.edu.my/academics/undergraduate/psychology",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 124,800 · 2027 international tuition · SST and other mandatory charges excluded",
+        "ar": "MYR 124,800 · الرسوم الدراسية الدولية لعام 2027 · لا تشمل الضريبة والرسوم الإلزامية الأخرى",
+        "zh": "MYR 124,800 · 2027年国际学生学费 · 不含服务税及其他必缴费用"
+      },
+      "intake": {
+        "en": "General March/July/September; exact 2027 starts unconfirmed",
+        "ar": "عادةً مارس/يوليو/سبتمبر؛ تواريخ بدء الدراسة في 2027 غير مؤكدة",
+        "zh": "通常3月/7月/9月；2027年确切开课日期待确认"
+      },
+      "amount_myr": 124800,
+      "billing_basis": "official 2027 international tuition; excludes other mandatory costs",
+      "intake_basis": "General Mar/Jul/Sep; exact starts unconfirmed",
+      "intake_months": []
+    }
+  },
+  "MSU": {
+    "Bachelor in Psychology (Honours)": {
+      "state": "unverified",
+      "confidence": "hold_quote_required",
+      "award": "Bachelor in Psychology (Honours), MQA/FA8714",
+      "source": "https://www.msu.edu.my/school-education-social-sciences/bachelor-psychology.php",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · international tuition unverified",
+        "ar": "يلزم عرض مكتوب · الرسوم الدولية غير متحققة",
+        "zh": "需书面报价 · 国际学费未核实"
+      },
+      "intake": {
+        "en": "Exact 2027 dates unverified",
+        "ar": "مواعيد 2027 غير متحققة",
+        "zh": "2027年日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "international fee not verified; local fee not reusable",
+      "intake_basis": "Exact 2027 dates unverified",
+      "intake_months": []
+    }
+  },
+  "UniRazak": {
+    "Bachelor of Psychology (Honours)": {
+      "state": "unverified",
+      "confidence": "hold_quote_required",
+      "award": "Bachelor of Psychology (Honours), conventional",
+      "source": "https://unirazak.edu.my/programmes/bachelor-in-psychology/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · international tuition unverified",
+        "ar": "يلزم عرض مكتوب · الرسوم الدولية غير متحققة",
+        "zh": "需书面报价 · 国际学费未核实"
+      },
+      "intake": {
+        "en": "General March/July/November; exact 2027 dates unverified",
+        "ar": "عادةً مارس/يوليو/نوفمبر؛ مواعيد 2027 غير متحققة",
+        "zh": "通常3月/7月/11月；2027年确切日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "international fee unverified",
+      "intake_basis": "General Mar/Jul/Nov; exact dates unverified",
+      "intake_months": []
+    }
+  },
+  "LUC": {
+    "Bachelor of Computer Science (HONS)": {
+      "state": "unverified",
+      "confidence": "hold_quote_required",
+      "award": "BCS (Hons) artificial intelligence and BCS (Hons) network technology and cybersecurity",
+      "source": "https://www.lincoln.edu.my/wp-content/uploads/Brochure/Bachelor/Bachelor-of-Computer-Science-Honours-Artificial-Intelligence.pdf",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · international tuition unverified",
+        "ar": "يلزم عرض مكتوب · الرسوم الدولية غير متحققة",
+        "zh": "需书面报价 · 国际学费未核实"
+      },
+      "intake": {
+        "en": "2027 dates unverified",
+        "ar": "مواعيد 2027 غير متحققة",
+        "zh": "2027年日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "current international fee unverified",
+      "intake_basis": "2027 dates unverified",
+      "intake_months": []
+    }
+  },
+  "UOC": {
+    "Foundation in Allied Health Sciences": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Foundation in Allied Health Sciences",
+      "source": "https://www.cyberjaya.edu.my/programme/foundation-in-allied-science",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 29,912 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 29,912 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 29,912 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, July, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, يوليو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 7月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 29912,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 1 year",
+        "ar": "دوام كامل: 1 سنة",
+        "zh": "全日制: 1 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-1",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA0260"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA0260. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA0260. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA0260。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-foundation-scholarship-international",
+        "percentage": 35,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 35% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 35%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高35%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Foundation in Allied Health Sciences",
+        "ar": "السنة التأسيسية في العلوم الصحية المساندة",
+        "zh": "健康科学预科"
+      }
+    },
+    "Foundation in Arts": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Foundation in Arts",
+      "source": "https://www.cyberjaya.edu.my/programme/foundation-in-arts",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 28,534 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 28,534 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 28,534 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, July, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, يوليو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 7月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 28534,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 1 year",
+        "ar": "دوام كامل: 1 سنة",
+        "zh": "全日制: 1 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-2",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA17225"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA17225. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA17225. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA17225。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-foundation-scholarship-international",
+        "percentage": 35,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 35% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 35%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高35%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Foundation in Arts",
+        "ar": "السنة التأسيسية في الآداب",
+        "zh": "文科预科"
+      }
+    },
+    "Foundation in Science (Medicine/Pharmacy)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Foundation in Science (Medicine/Pharmacy)",
+      "source": "https://www.cyberjaya.edu.my/programme/foundation-in-science",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 29,912 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 29,912 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 29,912 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, July, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, يوليو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 7月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 29912,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 1 year",
+        "ar": "دوام كامل: 1 سنة",
+        "zh": "全日制: 1 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-3",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/A6527"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/A6527. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/A6527. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/A6527。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-foundation-scholarship-international",
+        "percentage": 35,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 35% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 35%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高35%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Foundation in Science (Medicine/Pharmacy)",
+        "ar": "السنة التأسيسية في العلوم (الطب والصيدلة)",
+        "zh": "科学预科（医学／药学）"
+      }
+    },
+    "Diploma in Accounting": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Diploma in Accounting",
+      "source": "https://www.cyberjaya.edu.my/programme/diploma-in-accounting",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 42,950 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 42,950 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 42,950 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 42950,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 2 years, 6 months",
+        "ar": "دوام كامل: 2 سنة, 6 شهر",
+        "zh": "全日制: 2 年, 6 个月"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-5",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA12848"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA12848. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA12848. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA12848。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-diploma-scholarship-international",
+        "percentage": 60,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 60% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 60%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高60%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Diploma in Accounting",
+        "ar": "دبلوم المحاسبة",
+        "zh": "会计文凭"
+      }
+    },
+    "Diploma in Business Administration": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Diploma in Business Administration",
+      "source": "https://www.cyberjaya.edu.my/programme/diploma-in-business-administration",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 45,388 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 45,388 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 45,388 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 45388,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 2 years, 6 months",
+        "ar": "دوام كامل: 2 سنة, 6 شهر",
+        "zh": "全日制: 2 年, 6 个月"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-6",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA9416"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA9416. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA9416. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA9416。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-diploma-scholarship-international",
+        "percentage": 60,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 60% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 60%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高60%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Diploma in Business Administration",
+        "ar": "دبلوم إدارة الأعمال",
+        "zh": "工商管理文凭"
+      }
+    },
+    "Diploma in Information Technology (IT)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Diploma in Information Technology (IT)",
+      "source": "https://www.cyberjaya.edu.my/programme/diploma-in-information-technology",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 45,388 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 45,388 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 45,388 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 45388,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 2 years, 3 months",
+        "ar": "دوام كامل: 2 سنة, 3 شهر",
+        "zh": "全日制: 2 年, 3 个月"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-11",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA13727"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA13727. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA13727. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA13727。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-diploma-scholarship-international",
+        "percentage": 60,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 60% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 60%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高60%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Diploma in Information Technology (IT)",
+        "ar": "دبلوم تكنولوجيا المعلومات",
+        "zh": "信息技术文凭"
+      }
+    },
+    "Diploma in Psychology": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Diploma in Psychology",
+      "source": "https://www.cyberjaya.edu.my/programme/diploma-in-psychology",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 65,210 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 65,210 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 65,210 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring April, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً أبريل, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常4月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 65210,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 2 years, 6 months",
+        "ar": "دوام كامل: 2 سنة, 6 شهر",
+        "zh": "全日制: 2 年, 6 个月"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-16",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA2972"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA2972. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA2972. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA2972。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-diploma-scholarship-international",
+        "percentage": 25,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 25% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 25%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高25%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Diploma in Psychology",
+        "ar": "دبلوم علم النفس",
+        "zh": "心理学文凭"
+      }
+    },
+    "Bachelor in Accounting and Finance (Honours)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Bachelor in Accounting and Finance (Honours)",
+      "source": "https://www.cyberjaya.edu.my/programme/bachelor-in-accounting-and-finance-hons",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 84,025 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 84,025 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 84,025 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, July, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, يوليو, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 7月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 84025,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 3 years, 5 months",
+        "ar": "دوام كامل: 3 سنة, 5 شهر",
+        "zh": "全日制: 3 年, 5 个月"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-17",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA13684"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA13684. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA13684. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA13684。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor in Accounting and Finance (Honours)",
+        "ar": "بكالوريوس المحاسبة والتمويل (مع مرتبة الشرف)",
+        "zh": "会计与金融荣誉学士"
+      }
+    },
+    "Bachelor in Business Administration (Hons)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Bachelor in Business Administration (Hons)",
+      "source": "https://www.cyberjaya.edu.my/programme/bachelor-in-business-administration-hons",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 76,340 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 76,340 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 76,340 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, July, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, يوليو, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 7月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 76340,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 3 years",
+        "ar": "دوام كامل: 3 سنة",
+        "zh": "全日制: 3 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-18",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA10722"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA10722. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA10722. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA10722。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor in Business Administration (Hons)",
+        "ar": "بكالوريوس إدارة الأعمال (مع مرتبة الشرف)",
+        "zh": "工商管理荣誉学士"
+      }
+    },
+    "Bachelor in Information Technology (Honours) (IT)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Bachelor in Information Technology (Honours) (IT)",
+      "source": "https://www.cyberjaya.edu.my/programme/bachelor-in-information-technology-hons",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 85,562 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 85,562 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 85,562 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, July, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, يوليو, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 7月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 85562,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 3 years",
+        "ar": "دوام كامل: 3 سنة",
+        "zh": "全日制: 3 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-20",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA13726"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA13726. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA13726. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA13726。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor in Information Technology (Honours) (IT)",
+        "ar": "بكالوريوس تكنولوجيا المعلومات (مع مرتبة الشرف)",
+        "zh": "信息技术荣誉学士"
+      }
+    },
+    "Bachelor in International Business Management (Hons)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Bachelor in International Business Management (Hons)",
+      "source": "https://www.cyberjaya.edu.my/programme/bachelor-in-international-business-management-hons",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 74,962 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 74,962 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 74,962 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, July, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, يوليو, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 7月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 74962,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 3 years",
+        "ar": "دوام كامل: 3 سنة",
+        "zh": "全日制: 3 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-21",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA13725"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA13725. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA13725. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA13725。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor in International Business Management (Hons)",
+        "ar": "بكالوريوس إدارة الأعمال الدولية (مع مرتبة الشرف)",
+        "zh": "国际商务管理荣誉学士"
+      }
+    },
+    "Bachelor of Biomedical Engineering Technology (Honours)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Bachelor of Biomedical Engineering Technology (Honours)",
+      "source": "https://www.cyberjaya.edu.my/programme/bachelor-of-biomedical-engineering-technology-hons",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 104,430 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 104,430 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 104,430 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 104430,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 4 years",
+        "ar": "دوام كامل: 4 سنة",
+        "zh": "全日制: 4 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-27",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA17808"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA17808. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA17808. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA17808。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Biomedical Engineering Technology (Honours)",
+        "ar": "بكالوريوس تكنولوجيا الهندسة الطبية الحيوية (مع مرتبة الشرف)",
+        "zh": "生物医学工程技术荣誉学士"
+      }
+    },
+    "Bachelor of Psychology (Honours)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Bachelor of Psychology (Honours)",
+      "source": "https://www.cyberjaya.edu.my/programme/bachelor-of-psychology-hons",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 85,562 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 85,562 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 85,562 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, July, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, يوليو, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 7月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 85562,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 3 years",
+        "ar": "دوام كامل: 3 سنة",
+        "zh": "全日制: 3 年"
+      },
+      "mode": {
+        "en": "Full-time; confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تأكد من نمط الدراسة المؤهل للتأشيرة",
+        "zh": "全日制；须确认签证适用的修读形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-38",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA3452"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA3452. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA3452. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA3452。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Psychology (Honours)",
+        "ar": "بكالوريوس علم النفس (مع مرتبة الشرف)",
+        "zh": "心理学荣誉学士"
+      }
+    },
+    "Master of Business Administration (MBA)": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Master of Business Administration (MBA)",
+      "source": "https://www.cyberjaya.edu.my/programme/master-of-business-administration",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 32,350 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 32,350 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 32,350 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 32350,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 1–2 years; Part-time: 2–4 years",
+        "ar": "دوام كامل: 1–2 سنة; دوام جزئي: 2–4 سنة",
+        "zh": "全日制: 1–2 年; 非全日制: 2–4 年"
+      },
+      "mode": {
+        "en": "Full-time or part-time listed; confirm international visa-eligible mode",
+        "ar": "دوام كامل أو جزئي بحسب الجامعة؛ تحقق من النمط المؤهل لتصريح الدراسة",
+        "zh": "校方列出全日制或非全日制；须确认国际学生签证适用的形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-46",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/FA3453"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA3453. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA3453. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA3453。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-postgraduate-taught-scholarship-international",
+        "percentage": 70,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 70% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 70%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高70%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Master of Business Administration (MBA)",
+        "ar": "ماجستير إدارة الأعمال (MBA)",
+        "zh": "工商管理硕士（MBA）"
+      }
+    },
+    "Master of Business Data Science": {
+      "state": "estimate_only",
+      "confidence": "official_award_and_fee_basis_reconfirm_intake",
+      "award": "Master of Business Data Science",
+      "source": "https://www.cyberjaya.edu.my/programme/master-of-business-data-science",
+      "source_links": [
+        "https://www.cyberjaya.edu.my/admission/tuition-fees"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 34,152 · Indicative international total payable, effective 1 Jan 2027 (not tuition-only)",
+        "ar": "MYR 34,152 · إجمالي تقديري للطلاب الدوليين اعتباراً من 1 يناير 2027 (ليس الرسوم الدراسية فقط)",
+        "zh": "MYR 34,152 · 国际学生预计总应付费用，自2027年1月1日起（并非仅学费）"
+      },
+      "intake": {
+        "en": "Recurring March, July and October; exact 2027 dates unconfirmed",
+        "ar": "عادةً مارس, يوليو and أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常3月, 7月 and 10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": 34152,
+      "billing_basis": "2027 indicative inclusive international total, not tuition-only",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Full-time: 1–2 years; Part-time: 2–4 years",
+        "ar": "دوام كامل: 1–2 سنة; دوام جزئي: 2–4 سنة",
+        "zh": "全日制: 1–2 年; 非全日制: 2–4 年"
+      },
+      "mode": {
+        "en": "Full-time or part-time listed; confirm international visa-eligible mode",
+        "ar": "دوام كامل أو جزئي بحسب الجامعة؛ تحقق من النمط المؤهل لتصريح الدراسة",
+        "zh": "校方列出全日制或非全日制；须确认国际学生签证适用的形式"
+      },
+      "estimate": {
+        "en": "Includes stated one-off registration, applicable EMGS and 6% SST; final written quote and adjustments required. Living costs separate.",
+        "ar": "يشمل رسوم التسجيل لمرة واحدة ورسوم EMGS المطبقة وضريبة 6% حسب المصدر؛ يلزم عرض نهائي مكتوب وقد تتغير الرسوم. تكاليف المعيشة منفصلة.",
+        "zh": "含校方列明的一次性注册费、适用EMGS费及6%服务税；须索取最终书面报价，金额可能调整。生活费另计。"
+      },
+      "evidence_id": "UOC-FEE-48",
+      "campus": "Cyberjaya Campus",
+      "accreditation_as_published": [
+        "MQA/PA16564"
+      ],
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: Cyberjaya Campus",
+        "ar": "الحرم: Cyberjaya Campus",
+        "zh": "校区：Cyberjaya Campus"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/PA16564. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/PA16564. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/PA16564。尚未独立核实MQR及当前状态。"
+      },
+      "scholarship": {
+        "source": "https://www.cyberjaya.edu.my/admission/scholarships/uoc-postgraduate-taught-scholarship-international",
+        "percentage": 50,
+        "text": {
+          "en": "Official international scholarship scheme names this programme: up to 50% tuition waiver, subject to admission, results, assessment and written award in offer. 2027 availability, deadline and renewal terms unconfirmed. Not guaranteed; do not deduct from the estimated total.",
+          "ar": "يذكر برنامج المنح الدولي الرسمي هذا التخصص: إعفاء من الرسوم الدراسية يصل إلى 50%، مشروط بالقبول والنتائج والتقييم ومنح مكتوبة في العرض. التوفر لعام 2027 والموعد والتجديد غير مؤكدة. لا ضمان ولا يُخصم من الإجمالي التقديري.",
+          "zh": "官方国际学生奖学金计划列出本课程：学费减免最高50%，取决于录取、成绩、评审及书面授予通知。2027年可申请性、截止日及续期条件待确认。不保证获得，不得从预计总费用直接扣减。"
+        }
+      },
+      "award_label": {
+        "en": "Master of Business Data Science",
+        "ar": "ماجستير علم بيانات الأعمال",
+        "zh": "商业数据科学硕士"
+      }
+    }
+  },
+  "CITY": {
+    "Foundation in Business": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Foundation in Business",
+      "source": "https://city.edu.my/foundation-in-business/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/foundation/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January, May, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير, مايو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月, 5月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-3",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Foundation in Business",
+        "ar": "السنة التأسيسية في الأعمال",
+        "zh": "商科预科"
+      }
+    },
+    "Foundation in Information Technology": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Foundation in Information Technology",
+      "source": "https://city.edu.my/foundation-in-information-technology/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/foundation/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January, May, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير, مايو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月, 5月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-4",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Foundation in Information Technology",
+        "ar": "السنة التأسيسية في تكنولوجيا المعلومات",
+        "zh": "信息技术预科"
+      }
+    },
+    "Foundation Studies in Science (Physical Science)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Foundation Studies in Science (Physical Science)",
+      "source": "https://city.edu.my/foundation-studies-in-science-physical-science/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/foundation/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January, May, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير, مايو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月, 5月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-10",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Foundation Studies in Science (Physical Science)",
+        "ar": "السنة التأسيسية في العلوم (العلوم الفيزيائية)",
+        "zh": "科学预科（物理科学）"
+      }
+    },
+    "Foundation Studies in Science (Life Science)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Foundation Studies in Science (Life Science)",
+      "source": "https://city.edu.my/foundation-studies-in-science-life-science/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/foundation/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January, May, September; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير, مايو, سبتمبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月, 5月, 9月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-11",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Foundation Studies in Science (Life Science)",
+        "ar": "السنة التأسيسية في العلوم (علوم الحياة)",
+        "zh": "科学预科（生命科学）"
+      }
+    },
+    "Diploma in Accounting": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Diploma in Accounting",
+      "source": "https://city.edu.my/diploma-in-accounting/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/diploma/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "28 months",
+        "ar": "28 شهر",
+        "zh": "28 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-19",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Diploma in Accounting",
+        "ar": "دبلوم المحاسبة",
+        "zh": "会计文凭"
+      }
+    },
+    "Diploma in Business Management": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Diploma in Business Management",
+      "source": "https://city.edu.my/diploma-in-business-management-mqa-accredited-city-u/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/diploma/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "2 Years 8 Months",
+        "ar": "2 سنة 8 شهر",
+        "zh": "2 年 8 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-21",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Diploma in Business Management",
+        "ar": "دبلوم إدارة الأعمال",
+        "zh": "商务管理文凭"
+      }
+    },
+    "Diploma in Civil Engineering": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Diploma in Civil Engineering",
+      "source": "https://city.edu.my/diploma-in-civil-engineering/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/diploma/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "30 months",
+        "ar": "30 شهر",
+        "zh": "30 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-29",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Diploma in Civil Engineering",
+        "ar": "دبلوم الهندسة المدنية",
+        "zh": "土木工程文凭"
+      }
+    },
+    "Diploma in Mechanical Engineering": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Diploma in Mechanical Engineering",
+      "source": "https://city.edu.my/diploma-in-mechanical-engineering/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/diploma/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-30",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 5290; official page displays 02/2027",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 5290; official page displays 02/2027. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 5290; تعرض صفحة الجامعة 02/2027. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 5290; 校方页面列出 02/2027。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Diploma in Mechanical Engineering",
+        "ar": "دبلوم الهندسة الميكانيكية",
+        "zh": "机械工程文凭"
+      }
+    },
+    "Diploma in Information Technology": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Diploma in Information Technology",
+      "source": "https://city.edu.my/diploma-in-information-technology/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/diploma/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "30 months",
+        "ar": "30 شهر",
+        "zh": "30 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-33",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school certificate and required subjects, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学学历及所需科目、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Diploma in Information Technology",
+        "ar": "دبلوم تكنولوجيا المعلومات",
+        "zh": "信息技术文凭"
+      }
+    },
+    "Bachelor of Computer Science (Artificial Intelligence) (Honours)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Computer Science (Artificial Intelligence) (Honours)",
+      "source": "https://city.edu.my/bachelor-in-computer-science-artificial-intelligence-honours/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-37",
+      "campus": null,
+      "accreditation_as_published": "MQA/PA18436; official page displays 08/2030",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/PA18436; official page displays 08/2030. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/PA18436; تعرض صفحة الجامعة 08/2030. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/PA18436; 校方页面列出 08/2030。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Computer Science (Artificial Intelligence) (Honours)",
+        "ar": "بكالوريوس علوم الحاسوب (الذكاء الاصطناعي) مع مرتبة الشرف",
+        "zh": "计算机科学荣誉学士（人工智能）"
+      }
+    },
+    "Bachelor of Computer Science (Cyber Security) with Honours": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Computer Science (Cyber Security) with Honours",
+      "source": "https://city.edu.my/bachelor-of-computer-science-cyber-security-with-honours/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-38",
+      "campus": null,
+      "accreditation_as_published": "MQA/PA 18523; official page displays 10/2030",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/PA 18523; official page displays 10/2030. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/PA 18523; تعرض صفحة الجامعة 10/2030. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/PA 18523; 校方页面列出 10/2030。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Computer Science (Cyber Security) with Honours",
+        "ar": "بكالوريوس علوم الحاسوب (الأمن السيبراني) مع مرتبة الشرف",
+        "zh": "计算机科学荣誉学士（网络安全）"
+      }
+    },
+    "Bachelor of Biomedical Sciences (Hons)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Biomedical Sciences (Hons)",
+      "source": "https://city.edu.my/bachelor-of-biomedical-sciences-hons/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "48 months",
+        "ar": "48 شهر",
+        "zh": "48 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-40",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 0624; official page displays 05/2029",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 0624; official page displays 05/2029. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 0624; تعرض صفحة الجامعة 05/2029. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 0624; 校方页面列出 05/2029。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Biomedical Sciences (Hons)",
+        "ar": "بكالوريوس العلوم الطبية الحيوية (مع مرتبة الشرف)",
+        "zh": "生物医学科学荣誉学士"
+      }
+    },
+    "Bachelor of Business Administration (BBA) (Honours)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Business Administration (BBA) (Honours)",
+      "source": "https://city.edu.my/bachelor-of-business-administration-hons/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-45",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Business Administration (BBA) (Honours)",
+        "ar": "بكالوريوس إدارة الأعمال (BBA) مع مرتبة الشرف",
+        "zh": "工商管理荣誉学士（BBA）"
+      }
+    },
+    "Bachelor of Science (Honours) (Accounting and Finance)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Science (Honours) (Accounting and Finance)",
+      "source": "https://city.edu.my/bachelor-of-science-accounting-finance/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-48",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Science (Honours) (Accounting and Finance)",
+        "ar": "بكالوريوس العلوم في المحاسبة والتمويل (مع مرتبة الشرف)",
+        "zh": "会计与金融理学荣誉学士"
+      }
+    },
+    "Bachelor of Psychology (Honours)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Psychology (Honours)",
+      "source": "https://city.edu.my/bachelor-of-psychology-hons/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-57",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 4481; official page displays 09/2031",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 4481; official page displays 09/2031. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 4481; تعرض صفحة الجامعة 09/2031. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 4481; 校方页面列出 09/2031。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Psychology (Honours)",
+        "ar": "بكالوريوس علم النفس (مع مرتبة الشرف)",
+        "zh": "心理学荣誉学士"
+      }
+    },
+    "Bachelor of Mechanical Engineering with Honours": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Mechanical Engineering with Honours",
+      "source": "https://city.edu.my/bachelor-mechanical-engineering-honours/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "48 months",
+        "ar": "48 شهر",
+        "zh": "48 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-58",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 4954; official page displays 11/2033",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 4954; official page displays 11/2033. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 4954; تعرض صفحة الجامعة 11/2033. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 4954; 校方页面列出 11/2033。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Mechanical Engineering with Honours",
+        "ar": "بكالوريوس الهندسة الميكانيكية (مع مرتبة الشرف)",
+        "zh": "机械工程荣誉学士"
+      }
+    },
+    "Bachelor of Civil Engineering with Honours": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Civil Engineering with Honours",
+      "source": "https://city.edu.my/bachelor-of-civil-engineering-with-honours/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "48 months",
+        "ar": "48 شهر",
+        "zh": "48 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-59",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 4698; official page displays 09/2027",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 4698; official page displays 09/2027. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 4698; تعرض صفحة الجامعة 09/2027. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 4698; 校方页面列出 09/2027。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Civil Engineering with Honours",
+        "ar": "بكالوريوس الهندسة المدنية (مع مرتبة الشرف)",
+        "zh": "土木工程荣誉学士"
+      }
+    },
+    "Bachelor in Software Engineering (Honours)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor in Software Engineering (Honours)",
+      "source": "https://city.edu.my/bachelor-of-software-engineering/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-61",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Bachelor in Software Engineering (Honours)",
+        "ar": "بكالوريوس هندسة البرمجيات (مع مرتبة الشرف)",
+        "zh": "软件工程荣誉学士"
+      }
+    },
+    "Bachelor of Information Technology (Honours)": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Bachelor of Information Technology (Honours)",
+      "source": "https://city.edu.my/bachelor-of-information-technology-hons/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/bachelor/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "36 months",
+        "ar": "36 شهر",
+        "zh": "36 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-62",
+      "campus": null,
+      "accreditation_as_published": null,
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check school or foundation/diploma entry qualification and subject prerequisites, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من الشهادة المدرسية أو التأسيسية/الدبلوم والمواد المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实中学或预科/文凭入学资格与科目要求、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "Current programme-specific MQA status must be confirmed.",
+        "ar": "يلزم التحقق من حالة اعتماد البرنامج الحالية.",
+        "zh": "须核实具体课程的当前MQA状态。"
+      },
+      "award_label": {
+        "en": "Bachelor of Information Technology (Honours)",
+        "ar": "بكالوريوس تكنولوجيا المعلومات (مع مرتبة الشرف)",
+        "zh": "信息技术荣誉学士"
+      }
+    },
+    "Master of Cyber Security": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Master of Cyber Security",
+      "source": "https://city.edu.my/master-of-cyber-security/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/masters-phd/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "Min: 1year; Max: 2years; 3(sem)",
+        "ar": "الحد الأدنى: 1سنة; الحد الأقصى: 2سنة; 3(فصل)",
+        "zh": "最短： 1年; 最长： 2年; 3(学期)"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-64",
+      "campus": null,
+      "accreditation_as_published": "MQA/PA18577; official page displays 01/2031",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/PA18577; official page displays 01/2031. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/PA18577; تعرض صفحة الجامعة 01/2031. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/PA18577; 校方页面列出 01/2031。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Master of Cyber Security",
+        "ar": "ماجستير الأمن السيبراني",
+        "zh": "网络安全硕士"
+      }
+    },
+    "Master of Artificial Intelligence": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Master of Artificial Intelligence",
+      "source": "https://city.edu.my/master-of-artificial-intelligence/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/masters-phd/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full Time · confirm visa-eligible mode",
+        "ar": "دوام كامل؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-65",
+      "campus": null,
+      "accreditation_as_published": "MQA/PA 18517; official page displays 10/2030",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/PA 18517; official page displays 10/2030. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/PA 18517; تعرض صفحة الجامعة 10/2030. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/PA 18517; 校方页面列出 10/2030。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Master of Artificial Intelligence",
+        "ar": "ماجستير الذكاء الاصطناعي",
+        "zh": "人工智能硕士"
+      }
+    },
+    "Master of Business Administration": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Master of Business Administration",
+      "source": "https://city.edu.my/master-of-business-administration/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/masters-phd/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-72",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 11766; official page displays 08/2030",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 11766; official page displays 08/2030. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 11766; تعرض صفحة الجامعة 08/2030. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 11766; 校方页面列出 08/2030。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Master of Business Administration",
+        "ar": "ماجستير إدارة الأعمال",
+        "zh": "工商管理硕士"
+      }
+    },
+    "Master of Mechanical Engineering": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Master of Mechanical Engineering",
+      "source": "https://city.edu.my/master-of-mechanical-engineering/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/masters-phd/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-86",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA 5684; official page displays 07/2030",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA 5684; official page displays 07/2030. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA 5684; تعرض صفحة الجامعة 07/2030. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA 5684; 校方页面列出 07/2030。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Master of Mechanical Engineering",
+        "ar": "ماجستير الهندسة الميكانيكية",
+        "zh": "机械工程硕士"
+      }
+    },
+    "Master of Information Technology": {
+      "state": "unverified",
+      "confidence": "official_award_quote_required",
+      "award": "Master of Information Technology",
+      "source": "https://city.edu.my/master-of-information-technology/",
+      "source_links": [
+        "https://city.edu.my/admission-scholarships/international-students/",
+        "https://city.edu.my/all-programmes/masters-phd/"
+      ],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written international tuition and total quote required",
+        "ar": "يلزم عرض مكتوب للرسوم الدولية والتكلفة الإجمالية",
+        "zh": "须索取国际学费及总费用的书面报价"
+      },
+      "intake": {
+        "en": "Recurring January/February, May/June, September/October; exact 2027 dates unconfirmed",
+        "ar": "عادةً يناير/فبراير, مايو/يونيو, سبتمبر/أكتوبر؛ مواعيد 2027 غير مؤكدة",
+        "zh": "通常1月/2月, 5月/6月, 9月/10月；2027年确切日期待确认"
+      },
+      "amount_myr": null,
+      "total_payable_myr": null,
+      "billing_basis": "international fee quote required",
+      "intake_basis": "General recurring months, exact 2027 intake unconfirmed",
+      "intake_months": [],
+      "duration": {
+        "en": "12 months",
+        "ar": "12 شهر",
+        "zh": "12 个月"
+      },
+      "mode": {
+        "en": "Full & Part Time · confirm visa-eligible mode",
+        "ar": "دوام كامل أو جزئي؛ تحقق من أهلية تصريح الدراسة",
+        "zh": "全日制或非全日制；须确认签证适用形式"
+      },
+      "estimate": {
+        "en": "International tuition, mandatory additional charges and campus require written confirmation. No current numeric quote verified.",
+        "ar": "تحتاج الرسوم الدولية والرسوم الإلزامية الإضافية والحرم إلى تأكيد مكتوب. لا يوجد عرض رقمي متحقق.",
+        "zh": "国际学费、其他必缴费用及校区须书面确认；尚无核实的具体报价。"
+      },
+      "evidence_id": "CITY-87",
+      "campus": null,
+      "accreditation_as_published": "MQA/FA0454; official page displays 07/2027",
+      "accreditation_verified": false,
+      "placement_status": "Confirm specific campus, MQA status, study pass eligibility and written offer",
+      "qualification_check": {
+        "en": "Before applying, check recognised bachelor’s degree, relevant field and any experience requirements, English evidence, current MQA status, campus and Student Pass eligibility with the university. No admission or visa outcome is guaranteed.",
+        "ar": "قبل التقديم تحقق من درجة بكالوريوس معترف بها والتخصص والخبرة المطلوبة، وإثبات الإنجليزية، وحالة الاعتماد الحالية والحرم وأهلية تصريح الدراسة مع الجامعة. لا نضمن القبول أو التأشيرة.",
+        "zh": "申请前向校方核实认可本科学历、相关专业及可能要求的工作经历、英语证明、当前MQA状态、校区及学生准证资格。不保证录取或签证。"
+      },
+      "campus_display": {
+        "en": "Campus: not confirmed; ask the university",
+        "ar": "الحرم: غير مؤكد؛ استفسر من الجامعة",
+        "zh": "校区：待校方确认"
+      },
+      "accreditation_display": {
+        "en": "University-published MQA reference: MQA/FA0454; official page displays 07/2027. Independent MQR/current status not yet verified.",
+        "ar": "مرجع MQA المنشور لدى الجامعة: MQA/FA0454; تعرض صفحة الجامعة 07/2027. لم يُتحقق مستقلاً من الحالة الحالية في MQR.",
+        "zh": "校方公布的MQA编号：MQA/FA0454; 校方页面列出 07/2027。尚未独立核实MQR及当前状态。"
+      },
+      "award_label": {
+        "en": "Master of Information Technology",
+        "ar": "ماجستير تكنولوجيا المعلومات",
+        "zh": "信息技术硕士"
+      }
+    }
+  }
+}

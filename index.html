@@ -6285,10 +6285,73 @@ const rawData = [
       "Master of Clinical Psychology": "56,350",
       "Master of Business Administration (MBA)": "43,760"
     }
+  },
+{
+  "university": "University of Cyberjaya",
+  "shortName": "UOC",
+  "type": "Private",
+  "currency": "MYR",
+  "website": "https://www.cyberjaya.edu.my/",
+  "location": "Cyberjaya, Selangor",
+  "intakes": "Confirm programme-specific intake",
+  "programmes": {
+    "Foundation in Allied Health Sciences": "Quote required",
+    "Foundation in Arts": "Quote required",
+    "Foundation in Science (Medicine/Pharmacy)": "Quote required",
+    "Diploma in Accounting": "Quote required",
+    "Diploma in Business Administration": "Quote required",
+    "Diploma in Information Technology (IT)": "Quote required",
+    "Diploma in Psychology": "Quote required",
+    "Bachelor in Accounting and Finance (Honours)": "Quote required",
+    "Bachelor in Business Administration (Hons)": "Quote required",
+    "Bachelor in Information Technology (Honours) (IT)": "Quote required",
+    "Bachelor in International Business Management (Hons)": "Quote required",
+    "Bachelor of Biomedical Engineering Technology (Honours)": "Quote required",
+    "Bachelor of Psychology (Honours)": "Quote required",
+    "Master of Business Administration (MBA)": "Quote required",
+    "Master of Business Data Science": "Quote required"
   }
+},
+{
+  "university": "City University Malaysia",
+  "shortName": "CITY",
+  "type": "Private",
+  "currency": "MYR",
+  "website": "https://city.edu.my/",
+  "location": "Malaysia (confirm campus)",
+  "intakes": "Confirm programme-specific intake",
+  "programmes": {
+    "Foundation in Business": "Quote required",
+    "Foundation in Information Technology": "Quote required",
+    "Foundation Studies in Science (Physical Science)": "Quote required",
+    "Foundation Studies in Science (Life Science)": "Quote required",
+    "Diploma in Accounting": "Quote required",
+    "Diploma in Business Management": "Quote required",
+    "Diploma in Civil Engineering": "Quote required",
+    "Diploma in Mechanical Engineering": "Quote required",
+    "Diploma in Information Technology": "Quote required",
+    "Bachelor of Computer Science (Artificial Intelligence) (Honours)": "Quote required",
+    "Bachelor of Computer Science (Cyber Security) with Honours": "Quote required",
+    "Bachelor of Biomedical Sciences (Hons)": "Quote required",
+    "Bachelor of Business Administration (BBA) (Honours)": "Quote required",
+    "Bachelor of Science (Honours) (Accounting and Finance)": "Quote required",
+    "Bachelor of Psychology (Honours)": "Quote required",
+    "Bachelor of Mechanical Engineering with Honours": "Quote required",
+    "Bachelor of Civil Engineering with Honours": "Quote required",
+    "Bachelor in Software Engineering (Honours)": "Quote required",
+    "Bachelor of Information Technology (Honours)": "Quote required",
+    "Master of Cyber Security": "Quote required",
+    "Master of Artificial Intelligence": "Quote required",
+    "Master of Business Administration": "Quote required",
+    "Master of Mechanical Engineering": "Quote required",
+    "Master of Information Technology": "Quote required"
+  }
+}
 ];
 
 const allProgrammes = Array.from(new Set(rawData.flatMap(u => Object.keys(u.programmes)))).sort();
+const ngReviewRecords = typeof NG_REVIEW_RECORDS === "undefined" ? {} : NG_REVIEW_RECORDS;
+const ngProgrammeReview = (code,name) => ngReviewRecords[code]?.[name];
 
 // ==========================================================
 //     MAIN REACT APPLICATION (UI + Logic)
@@ -6332,7 +6395,7 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
         university: u.university,
         universityShort: u.shortName,
         program: progName,
-        price: formatPrice(priceStr, u.currency, currency),
+        price: (ngProgrammeReview(u.shortName,progName)?.fee[lang] || formatPrice(priceStr, u.currency, currency)),
         duration: specs.duration,
         ielts: specs.ielts,
         location: u.location
@@ -6418,7 +6481,7 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
       
       if (selectedType && uniType !== selectedType) { u.programmes = {}; return; }
       if (selectedLocation && u.location !== selectedLocation) { u.programmes = {}; return; }
-      if (selectedIntake && (!u.intakes || !u.intakes.includes(selectedIntake))) { u.programmes = {}; return; }
+      
 
       if (selectedAccreditation) {
         const rules = ACCREDITATION_RULES[selectedAccreditation];
@@ -6432,6 +6495,8 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
       let maxPriceForUni = -Infinity;
 
       for (const [progName, price] of Object.entries(u.programmes)) {
+        const review = ngProgrammeReview(u.shortName,progName);
+        if(selectedIntake && (review ? !review.intake_months.includes(selectedIntake) : (!u.intakes || !u.intakes.includes(selectedIntake)))) continue;
         const lowerName = progName.toLowerCase();
         const specs = getProgramSpecs(progName, "en"); 
         
@@ -6468,7 +6533,7 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
           if (lowerName.includes("odl") || lowerName.includes("online") || lowerName.includes("on-line") || lowerName.includes("distance")) continue;
         }
 
-        let numPrice = /international/i.test(String(price)) && /per year/i.test(String(price))
+        let numPrice = !review && /international/i.test(String(price)) && /per year/i.test(String(price))
           ? getPriceNum(price) : Infinity;
         if (numPrice !== Infinity && u.currency === "USD") numPrice *= 4.5;
         
@@ -6509,9 +6574,9 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
       const uniType = universityTypes[u.shortName] || u.type;
       Object.entries(u.programmes).forEach(([progName, priceStr]) => {
         const specs = getProgramSpecs(progName, "en"); 
-        const formattedPrice = formatPrice(priceStr, u.currency, currency);
+        const formattedPrice = (ngProgrammeReview(u.shortName,progName)?.fee[lang] || formatPrice(priceStr, u.currency, currency));
         rows.push([
-          `"${u.university}"`, `"${u.location || ''}"`, `"${u.intakes || ''}"`, `"${uniType}"`,
+          `"${u.university}"`, `"${u.location || ''}"`, `"${ngProgrammeReview(u.shortName,progName)?.intake.en || u.intakes || ''}"`, `"${uniType}"`,
           `"${progName}"`, `"${specs.duration}"`, `"${specs.ielts}"`, `"${formattedPrice}"`
         ].join(","));
       });
@@ -6708,7 +6773,7 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
                           <div className="uni-name">{u.university}</div>
                           <div className="uni-small"><strong>{t("Type", "النوع")}:</strong> {universityTypes[u.shortName] || u.type}</div>
                           <div className="uni-small"><strong>{t("Location", "الموقع")}:</strong> {translateLocation(u.location, lang) || t("Malaysia", "ماليزيا")}</div>
-                          <div className="uni-small"><strong>{t("Intakes", "مواعيد القبول")}:</strong> {translateIntakes(u.intakes, lang) || t("Check Website", "راجع الموقع")}</div>
+                          <div className="uni-small"><strong>{t("University-wide intake reference", "مواعيد الالتحاق العامة بالجامعة")}:</strong> {translateIntakes(u.intakes, lang) || t("Check Website", "راجع الموقع")}</div>
                         </div>
                       </div>
 
@@ -6737,8 +6802,9 @@ function ProgramFinderApp({ currentUser, onSelectProgram }) {
                             </div>
                             
                             <div className="prog-item-price">
-                              {formatPrice(priceStr, u.currency, currency)}<br/>
+                              {(ngProgrammeReview(u.shortName,progName)?.fee[lang] || formatPrice(priceStr, u.currency, currency))}<br/>
                               <NGFeeEnquiry topic={progName + " — " + u.university} arabic={lang === "ar"}/>
+                              {ngProgrammeReview(u.shortName,progName) && <small style={{display:"block"}}>{ngProgrammeReview(u.shortName,progName).intake[lang]}</small>}
                             </div>
 
                             <div className="prog-item-specs">

@@ -157,9 +157,9 @@ function localize(html, lang, pathname='') {
     });
   }
   // Skip scripts, styles and SVG so replacements only affect HTML labels.
-  const tokens=/<(?:script|style|svg)\b[^>]*>[\s\S]*?<\/(?:script|style|svg)>|<!--[\s\S]*?-->|<(?:[^>"']|"[^"]*"|'[^']*')+>|[^<]+|</gi;
+  const tokens=/<bdi\b[^>]*data-original-award[^>]*>[\s\S]*?<\/bdi>|<(?:script|style|svg)\b[^>]*>[\s\S]*?<\/(?:script|style|svg)>|<!--[\s\S]*?-->|<(?:[^>"']|"[^"]*"|'[^']*')+>|[^<]+|</gi;
   return html.replace(tokens, token=>{
-    if (token.startsWith('<!--') || /^<(?:script|style|svg)\b/i.test(token)) return token;
+    if (token.startsWith('<!--') || /^<(?:script|style|svg)\b/i.test(token) || /^<bdi\b[^>]*data-original-award/i.test(token)) return token;
     if (token.startsWith('<')) {
       if (!/^<[a-z]/i.test(token)) return token;
       const attrs= / (?:alt|title|aria-label|placeholder|aria-description)=/i.test(token) ? ['alt','title','aria-label','placeholder','aria-description'] : [];

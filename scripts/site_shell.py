@@ -12,7 +12,7 @@ def build_public_assets():
     out = ROOT/'programmes/site-assets'
     out.mkdir(parents=True, exist_ok=True)
     signature = sha256()
-    for p in (ROOT/'index.html', build/'build.cjs', build/'package-lock.json'):
+    for p in (ROOT/'index.html', build/'build.cjs', build/'package-lock.json', ROOT/'programmes/catalogue-review-pilot.json'):
         signature.update(p.read_bytes())
     marker = out/'build.sha256'
     products = ('public-app.js','public-utilities.css','react-runtime.js','site-footer.css','footer.fragment')

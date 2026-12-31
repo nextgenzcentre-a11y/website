@@ -173,13 +173,13 @@ for(const url of pages){
   if(!$('body>a[href="#main"]').length)$('body').prepend('<a class="nz-skip" href="#main">'+esc(label('Skip to content',lang))+'</a>');
   $('body').addClass('nz-page '+(stays?'nz-stays':(course?'nz-programme':'nz-legacy'))+(uni?' nz-uni':''));
   if(course){
-    coursePage($,url,lang,assets.universities[course.code.toUpperCase()],course);
+    coursePage($,url,lang,assets.universities[course.code.toUpperCase()] || assets.editorial.library,course);
     historicalCourse($,main,english,lang);
     $('head link[rel="stylesheet"]').filter((_,n)=>/\/(?:guides\/style|programmes\/catalog|assets\/public-interactions)\.css/.test($(n).attr('href')||'')).remove();
     $('head script[src*="nextgenz-motion"]').remove();
     stats.courses++;
   }else if(uni){
-    const entry=assets.universities[uni[1].toUpperCase()];
+    const entry=assets.universities[uni[1].toUpperCase()] || assets.editorial.library;
     const panel=$('main .ng-hero-media').first();
     if(!entry||!panel.length)throw Error('Missing university/code '+url);
     panel.html(media(entry,lang,'(max-width: 710px) 94vw, (max-width: 1200px) 45vw, 525px',true));
@@ -198,7 +198,7 @@ for(const url of pages){
     markHistoricalLinks($,main,lang);
     const directory=main.find('a.tile[href*="/universities/"]');
     directory.each((_,a)=>{
-      const link=$(a), code=link.attr('href').match(/\/universities\/([^/]+)\.html$/)?.[1].toUpperCase(), entry=assets.universities[code], panel=link.find('.ng-card-photo');
+      const link=$(a), code=link.attr('href').match(/\/universities\/([^/]+)\.html$/)?.[1].toUpperCase(), entry=assets.universities[code] || assets.editorial.library, panel=link.find('.ng-card-photo');
       if(!entry||!panel.length)return;
       const grid=link.parent();if(!$('#ng-university-directory').length)grid.attr('id','ng-university-directory');
       panel.attr('data-university-media','').removeAttr('style').html(media(entry,lang,'(max-width: 650px) 94vw, 320px'));

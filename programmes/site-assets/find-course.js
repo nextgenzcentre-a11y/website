@@ -37,7 +37,7 @@
     title.append(titleLink);
     const fee=el('div','ng-find-fee');
     if(p.historical)fee.append(el('strong','','Historical listing'));
-    else fee.append(el('strong','',p.f),el('span','', 'Tuition reference · confirm fees for your intake'));
+    else fee.append(el('strong','',p.f),el('span','', p.i || 'Tuition reference · confirm fees for your intake'));
     const actions=el('div','ng-find-card-actions');
     const detail=el('a','','View programme details');
     detail.href=p.d;

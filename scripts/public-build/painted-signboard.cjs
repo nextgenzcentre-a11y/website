@@ -157,7 +157,8 @@ function responsiveComparisons($, content, lang) {
    if(![3,4].includes(headers.length))throw Error('Unexpected programme comparison columns');
    const labels=headers.map((i,h)=>{
      const t=$(h);
-     const translated=fallback[lang]?.[i===headers.length-1?3:i];
+     const mixedTotal=/Indicative international total payable|إجمالي تقديري للطلاب الدوليين|国际学生预计总应付费用/.test(table.text());
+     const translated=mixedTotal&&i===headers.length-1?({en:'Fee or total cost reference',ar:'مرجع الرسوم أو إجمالي التكلفة',zh:'学费或总费用参考'}[lang]):fallback[lang]?.[i===headers.length-1?3:i];
      if(translated)t.text(translated);
      t.attr('role','columnheader');
      return t.text().trim();

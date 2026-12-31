@@ -6,6 +6,8 @@ const terms = require('./catalog-locales-terms.json');
 const patterns = require('./catalog-locales-copy.json');
 const dictionary = new Map(terms.map(([source, ar, zh]) => [source, {ar, zh}]));
 const messages = new Map(patterns.map(([source, ar, zh]) => [source, {ar, zh}]));
+const reviewLedger = require('../../programmes/catalogue-review-pilot.json');
+for(const group of Object.values(reviewLedger)) for(const rec of Object.values(group)) for(const key of ['fee','intake','estimate']) if(rec[key]) messages.set(rec[key].en,rec[key]);
 const byLength = [...dictionary.keys()].sort((a, b) => b.length - a.length);
 const escapedTerms = byLength.map(value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const termPattern = new RegExp('(?<![A-Za-z0-9])(?:' + escapedTerms.join('|') + ')(?![A-Za-z0-9])', 'g');
@@ -104,9 +106,9 @@ function localizeHtml(html, language) {
     if (/^<meta\b/i.test(part)) return patchTag(part);
     return part
       .replace(/<p\b[^>]*class="ng-language-context-notice"[^>]*>[\s\S]*?<\/p>/g, '')
-      .replace(/<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/gi, token => {
+      .replace(/<bdi\b[^>]*data-original-award[^>]*>[\s\S]*?<\/bdi>|<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script\s*>|<style\b[\s\S]*?<\/style\s*>|<(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/gi, token => {
         if (!token.startsWith('<')) return translateNode(token);
-        if (/^<(?:script|style|!)/i.test(token)) return token;
+        if (/^<(?:script|style|!)/i.test(token)||/^<bdi\b[^>]*data-original-award/i.test(token)) return token;
         return searchableRow(patchTag(token));
       })
       .replace(/<(p|li|h[1-6]|dt|dd)(\s[^>]*?) lang="en" dir="ltr"([^>]*)>([\s\S]*?)<\/\1>/gi, (whole, el, pre, post, body) => {
