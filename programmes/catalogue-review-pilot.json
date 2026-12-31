@@ -293,6 +293,50 @@
       "billing_basis": "official 2027 international tuition; excludes other mandatory costs",
       "intake_basis": "General Mar/Jul/Sep; exact starts unconfirmed",
       "intake_months": []
+    },
+    "Bachelor of Medicine & Bachelor of Surgery (MBBS) (IMU)": {
+      "state": "exact_fee",
+      "confidence": "official_exact_fee_reconfirm_intake",
+      "award": "Bachelor of Medicine and Bachelor of Surgery (MBBS), IMU award",
+      "source": "https://imu.edu.my/academics/undergraduate/medicine/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 713,800 · 2027 international tuition · SST and other mandatory charges excluded · IMU award only",
+        "ar": "MYR 713,800 · الرسوم الدراسية الدولية لعام 2027 · لا تشمل الضريبة والرسوم الإلزامية الأخرى · شهادة IMU فقط",
+        "zh": "MYR 713,800 · 2027年国际学生学费 · 不含服务税及其他必缴费用 · 仅限IMU本校学位"
+      },
+      "intake": {
+        "en": "General February/September; exact 2027 starts unconfirmed",
+        "ar": "عادةً فبراير/سبتمبر؛ تواريخ بدء الدراسة في 2027 غير مؤكدة",
+        "zh": "通常2月/9月；2027年确切开课日期待确认"
+      },
+      "amount_myr": 713800,
+      "billing_basis": "official 2027 international tuition for complete IMU award; transfer pathways excluded; applicable SST and other mandatory costs excluded",
+      "intake_basis": "General February/September; exact starts unconfirmed",
+      "intake_months": []
+    },
+    "Bachelor of Pharmacy (Hons) (IMU)": {
+      "state": "exact_fee",
+      "confidence": "official_exact_fee_reconfirm_intake",
+      "award": "Bachelor of Pharmacy (Hons), IMU award",
+      "source": "https://imu.edu.my/academics/undergraduate/pharmacy/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "MYR 249,800 · 2027 international tuition · SST and other mandatory charges excluded · IMU award only",
+        "ar": "MYR 249,800 · الرسوم الدراسية الدولية لعام 2027 · لا تشمل الضريبة والرسوم الإلزامية الأخرى · شهادة IMU فقط",
+        "zh": "MYR 249,800 · 2027年国际学生学费 · 不含服务税及其他必缴费用 · 仅限IMU本校学位"
+      },
+      "intake": {
+        "en": "General March/September; exact 2027 starts unconfirmed",
+        "ar": "عادةً مارس/سبتمبر؛ تواريخ بدء الدراسة في 2027 غير مؤكدة",
+        "zh": "通常3月/9月；2027年确切开课日期待确认"
+      },
+      "amount_myr": 249800,
+      "billing_basis": "official 2027 international tuition for complete IMU award; transfer pathways excluded; applicable SST and other mandatory costs excluded",
+      "intake_basis": "General March/September; exact starts unconfirmed",
+      "intake_months": []
     }
   },
   "MSU": {
@@ -364,6 +408,50 @@
       "amount_myr": null,
       "billing_basis": "current international fee unverified",
       "intake_basis": "2027 dates unverified",
+      "intake_months": []
+    },
+    "Master of Business Administration (MBA)": {
+      "state": "unverified",
+      "confidence": "hold_quote_required",
+      "award": "Master of Business Administration (MBA)",
+      "source": "https://www.lincoln.edu.my/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · 2027 international tuition unverified",
+        "ar": "يلزم عرض مكتوب · الرسوم الدولية لعام 2027 غير متحققة",
+        "zh": "需书面报价 · 2027年国际学费未核实"
+      },
+      "intake": {
+        "en": "Exact 2027 dates unverified",
+        "ar": "مواعيد 2027 غير متحققة",
+        "zh": "2027年确切日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "2027 international tuition unverified; 2026 rates not carried forward",
+      "intake_basis": "Exact 2027 intake unverified",
+      "intake_months": []
+    },
+    "Foundation in Science": {
+      "state": "unverified",
+      "confidence": "hold_quote_required",
+      "award": "Foundation in Science",
+      "source": "https://www.lincoln.edu.my/",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · 2027 international tuition unverified",
+        "ar": "يلزم عرض مكتوب · الرسوم الدولية لعام 2027 غير متحققة",
+        "zh": "需书面报价 · 2027年国际学费未核实"
+      },
+      "intake": {
+        "en": "Exact 2027 dates unverified",
+        "ar": "مواعيد 2027 غير متحققة",
+        "zh": "2027年确切日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "2027 international tuition unverified; 2026 rates not carried forward",
+      "intake_basis": "Exact 2027 intake unverified",
       "intake_months": []
     }
   },
@@ -3038,6 +3126,62 @@
         "en": "Master of Information Technology",
         "ar": "ماجستير تكنولوجيا المعلومات",
         "zh": "信息技术硕士"
+      }
+    }
+  },
+  "UTeM": {
+    "Bachelor of Computer Science / ICT (All Specialisations)": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "UTeM computer science / ICT fee category",
+      "source": "https://www.utem.edu.my/en/downloads/fees.html",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and confirm 2027 fees",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة وتأكد من رسوم عام 2027",
+        "zh": "需书面报价 · 确认具体学位及2027年费用"
+      },
+      "intake": {
+        "en": "Exact 2027 dates unverified",
+        "ar": "مواعيد 2027 غير متحققة",
+        "zh": "2027年确切日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "April 2026 official fee schedule category total including 6% SST; excludes hostel, English, bond, visa; not tuition-only",
+      "intake_basis": "Exact 2027 dates unverified",
+      "intake_months": [],
+      "estimate": {
+        "en": "April 2026 published international fee-category total (not tuition only): MYR 65,190 incl. 6% SST; excludes hostel, English, bond and visa. Confirm specific award and 2027 charge.",
+        "ar": "الإجمالي المنشور لفئة الرسوم الدولية في أبريل 2026 (ليس رسوم الدراسة فقط): MYR 65,190 شامل ضريبة 6٪؛ لا يشمل السكن ودراسة الإنجليزية والكفالة والتأشيرة. تأكد من الشهادة المحددة ورسوم 2027.",
+        "zh": "2026年4月公布的国际学生费用类别总额（并非仅学费）：MYR 65,190，含6%服务税；不含住宿、英语课程、保证金及签证。请确认具体学位及2027年收费。"
+      }
+    },
+    "Bachelor of Engineering / Engineering Technology (All Specialisations)": {
+      "state": "grouped_hold",
+      "confidence": "hold_quote_required",
+      "award": "UTeM engineering / engineering technology fee category",
+      "source": "https://www.utem.edu.my/en/downloads/fees.html",
+      "source_links": [],
+      "reviewed": "2026-12-31",
+      "fee": {
+        "en": "Written quote required · select exact award and confirm 2027 fees",
+        "ar": "يلزم عرض مكتوب · حدّد الشهادة وتأكد من رسوم عام 2027",
+        "zh": "需书面报价 · 确认具体学位及2027年费用"
+      },
+      "intake": {
+        "en": "Exact 2027 dates unverified",
+        "ar": "مواعيد 2027 غير متحققة",
+        "zh": "2027年确切日期待核实"
+      },
+      "amount_myr": null,
+      "billing_basis": "April 2026 official fee schedule category total including 6% SST; excludes hostel, English, bond, visa; not tuition-only",
+      "intake_basis": "Exact 2027 dates unverified",
+      "intake_months": [],
+      "estimate": {
+        "en": "April 2026 published international fee-category total (not tuition only): MYR 77,910 incl. 6% SST; excludes hostel, English, bond and visa. Confirm specific award and 2027 charge.",
+        "ar": "الإجمالي المنشور لفئة الرسوم الدولية في أبريل 2026 (ليس رسوم الدراسة فقط): MYR 77,910 شامل ضريبة 6٪؛ لا يشمل السكن ودراسة الإنجليزية والكفالة والتأشيرة. تأكد من الشهادة المحددة ورسوم 2027.",
+        "zh": "2026年4月公布的国际学生费用类别总额（并非仅学费）：MYR 77,910，含6%服务税；不含住宿、英语课程、保证金及签证。请确认具体学位及2027年收费。"
       }
     }
   }
